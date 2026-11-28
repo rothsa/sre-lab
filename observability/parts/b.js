@@ -199,9 +199,9 @@ export const CHAPTERS = [
       { id: "g-loki", label: "Loki", x: 350, y: 30, w: 600, h: 270 },
     ],
     nodes: [
-      { id: "app", label: "checkout pod", sub: "JSON to stdout", x: 25, y: 60, w: 140, h: 50 },
+      { id: "app", label: "checkout pod", sub: "OTLP or stdout", x: 25, y: 60, w: 140, h: 50 },
       { id: "noisy", label: "chatty pod", sub: "DEBUG flood", x: 25, y: 150, w: 140, h: 50 },
-      { id: "agent", label: "Alloy agent", sub: "parse, label,\ndrop", x: 190, y: 100, w: 120, h: 60 },
+      { id: "agent", label: "OTel / Alloy", sub: "OTLP, tail,\nparse, drop", x: 190, y: 100, w: 120, h: 60 },
       { id: "dist", label: "Distributor", sub: "per-tenant limits", x: 370, y: 100, w: 150, h: 60 },
       { id: "ing", label: "Ingester", sub: "chunks per stream", x: 570, y: 100, w: 150, h: 60 },
       { id: "querier", label: "Querier", sub: "parse at query time", x: 780, y: 100, w: 150, h: 60 },
@@ -224,7 +224,7 @@ export const CHAPTERS = [
       { id: "e-bill", from: "dist", to: "bill", label: "bytes", via: [[345, 130], [345, 363]], labelAt: [345, 318] },
     ],
     steps: [
-      { text: "From a log line in a pod to an answer: an agent on every node, Loki's write path, object storage, and a read path that parses. Bottom: the bill each team sees. The fleet decisions are the schema, the label rules and the retention tiers. Press Next." },
+      { text: "From a canonical wide event or container log to an answer: OTLP Collector or node agent, Loki's write path, object storage, and query-time parsing. Bottom: each team's bill. Fleet decisions: schema, labels and retention tiers. Press Next." },
       { text: "The schema comes first. First-party services emit one canonical wide event per request over OTLP to the OTel Collector (same `service.name`, severity, message and `trace_id` fields), mapping onto the OpenTelemetry log data model so queries and alerts transfer across teams.", on: ["app"] },
       { text: "Keep container stdout and an agent like Grafana Alloy as the fallback for third-party containers that cannot speak OTLP. Either path enforces a short label allowlist (team, namespace, app, env) because each label set is a stream; `trace_id` and `user_id` go in structured metadata.", on: ["app", "agent", "streams"], flow: ["e-tail"] },
       { text: "Loki's OTLP ingest already works this way: a fixed list of resource attributes such as `service.name` and `k8s.namespace.name` become labels, and everything else goes to structured metadata. `otlp_config` changes the list per tenant.", on: ["agent", "dist", "streams"] },
@@ -250,7 +250,7 @@ export const CHAPTERS = [
     ],
     agentic: [
       "Investigation agents now read logs, which makes every log line untrusted input: OWASP's LLM01:2025 Prompt Injection covers instructions hidden in external content a model reads, and a user-controlled field logged verbatim can carry them. Filters won't reliably stop it, so limit scope instead: give the agent read-only log access and no tool that can send data out, so it never combines private data, untrusted content and external communication (Willison's lethal trifecta).",
-      "Log fields can reach a model provider: Honeycomb's AI features send schema plus sample telemetry values and can be switched off per team, and Grafana Assistant says it sends only the conversation context relevant to a request. Drop or redact personal data in the collector (Alloy's `loki.process` stages) before ingest, because once it's stored, any assistant with read access can pass it to a model.",
+      "Log fields can reach a model provider: Honeycomb's AI features send schema plus sample telemetry values and can be switched off per team, and Grafana Assistant says it sends only the conversation context relevant to a request. Drop or redact personal data in the Collector (or Alloy's `loki.process` stages) before ingest, because once it's stored, any assistant with read access can pass it to a model.",
       "Agents handle this chapter's chores well: drafting LogQL with line filters before `| json`, or explaining an error (New Relic AI puts an \"Explain this error\" button in log details). A human still checks the label selector and time range, because a broad query an agent reruns in a loop scans the same chunks a human's would, against the same per-tenant limits.",
     ],
     quiz: [

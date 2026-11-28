@@ -162,6 +162,7 @@ export const CHAPTERS = [
       { title: "Grafana Mimir runbooks", url: "https://grafana.com/docs/mimir/latest/manage/mimir-runbooks/" },
       { title: "OWASP Top 10 for LLM Applications 2025", url: "https://genai.owasp.org/llm-top-10/" },
       { title: "Anthropic: Building effective agents", url: "https://www.anthropic.com/research/building-effective-agents" },
+      { title: "Charity Majors: Have you heard ClickHouse is winning? (Jul 2026)", url: "https://charity.wtf/p/have-you-heard-clickhouse-is-winning" },
     ],
   },
   {

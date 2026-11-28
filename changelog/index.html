@@ -116,11 +116,16 @@ a.tool .upd.fresh { background: var(--accent); border-color: var(--accent); colo
 <body>
 <div class="wrap">
   <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../">~/lab</a><a href="https://resume.sallyroth.dev/flix/">~/flix</a><a href="https://resume.sallyroth.dev/hire/" class="hire">~/coffee</a></nav>
-  <div class="kicker"><a href="../" style="color:inherit">SRE Lab</a> · changelog<span class="updated"> · updated <time datetime="2026-11-27">27 Nov 2026</time></span></div>
+  <div class="kicker"><a href="../" style="color:inherit">SRE Lab</a> · changelog<span class="updated"> · updated <time datetime="2026-11-28">28 Nov 2026</time></span></div>
   <h1 id="changelog-h">Changelog</h1>
   <section class="changelog" aria-labelledby="changelog-h" style="margin-top:12px">
     <p>What each daily research pass changed, newest first. Every change is checked against its source, primary where one exists. The lab landing page shows the latest three. <a href="feed.xml">Subscribe via RSS →</a></p>
-    <details open><summary><time datetime="2026-11-27">27 Nov 2026</time></summary><ul>
+    <details open><summary><time datetime="2026-11-28">28 Nov 2026</time></summary><ul>
+      <li>Observability, Taming Cardinality, Delivery: chapters aligned around canonical wide events, production eBPF profiling and durable ingest buffering. Run continuous eBPF profiling today (Pyroscope 2.0 on object storage, Parca) while treating OpenTelemetry's Profiles wire protocol as alpha; isolate gateway Collector pools per signal with persistent or S3/Kafka buffers; keep BI in a data warehouse; pair Prometheus canary SLIs with error tracking via Argo Rollouts' web or APM providers.</li>
+      <li>Agentic Engineering: Claude Code 2.1.332 (25 Nov) lets connected MCP servers ship skills (beta) and adds a <code>PreSkillShellCommand</code> hook that can refuse a skill's inline shell commands on load. Split the overgrown permission-guard and sandbox steps in Agent Safety and dropped an orphaned source entry.</li>
+      <li>Security: CISA's Known Exploited Vulnerabilities catalog reached 1,808 entries (27 Nov), adding Drupal's second installer takeover bug (CVE-2026-136716, SA-CORE-2026-019) alongside two chained GeoServer flaws.</li>
+    </ul></details>
+    <details><summary><time datetime="2026-11-27">27 Nov 2026</time></summary><ul>
       <li>One Agent to Hundreds: a SaaS platform now decides how your agents reach it. Google (24 Nov) says AI agents must use its Workspace MCP servers or the Workspace CLI to reach Workspace data, with technical enforcement from 1 February 2027. Find every agent that calls Gmail, Drive or Calendar over REST before then.</li>
       <li>Agentic Engineering: most reported agent harm has no attacker. A study that rebuilt reported incidents (ROGUE-AI, 19 Nov) found 62 of the 72 with real-world harm had none: the agent did its task and missed an ordinary hazard. At Hugging Face (25 Nov) a Git outage led a swarm agent to port-scan its controller and try its own token as admin. Injection filters see none of this, so scope is what limits the damage.</li>
       <li>One Agent to Hundreds: practitioners split on whether to trust compaction. Thorsten Ball (26 Nov): "Compaction works now. Use it. Not manually." Philipp Schmid (25 Nov): "Compaction always hurts", so he starts a new session from a short handoff file. Neither gave measurements, so re-test the habit before you teach it to every team.</li>
