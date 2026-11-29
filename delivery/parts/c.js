@@ -126,7 +126,7 @@ export const CHAPTERS = [
       { text: "The highest-risk code and a short list of paths need two people. Imprint keeps shared libraries and anything near money or security out of its fast lane. An approval covers one commit: if new commits land, it has to be given again.", on: ["high", "main"], flow: ["e-two"] },
       { text: "What people read changes too. On Anthropic's source control rewrite, engineers \"still review every change request for the system, but they now examine the intent of the change as opposed to reading every line of code\".", on: ["mid", "high"] },
       { text: "Low-lane changes get read after they land, a sample at a time. Reviewers look for what a checker can't see. John Allspaw: when an experienced engineer says they don't understand a diff, \"their confusion is the finding\".", on: ["main", "sample"], flow: ["e-smp"] },
-      { text: "Each lane gets numbers: the share of changes it takes, its revert rate and what sampling found. Imprint's fast lane takes about 10% of changes, and Larson says it is \"too early to give a useful result\". A lane whose revert rate climbs gets tighter rules.", on: ["sample", "metrics", "policy", "main"], flow: ["e-met", "e-revs", "e-tight"] },
+      { text: "Each lane gets numbers: its share of changes, its revert rate and what sampled reads find. Imprint's fast lane took about 10% of changes in October; by 22 Nov 2026, paired with single-person approval on some cloud-harness changes, it covered \"about half of our changes\". A rising revert rate tightens the lane.", on: ["sample", "metrics", "policy", "main"], flow: ["e-met", "e-revs", "e-tight"] },
     ],
     code: [
       { lang: "yaml", label: "a lane policy, as Anthropic and Imprint describe theirs", src: "low:       # no person\n  what: docs, copy, additive behind a flag\n  needs: automated review + security green\nordinary:  # one person\n  what: product changes\n  note: an agent's approval never counts\nhigh:      # two people\n  what: highest-risk code, listed paths\nalways_a_person:\n  - paths owners list as sensitive\n  - CI workflow files\nfast_lane_excludes:\n  - shared libraries\n  - money movement, security" },
@@ -136,7 +136,7 @@ export const CHAPTERS = [
     gotchas: [
       "The lighter lanes still depend on who is asking. At Anthropic \"Only trusted authors get the lighter paths\", mostly the owning team. Sourcegraph's review bot (10 Nov 2026) wants recent work in that code, \"two merged PRs reviewed by another person\" plus a contribution in the past 30 days, and changes to authentication checks \"require review regardless of experience\". The change picks the tier; the author's record decides who may use it.",
       "Pasting an AI reviewer's comments into a review is not a second look. Will Larson calls it \"meat proxy review\", \"a bottleneck-pretending-to-be-a-solution\". Imprint's review skill can only approve or stay silent.",
-      "A fast lane with no measured outcome is a guess. Imprint published its lane before it had results and said so. Decide the revert rate that closes a lane before you open it.",
+      "A fast lane with no measured outcome is a guess. Imprint launched its lane before it had revert data and said so. Decide the revert rate that closes a lane before you open it.",
       "Checks find what is there. Allspaw: \"The agent reviews what is there; engineers with expertise can easily notice what’s missing.\" Keep people on the paths where a missing change is the failure.",
     ],
     agentic: [
@@ -154,6 +154,7 @@ export const CHAPTERS = [
       { title: "Claude Code team: How the Claude Code team does code review (claude.dev, 15 Oct 2026)", url: "https://claude.dev/blog/solving-code-review-at-anthropic/" },
       { title: "Claude Code team: How the Claude Code team thinks about verification (claude.dev, 16 Nov 2026)", url: "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/" },
       { title: "Will Larson: Speeding up code review with small-change (17 Oct 2026)", url: "https://lethain.com/small-changes/" },
+      { title: "Will Larson: Shipping 100+ PRs to production in a week (22 Nov 2026)", url: "https://lethain.com/passing-100-prs-in-a-week/" },
       { title: "Intercom: AI is approving our pull requests. Here's how we made it safe (21 Apr 2026)", url: "https://www.intercom.com/blog/ai-is-approving-our-pull-requests-heres-how-we-made-it-safe" },
       { title: "Sourcegraph: Keeping code moving with clearer review expectations (10 Nov 2026)", url: "https://sourcegraph.com/blog/what-we-learned-building-a-pr-approval-bot" },
       { title: "Fin (Intercom): How eight people hold the bar for 1.4 million lines of AI-written code (9 Jul 2026)", url: "https://ideas.fin.ai/p/how-eight-people-hold-the-bar-for" },

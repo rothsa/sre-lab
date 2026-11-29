@@ -209,6 +209,7 @@ export const CHAPTERS = [
     ],
     agentic: [
       "Agents are workloads: each gets its own federated identity and short-lived credentials, never a person's key, with the human who launched it recorded by the IdP or launcher, never by the agent.",
+      "Cloud AI inference is reopening the static-key gap. Datadog's State of Cloud Security 2026 (10 Nov 2026) found nearly half of organizations using Google Gemini and 17% using Amazon Bedrock rely on long-lived API keys, while attackers probe stolen cloud credentials for Bedrock access. Put AI inference keys in the same zero-key inventory and call models through short-lived workload identities.",
       "MCP servers check tokens too. The official Python MCP SDK's bearer auth \"had no way to check that a token was issued for your server\" before 1.30.0 and 2.2.0 (27 Oct 2026), so a token for another service got in. Check the audience on every MCP server the fleet runs.",
     ],
     quiz: [
@@ -233,6 +234,7 @@ export const CHAPTERS = [
       { title: "Wiz: Qubole cross-account access abused in the wild (9 Nov 2026)", url: "https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild" },
       { title: "Sentra: Inside the Qubole supply chain attack (9 Nov 2026)", url: "https://sentra.io/blog/breaches/inside-the-qubole-supply-chain-attack" },
       { title: "Unit 42: Dialing for Data, inside the Com's vishing attacks (20 Nov 2026)", url: "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/" },
+      { title: "Datadog: State of Cloud Security 2026 (10 Nov 2026)", url: "https://www.datadoghq.com/state-of-cloud-security/" },
       { title: "SonicWall SNWLID-2026-0014: SSL-VPN SAML and MFA bypass, CVE-2026-19868 (in CISA KEV 6 Nov 2026)", url: "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0014" },
     ],
   },
