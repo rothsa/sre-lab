@@ -337,7 +337,7 @@ export const CHAPTERS = [
       incidents: ["google-cloud-2024-vpc-controller-shutdown", "microsoft-azure-2024-openai-resource-deletion"],
       sources: [
       { title: "AWS: AWS DevOps Agent adds agent sandboxes (20 Nov 2026)", url: "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-devops-agent-adds-agent-sandboxes/" },
-      { title: "AWS: AWS DevOps Agent adds Access Profiles and AWS Organizations (23 Nov 2026)", url: "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-devops-agent-adds-access-profiles-and-aws-organizations/" },
+      { title: "AWS: AWS DevOps Agent adds Access Profiles and AWS Organizations (23 Nov 2026)", url: "https://aws.amazon.com/about-aws/whats-new/2026/11/devops-agent-access-profiles-orgs/" },
       { title: "Microsoft: Enterprise adoption guide for Azure SRE Agent, part 2 (15 Oct 2026)", url: "https://techcommunity.microsoft.com/blog/appsonazureblog/enterprise-adoption-guide-for-azure-sre-agent-part-2-from-one-team-to-enterprise/4564311" },
       { title: "Free to Look, Free to Reason: simple LLM harnesses outdiagnose hand-crafted RCA agents (arXiv 2610.35767, 26 Oct 2026)", url: "https://arxiv.org/abs/2610.35767" },
       { title: "Artificial Analysis: ITBench-AA launch, with IBM (27 May 2026)", url: "https://artificialanalysis.ai/articles/itbench-aa-launch" },

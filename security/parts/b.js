@@ -184,7 +184,7 @@ export const CHAPTERS = [
     ],
     incidents: ["circleci-2022-session-cookie-theft-secrets-exfil", "cloudflare-2025-salesloft-drift-salesforce-breach", "circleci-2013-mongohq-database-breach"],
     sources: [
-      { title: "Wiz Research: Inside Agentic Offensive Frameworks: Intent IDs (25 Nov 2026)", url: "https://www.wiz.io/blog/inside-agentic-offensive-frameworks-intent-ids" },
+      { title: "Wiz Research: Inside Agentic Offensive Frameworks: Intent IDs (25 Nov 2026)", url: "https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn" },
       { title: "Google Threat Intelligence: COLD RELIC, a case study in impersonation and compromise (17 Nov 2026)", url: "https://cloud.google.com/blog/topics/threat-intelligence/cold-relic-a-case-study-in-impersonation-and-compromise" },
       { title: "Cloudflare: Adapting to AI penetration testing orchestrators (13 Nov 2026)", url: "https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/" },
       { title: "Datadog Security Labs: On the hunt for ARTEX, agentic attacks in AWS environments (9 Nov 2026)", url: "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/" },
