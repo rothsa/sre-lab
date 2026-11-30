@@ -139,7 +139,7 @@ export const CHAPTERS = [
       { q: "You turn workflows off for the org. What happens to a run already in progress?", a: "It keeps going. The setting blocks new runs and the workflow commands; live runs have to be stopped separately, for example from /workflows." },
     ],
     code: [
-      { lang: "yaml", label: "A loop manifest (sketch, not a Claude Code format)", src: "name: ci-triage\nowner: team-payments        # on-call rotation\ntrigger: schedule, weekdays 07:10\ncheck: npm test -- test/triage\nbudget:\n  agents_per_run: 10\n  turns: 40\n  usd_per_month: 300\nkill_switch:\n  who: payments-oncall\n  how: pause task, revoke repo token\nreview: workflow PR + platform-sre" },
+      { lang: "yaml", label: "A loop manifest (sketch, not a Claude Code format)", src: "name: ci-triage\nowner: team-payments        # on-call rotation\ntrigger: schedule, weekdays 07:10\ncheck: npm test -- test/triage\nbudget:\n  agents_per_run: 10\n  turns: 40\n  hours_per_run: 1\n  usd_per_month: 300\nkill_switch:\n  who: payments-oncall\n  how: pause task, revoke repo token\nreview: workflow PR + platform-sre" },
       { lang: "json", label: "Managed settings: telemetry on, team tagged", src: "{\n  \"env\": {\n    \"CLAUDE_CODE_ENABLE_TELEMETRY\": \"1\",\n    \"OTEL_METRICS_EXPORTER\": \"otlp\",\n    \"OTEL_EXPORTER_OTLP_ENDPOINT\":\n      \"http://collector.example.com:4317\",\n    \"OTEL_RESOURCE_ATTRIBUTES\":\n      \"team.id=payments,cost_center=eng-123\"\n  }\n}" },
     ],
     codeNote: "The manifest is a sketch for this page. The settings keys come from Claude Code's monitoring docs; values in OTEL_RESOURCE_ATTRIBUTES can't contain spaces.",

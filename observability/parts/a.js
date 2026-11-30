@@ -289,17 +289,17 @@ max by (exporter) (
       { text: "The scrape loop pulls `/metrics` every `scrape_interval` and writes `up` for each target. A scrape slower than `scrape_timeout`, or over `sample_limit`, fails whole: `up` is 0 and no samples land. A target that discovery never found has no `up` series at all.", on: ["relabel", "scrape", "apppod", "slow"], flow: ["e-keep", "e-s1", "e-s2"] },
       { text: "Samples go to an in-memory head block, logged to a WAL in 128MB segments, then cut into two-hour blocks on disk, kept 15 days by default. Local storage is one node and not replicated, and the head lives in memory. That caps what one server can hold.", on: ["scrape", "head", "wal", "blocks"], flow: ["e-ingest", "e-wal", "e-cut"] },
       { text: "Size each server. Disk is about retention seconds times samples per second times 1-2 bytes, and samples per second is targets times series per target over the interval. When a cluster outgrows one server, split by team or service group first. A `hashmod` relabel rule that splits one job's targets across shards is the last step.", on: ["relabel", "scrape", "blocks"] },
-      { text: "Run every server or shard as an HA pair with identical config. `external_labels` stamp `cluster` and replica on everything sent out. Mimir's HA tracker elects one replica per `cluster` value and drops the other's samples, so the store keeps one copy.", on: ["rwq", "lts", "peers"], flow: ["e-peer"] },
+      { text: "Run every server or shard as an HA pair with identical config. `external_labels` stamp the cluster, an HA-pair label and a replica on everything sent out. Mimir's HA tracker elects one replica per HA-pair value and drops the other's samples, so the store keeps one copy.", on: ["rwq", "lts", "peers"], flow: ["e-peer"] },
       { text: "`remote_write` tails the WAL and POSTs batches to that store, which is the fleet's global view and long retention. One full shard queue blocks WAL reads for every shard. If the endpoint is down past two hours, the WAL is compacted and unsent samples are lost.", on: ["wal", "rwq", "lts"], flow: ["e-rw", "e-post"] },
       { text: "Clusters that only ship data can run in `--agent` mode: the same discovery and scraping, a WAL cleared after each successful write, and no local queries, alerting or recording rules. The trade is that rules and alerts run centrally, so paging depends on the remote store.", on: ["sd", "scrape", "wal", "rwq"] },
       { text: "Federation is the pull path: a global server scrapes `/federate` with `match[]` selectors for current values and sets `honor_labels: true`. Keep it to a few recording-rule aggregates. Full-resolution history belongs in remote write.", on: ["global", "head"], flow: ["e-fed"] },
       { text: "Then measure the layout per cluster. Coverage: targets with `up == 1` against the targets you expect. Lag: highest queued minus highest sent timestamp; the Prometheus mixin alerts past 120 seconds. Capacity: active series per server against its plan.", on: ["fleet", "lts", "peers"], flow: ["e-sli"] },
     ],
-    say30: "Every cluster gets the same Prometheus setup. Discovery and `relabel_configs` pick targets, the scrape loop records `up`, and samples sit in a WAL-backed head, then two-hour blocks on one node's disk. One server's head is finite, so I size from targets times series over the interval, split by team and then `hashmod` shards when a cluster outgrows a server, and run each one as an HA pair with `cluster` and replica external labels. Everything goes over `remote_write` to a store like Mimir, which drops the duplicate replica and is the global view. Federation is only for a few aggregates. Per cluster I track target coverage, remote write lag against a two-minute line, and series against capacity.",
+    say30: "Every cluster gets the same Prometheus setup. Discovery and `relabel_configs` pick targets, the scrape loop records `up`, and samples sit in a WAL-backed head, then two-hour blocks on one node's disk. One server's head is finite, so I size from targets times series over the interval, split by team and then `hashmod` shards when a cluster outgrows a server, and run each one as an HA pair with cluster, shard and replica external labels. Everything goes over `remote_write` to a store like Mimir, which drops the duplicate replica and is the global view. Federation is only for a few aggregates. Per cluster I track target coverage, remote write lag against a two-minute line, and series against capacity.",
     gotchas: [
       "`relabel_configs` acts on targets before the scrape; `metric_relabel_configs` acts on samples after it. Dropping a noisy metric in `relabel_configs` does nothing.",
       "`up == 0` alerts can't see a target that discovery or a `keep` rule dropped, because it has no `up` series. Coverage needs a list of expected targets, or `absent()` for jobs that must exist.",
-      "Give each HA pair its own `cluster` value. Mimir elects one replica per value, so shards that share one can't fail over on their own.",
+      "Give each HA pair its own value in a label of its own, and keep `cluster` for the real cluster. Mimir elects one replica per value, so shards that share one can't fail over on their own. Put the shard id in `cluster` and every `by (cluster)` query and inhibit rule splits per shard.",
       "Restarting a busy server replays the WAL, at least the last two hours of samples, before the head is back. Stagger restarts so one replica of each pair stays up.",
     ],
     agentic: [
@@ -316,8 +316,9 @@ max by (exporter) (
       { lang: "yaml", label: "prometheus.yml (shard 0, replica a)", src: `global:
   scrape_interval: 30s
   external_labels:
-    cluster: prod-eu-1-s0   # one value per HA pair
-    __replica__: a          # its twin sets b
+    cluster: prod-eu-1              # the real cluster
+    prometheus_shard: prod-eu-1-s0  # one value per HA pair
+    __replica__: a                  # its twin sets b
 scrape_configs:
   - job_name: kubernetes-pods
     kubernetes_sd_configs:
@@ -349,7 +350,7 @@ remote_write:
 # share of discovered pod targets scraped OK, per cluster
 avg by (cluster) (up{job="kubernetes-pods"})` },
     ],
-    codeNote: "The `prometheus.io/scrape` annotation is a convention: it works because the `keep` rule checks for it. The two `hashmod` rules keep shard 0 of 2. `avg(up)` only counts discovered targets, so compare target counts with what should be running. The lag query is the one in the Prometheus mixin's PrometheusRemoteWriteBehind alert.",
+    codeNote: "The `prometheus.io/scrape` annotation is a convention: it works because the `keep` rule checks for it. The two `hashmod` rules keep shard 0 of 2. Mimir dedups on `cluster` by default, so set the tenant's `ha_cluster_label` to `prometheus_shard`. `avg(up)` only counts discovered targets, so compare target counts with what should be running. The lag query is the one in the Prometheus mixin's PrometheusRemoteWriteBehind alert.",
     incidents: ["grafana-labs-2019-pod-priority-preemption"],
     sources: [
       { title: "prometheus/prometheus-mcp (TSDB admin tools flag)", url: "https://github.com/prometheus/prometheus-mcp" },
