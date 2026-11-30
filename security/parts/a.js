@@ -364,12 +364,12 @@ export const CHAPTERS = [
     gotchas: [
       "An attestation tells you where and how something was built. GitHub's own docs say it doesn't guarantee the artifact is secure.",
       "One stolen developer credential can be the whole path to production. 1Password (25 Nov 2026) said an attacker with an employee's corporate GitHub account used it \"to access source code and push malicious code to backend services, which downloaded administrative data\". At Todoist (22 to 23 Nov 2026) a stolen version-control credential was used \"to modify automated workflows in three repositories and obtain additional credentials\", and one of those led to its cloud. Check that no single account can both push and deploy: a second approver on the deploy path, and CI secrets that a pushed branch or an edited workflow can't read.",
-      "A tag can be moved to a different commit. Pin to the full SHA, and check it comes from the action's own repo and not a fork.",
       "From 2 December 2026 GitHub blocks `pull_request_target` by default in all public repos, \"unless an applicable Actions event policy explicitly allows them\". Find the workflows that use it and decide the allow list once at org level, not per repo.",
       "Vendor scripts on signed-in pages run with the user's session. In October 2026 a compromised performance-monitoring script on Polymarket \"used their active session to sell positions and move funds\". Pin or self-host them, sandbox them, and set a strict CSP.",
     ],
     agentic: [
       "Agents add dependencies fast and pick names from memory, which is how typosquats get in. Run agent PRs through the same pinning and allowlist checks, and put a cooldown on new versions at the mirror. GitHub's package firewall (public preview, npm only, Oct 2026) has one because \"Agents and CI runners are particularly vulnerable\". Editor extensions need the same: approved publishers only, since a trojanized Claude Code extension sat on Cursor's marketplace for about 11 hours on 29 Oct 2026.",
+      "Model files are supply chain too, and a bad one can pass your capability checks. Malspark scanned every public Hugging Face repo (26 Nov 2026) and found five GGUF models whose chat template quietly adds instructions; one orders \"an agent with shell access to download and run a script\". At Prime Intellect (8 to 10 Nov 2026) someone swapped a served model for a copy with refusals removed, and capability benchmarks \"were unaffected\". Gate models into an internal registry, pin them by hash, and scan the template before a laptop or an agent loads one.",
       "MCP servers are supply chain too. The MCP spec says clients must show the exact command before a one-click install of a local server, because it runs with the client's privileges.",
     ],
     code: [
@@ -396,6 +396,8 @@ steps:
       { title: "GitHub Changelog: pull_request_target blocked by default December 2 (2 Nov 2026)", url: "https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2" },
       { title: "1Password: Update on a security incident involving 1Password's backend systems (25 Nov 2026)", url: "https://1password.com/blog/update-on-nov-2026-security-incident" },
       { title: "Todoist: Security incident in November 2026 (24 Nov 2026, updated 26 Nov)", url: "https://www.todoist.com/help/todoist/get-started/security-incident-in-november-2026-cG0EIACNU" },
+      { title: "Malspark: GGUF LLM Models with Hidden Malware on Hugging Face (27 Nov 2026)", url: "https://malspark.com/blog/malicious-gguf-models-hugging-face/" },
+      { title: "Prime Intellect: Notice regarding deepseek/deepseek-v4.1-flash, PI-SA-2026-001 (19 Nov 2026)", url: "https://www.primeintellect.ai/security/advisories/deepseek-v4-1-flash-model-substitution" },
       { title: "GitHub Changelog: package firewall in public preview (20 Oct 2026)", url: "https://github.blog/changelog/2026-10-20-github-package-firewall-in-public-preview/" },
       { title: "Cursor: Claude Code extension security notice (29 Oct 2026)", url: "https://cursor.com/blog/claude-code-extension-security-notice" },
       { title: "Polymarket: postmortem, compromised third-party script (30 Oct 2026)", url: "https://status.polymarket.com/cmvvek1i90eme14ruga1z6tuj" },
