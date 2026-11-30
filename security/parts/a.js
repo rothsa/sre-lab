@@ -208,7 +208,7 @@ export const CHAPTERS = [
       "MFA only guards the sign-in path it sits on. A stolen session cookie skips it, as CircleCI found in 2022. Device code phishing skips passkeys \"because the victim signs in on the real Microsoft page\" (Carlos Perez, Oct 2026). A phone call skips it as well: Unit 42 (20 Nov 2026) saw vishing crews relay a login through a fake SSO page, then start \"enrolling an unauthorized MFA device within minutes of authenticating\". Turn off every sign-in path but the IdP, block device code flow outside documented exceptions, ask for a phishing-resistant factor before adding a factor, keep prod sessions short and ask for step-up on writes.",
     ],
     agentic: [
-      "Agents are workloads: each gets its own federated identity and short-lived credentials, never a person's key, with the human who launched it recorded by the IdP or launcher, never by the agent.",
+      "Agents are workloads: each gets a federated identity and short-lived credentials, never a person's key, with the launching human recorded by the IdP or launcher. Cloud identity planes are starting to handle outbound hops too: AWS IAM Credential Broker (preview, 29 Nov 2026) issues short-lived OAuth tokens for external systems like Snowflake, Databricks and Salesforce via Okta, Entra ID or Auth0, including on-behalf-of exchange, while AWS Trusted Identity Propagation (25 Nov 2026) now carries caller identity across IAM federation, Roles Anywhere and outbound AWS-signed JWTs.",
       "Cloud AI inference is reopening the static-key gap. Datadog's State of Cloud Security 2026 (10 Nov 2026) found nearly half of organizations using Google Gemini and 17% using Amazon Bedrock rely on long-lived API keys, while attackers probe stolen cloud credentials for Bedrock access. Put AI inference keys in the same zero-key inventory and call models through short-lived workload identities.",
       "MCP servers check tokens too. The official Python MCP SDK's bearer auth \"had no way to check that a token was issued for your server\" before 1.30.0 and 2.2.0 (27 Oct 2026), so a token for another service got in. Check the audience on every MCP server the fleet runs.",
     ],
@@ -235,6 +235,8 @@ export const CHAPTERS = [
       { title: "Sentra: Inside the Qubole supply chain attack (9 Nov 2026)", url: "https://sentra.io/blog/breaches/inside-the-qubole-supply-chain-attack" },
       { title: "Unit 42: Dialing for Data, inside the Com's vishing attacks (20 Nov 2026)", url: "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/" },
       { title: "Datadog: State of Cloud Security 2026 (10 Nov 2026)", url: "https://www.datadoghq.com/state-of-cloud-security/" },
+      { title: "AWS: AWS IAM Credential Broker public preview (29 Nov 2026)", url: "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-iam-credential-broker-preview/" },
+      { title: "AWS: Trusted Identity Propagation for IAM federation and IAM Roles Anywhere (25 Nov 2026)", url: "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-iam/" },
       { title: "SonicWall SNWLID-2026-0014: SSL-VPN SAML and MFA bypass, CVE-2026-19868 (in CISA KEV 6 Nov 2026)", url: "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0014" },
     ],
   },

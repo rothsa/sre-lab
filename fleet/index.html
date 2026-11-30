@@ -169,7 +169,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
 <body>
 <nav class="site-nav" aria-label="Site" style="max-width:1180px"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../" aria-current="page">~/lab</a><a href="https://resume.sallyroth.dev/flix/">~/flix</a><a href="https://resume.sallyroth.dev/hire/" class="hire">~/coffee</a></nav>
 <main class="wrap">
-  <div class="kicker"><a href="../" style="color:inherit">SRE Lab</a> · agent fleets<span class="updated"> · updated <time datetime="2026-11-29">29 Nov 2026</time></span></div>
+  <div class="kicker"><a href="../" style="color:inherit">SRE Lab</a> · agent fleets<span class="updated"> · updated <time datetime="2026-11-30">30 Nov 2026</time></span></div>
   <h1>One Agent to Hundreds</h1>
   <p class="lede">Running hundreds of coding agents is not one agent times a hundred. Each jump in scale breaks something the smaller setup got away with: shared files, your review time, one coordinator's attention, then rate limits and cost. Step up one stage at a time. Each stage says what to add, what breaks without it, and how to tell you're ready for the next. Then an org layer on top shows how a company runs many of these ladders at once: one platform, team budgets, pooled limits and an audit trail.</p>
   <p class="lede">The main thread is <a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a>, Lauren Tan's published agent workflow, alongside what Stripe, Spotify, Uber, Cursor and Anthropic publish about their agent fleets and how Mitchell Hashimoto, Dex Horthy and Boris Cherny describe their own ramp-ups. Stage sizes are teaching breakpoints, not thresholds from a study.</p>
@@ -426,7 +426,7 @@ const S = {
   ballReview: ["Thorsten Ball on X: mandatory code review as we've known it is over (21 Oct 2026)", "https://x.com/thorstenball/status/2112833031358869589"],
   cc332: ["Claude Code CHANGELOG (v2.1.332, 25 Nov 2026: claude-code-desktop OTel service.name, oat02- token prefix, cloud auto-mode default)", "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21332"],
   cc330: ["Claude Code CHANGELOG (v2.1.330, 20 Nov 2026)", "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21330"],
-  cc305: ["Claude Code CHANGELOG (v2.1.305, 20 Oct 2026)", "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"],
+  cc305: ["Claude Code CHANGELOG (v2.1.305, 20 Oct 2026)", "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21305"],
   showUp: ["The Show-Up Attack: When Subagents Win Over Their Supervisor (arXiv 2610.27574, 20 Oct 2026)", "https://arxiv.org/abs/2610.27574"],
   authBench: ["Act on Your Behalf, Beyond Your Authorization: Benchmarking LLM Agent Authorization Alignment (arXiv 2610.27548, 20 Oct 2026, v2 21 Oct)", "https://arxiv.org/abs/2610.27548"],
   chaseManaged: ["Harrison Chase on X: managed deep agents, per-user credentials and memory (20 Oct 2026)", "https://x.com/hwchase17/status/2112602732984938689"],
@@ -459,11 +459,11 @@ const S = {
   ccMonitoring: ["Claude Code docs: monitoring usage (OpenTelemetry metrics and events)", "https://code.claude.com/docs/en/monitoring-usage"],
   ccManaged: ["Claude Code docs: deploy managed settings", "https://code.claude.com/docs/en/managed-settings"],
   apiVer: ["Claude API: Migrating to API version 2026-10-21 (21 Oct 2026)", "https://platform.claude.com/docs/en/api/migration-2026-10-21"],
-  cc307: ["Claude Code CHANGELOG (v2.1.307 added and v2.1.312 removed claude_code.safety_event, 21-27 Oct 2026)", "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"],
-  cc312: ["Claude Code CHANGELOG (v2.1.312, 27 Oct 2026: 24 concurrent prompt and agent hooks)", "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"],
+  cc307: ["Claude Code CHANGELOG (v2.1.307 added and v2.1.312 removed claude_code.safety_event, 21-27 Oct 2026)", "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21307"],
+  cc312: ["Claude Code CHANGELOG (v2.1.312, 27 Oct 2026: 24 concurrent prompt and agent hooks)", "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21312"],
   anthJudgment: ["Anthropic: How experts handle an agent's judgment calls (27 Oct 2026)", "https://www.anthropic.com/research/agents-judgment-calls"],
   whoApproved: ["Manji: Who Approved This? Coding agents, human accounts and merge-gate evidence (arXiv 2610.28683, 19 Oct 2026)", "https://arxiv.org/abs/2610.28683"],
-  cc310: ["Claude Code CHANGELOG (v2.1.310, 23 Oct 2026)", "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"],
+  cc310: ["Claude Code CHANGELOG (v2.1.310, 23 Oct 2026)", "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21310"],
   ballHow: ["Thorsten Ball on X: How I work with Agents, as of October 2026 (25 Oct 2026)", "https://x.com/thorstenball/status/2114386050638336082"],
   ballTrunk: ["Thorsten Ball on X: why are you still using branches? (29 Oct 2026)", "https://x.com/thorstenball/status/2115852581364801911"],
   ccGateway: ["Claude Code changelog: 2.1.316 (Oct 2026)", "https://github.com/anthropics/claude-code/releases/tag/v2.1.316"],
@@ -924,7 +924,7 @@ const STAGES = [
       ["Bill by identity, not by tool. GitHub calls its per-client usage split \"a best-effort grouping, not a verified identity\". Anthropic's Usage and Cost Analytics API (beta, 29 Oct 2026) groups cost by the user or service account behind each request, so give each agent its own service account.", ["ghMetricsClient", "costApi"]],
       ["Watch that telemetry filters stay alive across upgrades. Claude Code stopped sending claude_code.safety_event in 2.1.312 (27 Oct 2026), six days after adding it, and 2.1.332 (25 Nov) changed desktop Code tab sessions' default OpenTelemetry service.name to claude-code-desktop. Count blocks from tool_decision, pin OTEL_SERVICE_NAME or match both names, and alert when a team's count drops to zero.", ["cc307", "cc332"]],
       ["Token use is an input, not a target. Amazon's engineer guideline (Oct 2026): \"tokenmaxxing is at odds with frugality\". Pay \"special attention to the 10th percentile\" of adoption, and check whether heavy users' delivery rises to match.", "amazonSde"],
-      ["Review tiers set by the change's risk, published once for every team. The Claude Code team's classifier picks each change's tier, Zalando auto-approves the low-risk third, Imprint's CI marks about 10% of changes small-change, and Kiro merges its simple tier automatically. Addy Osmani (Oct 2026): \"scale your approvals based on risk\". Report each tier's share of changes next to its failure rate.", ["anthReview", "zalando", "larsonSmall", "kiroStable", "osmaniLayers"]],
+      ["Review tiers set by the change's risk, published once for every team. The Claude Code team's classifier picks each change's tier, Zalando auto-approves the low-risk third, Imprint's fast lane and single-person cloud-harness path grew from 10% to about half of changes by 22 Nov 2026, and Kiro merges its simple tier automatically. Addy Osmani (Oct 2026): \"scale your approvals based on risk\". Report each tier's share of changes next to its failure rate.", ["anthReview", "zalando", "larsonSmall", "larson100", "kiroStable", "osmaniLayers"]],
       ["One fleet number with two halves, per team: merge rate next to change failure rate, throughput next to stability. A team whose failures climb faster than its merges is scaling past its checks.", "dora"],
       ["Aim for fewer incidents, not the same number. On 5 Nov 2026 Thorsten Ball said he finds regressions \"far less of a problem with agents than with humans\", David Crawshaw reported \"shockingly few production errors\", and Cindy Sridharan said reliability \"should be *higher*\" with agent-written code. These are personal accounts, and they run against DORA's survey and Honeycomb's incident count (see Hundreds). Treat it as a target and check it with the fleet number.", ["sridharanSlo", "ballRegress", "crawshawErrors"]],
     ],

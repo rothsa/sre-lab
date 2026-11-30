@@ -247,6 +247,7 @@ export const CHAPTERS = [
       "Parsing the same field out of log lines in every query means it belongs in structured metadata, extracted once at ingest.",
       "A 429 is retryable, so node agents buffer, fall behind, and eventually drop recent logs right during an incident. Use durable buffering (Kafka or an object-storage queue) ahead of the store to absorb bursts without losing incident logs.",
       "One hot stream can get 429s while the tenant has headroom. Automatic stream sharding (`shard_streams`, on by default) splits it; if it's off, add a bounded label such as pod.",
+      "Cloud log stores also default to keeping logs forever, and override precedence differs by backend. Loki tenant `retention_stream` rules replace global ones, while AWS CloudWatch Logs account-level retention policies (9 Nov 2026, up to 20 per account and region by account or prefix) apply the longest matching rule on overlap. Check how overlaps resolve before setting a short baseline.",
     ],
     agentic: [
       "Investigation agents now read logs, which makes every log line untrusted input: OWASP's LLM01:2025 Prompt Injection covers instructions hidden in external content a model reads, and a user-controlled field logged verbatim can carry them. Filters won't reliably stop it, so limit scope instead: give the agent read-only log access and no tool that can send data out, so it never combines private data, untrusted content and external communication (Willison's lethal trifecta).",
@@ -265,6 +266,7 @@ export const CHAPTERS = [
       { title: "Loki: Ingesting OpenTelemetry logs (default index labels)", url: "https://grafana.com/docs/loki/latest/send-data/otel/" },
       { title: "OpenTelemetry: Logs data model", url: "https://opentelemetry.io/docs/specs/otel/logs/data-model/" },
       { title: "Loki retention", url: "https://grafana.com/docs/loki/latest/operations/storage/retention/" },
+      { title: "AWS: Amazon CloudWatch Logs announces account-level retention policies (9 Nov 2026)", url: "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-log-retention/" },
       { title: "Loki request validation and rate limits", url: "https://grafana.com/docs/loki/latest/operations/request-validation-rate-limits/" },
       { title: "Loki 2.9 docs: Observability (distributor metrics)", url: "https://grafana.com/docs/loki/v2.9.x/operations/observability/" },
       { title: "Grafana Alloy: loki.process", url: "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.process/" },
