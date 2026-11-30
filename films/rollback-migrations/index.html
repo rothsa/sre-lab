@@ -75,8 +75,9 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../../" aria-current="page">~/lab</a></nav>
-<div class="film-wrap">
+<main class="film-wrap" id="main">
   <div class="kicker"><a href="../../">SRE Lab</a> · <a href="../../delivery/#rollback-migrations">Delivery</a> · film · recorded 15 Nov 2026</div>
   <h1 class="page">Schema-change safety</h1>
   <div id="viewport">
@@ -214,7 +215,7 @@
   </div>
   <p id="caption" aria-live="off"></p>
   <p class="film-note">Narration is a synthetic voice reading a shortened version of the chapter's steps. Anything on screen marked as an example is made up. The <a href="../../delivery/#rollback-migrations">chapter itself</a> has the sources and is updated more often than this film.</p>
-</div>
+</main>
 <script type="application/json" id="film-data">{"narration": ["Schema-change safety. Hundreds of teams change schemas on shared databases every week. What guardrails make sure no single team's migration causes an outage, and keep rollback possible? First, we follow one team renaming a column with expand and contract. Then, what lets hundreds of teams change shared schemas without one of them causing an outage.", "Why expand and contract? During a rolling deploy, old code and new code run together. And a rollback brings old code back. So every version has to work against whatever the schema is right now.", "Expand first. Add the full name column as nullable. Deploy version two, which writes both columns and still reads name. Then backfill in small batches, throttled on replica lag. If you roll back to version one, you lose nothing.", "Version three reads full name and still writes both. Version four stops writing name. Drop the name column only once version four runs everywhere. After the drop, a rollback to version three breaks.", "That needs every team to get it right every time, and they won't. So C I lints every migration. Squawk lints Postgres S Q L. Strong migrations blocks unsafe Rails migrations, such as a non-concurrent index or a column drop. Only a database reviewer can override, and you count the overrides.", "Set timeouts once, on the role that migrations log in as. Then a D D L statement stuck behind a long query fails fast, instead of queueing every query behind it, whatever tool ran it. GoCardless saw that queue. Sentry's twenty twenty-four outage came from a raw S Q L migration with no timeouts.", "Approved migrations go into a queue. GitHub's skeefree runs alters through ghost, one per cluster at a time, when the cluster is idle, and posts progress on the pull request. Throttle on replica lag, and track how long migrations wait in the queue.", "The drop needs its own gate. On a shared database you may not know every reader. Build a reader list from query logs, and allow the drop only after nothing else has read the column for a set period. One writing service per table makes this easier.", "Down migrations don't save you here. Recreating a column doesn't bring its data back. Skeefree turns a drop into a rename first, so it can still be undone."], "seconds": [22.74, 12.71, 15.45, 13.5, 20.71, 21.18, 16.87, 15.72, 10.28]}</script>
 <script src="../film.js"></script>
 </body>

@@ -67,8 +67,9 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../../" aria-current="page">~/lab</a></nav>
-<div class="film-wrap">
+<main class="film-wrap" id="main">
   <div class="kicker"><a href="../../">SRE Lab</a> · <a href="../../delivery/#ci-pipeline">Delivery</a> · film · recorded 15 Nov 2026</div>
   <h1 class="page">CI as a shared service</h1>
   <div id="viewport">
@@ -198,7 +199,7 @@
   </div>
   <p id="caption" aria-live="off"></p>
   <p class="film-note">Narration is a synthetic voice reading a shortened version of the chapter's steps. Anything on screen marked as an example is made up. The <a href="../../delivery/#ci-pipeline">chapter itself</a> has the sources and is updated more often than this film.</p>
-</div>
+</main>
 <script type="application/json" id="film-data">{"narration": ["C I as a shared service. Two thousand engineers share one C I. What has to stay fast and trusted for a pull request to merge, and which numbers tell you it is slipping? We follow one pull request through C I. With two thousand engineers on the same system, the job is keeping the shared parts fast and trusted: the runners, the cache, the required checks, and the way into main.", "A push or a pull request emits an event. Every workflow whose trigger matches queues jobs, and each job waits for a runner with matching labels. Queue time is a separate number from run time. On a busy shared C I, it is often the larger one.", "The runner fleet is a platform service. Track queue time per runner label, and autoscale on job events or with Actions Runner Controller. Use ephemeral runners: one job, then de-register. That flag wipes nothing, so the autoscaler destroys the V M or pod and starts a fresh one. Scale-in never kills a running job.", "Each job checks out the exact commit, or for a pull request, a merge ref. It restores dependencies from a cache keyed on the lockfile hash. GitHub's default is ten gigabytes of cache per repository, oldest evicted first, so a big monorepo runs cold. Every branch can restore from the default branch, so keep that cache warm.", "Tests fan out as parallel jobs, from a matrix or GitLab's needs keyword. In a monorepo, testing everything on every commit grows with the repo, not with the change. Trigger jobs on changed paths, build only affected targets, and split the work into child pipelines.", "On main, packaging pushes one image to the registry and records its digest. Long-lived cloud keys stored in C I are a high-value target. With O I D C, each job gets a short-lived token. The cloud role checks its repo, ref and environment claims, so there is nothing long-lived to steal.", "Each job reports a status, and branch protection lists the checks that must pass. Across thousands of tests, a small flake rate per test makes many runs fail somewhere, and each flake blocks a merge. Track flake rate per test, move flaky tests out of the required set, and give them owners.", "With strict up-to-date checks, each merge sends every other open pull request back to rerun, and authors race to rebase. A merge queue on GitHub, or a merge train on GitLab, tests each change against the latest base plus the changes ahead of it. Chapter eight covers running one."], "seconds": [23.83, 16.36, 21.4, 22.27, 18.41, 20.57, 18.88, 18.47]}</script>
 <script src="../film.js"></script>
 </body>

@@ -73,8 +73,10 @@ footer a { color: var(--accent); }
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site" style="max-width:920px"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../" aria-current="page">~/lab</a><a href="https://resume.sallyroth.dev/flix/">~/flix</a><a href="https://resume.sallyroth.dev/hire/" class="hire">~/coffee</a></nav>
 <div class="wrap">
+  <main id="main">
   <div class="kicker"><a href="../" style="color:inherit">SRE Lab</a> · uptime<span class="updated"> · updated <time datetime="2026-11-16">16 Nov 2026</time></span></div>
   <h1>Down or Me</h1>
   <p class="lede">Checks these services every 5 minutes. When something looks wrong, an AI classifier (Jev) decides whether it's a real outage, degraded, planned maintenance, a blip, or a problem on the monitor's side, and how confident it reports being. Verdicts under 80% confidence are marked for a human look.</p>
@@ -106,6 +108,7 @@ footer a { color: var(--accent); }
     </ul>
   </section>
   <div data-lab-feedback="Feedback on Down or Me" data-lab-title="Down or Me"></div>
+  </main>
   <footer>Part of <a href="../">SRE Lab</a> by Sally Roth · <a href="https://resume.sallyroth.dev">resume.sallyroth.dev</a></footer>
 </div>
 <script src="/site-chrome.js" defer></script>

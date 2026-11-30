@@ -75,7 +75,8 @@ a.tool::before {
   content: ""; position: absolute; left: 18px; top: 20px; width: 24px; height: 24px; background: var(--leaf);
   border-radius: 0 70% 0 70%; transform: rotate(-12deg); box-shadow: inset -3px 3px 0 color-mix(in srgb, var(--leaf2) 60%, transparent);
 }
-a.tool:hover, a.tool:focus-visible { border-color: var(--accent); outline: none; box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--accent) 60%, transparent); }
+a.tool:hover, a.tool:focus-visible { border-color: var(--accent); box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--accent) 60%, transparent); }
+a.tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) { a.tool:hover, a.tool:focus-visible { transform: translateY(-2px) rotate(-.25deg); } }
 a.tool strong { font-family: var(--font-display); font-weight: 800; font-size: 21px; }
 a.tool span { color: var(--muted); }
@@ -114,8 +115,10 @@ a.tool .upd.fresh { background: var(--accent); border-color: var(--accent); colo
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="wrap">
   <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../">~/lab</a><a href="https://resume.sallyroth.dev/flix/">~/flix</a><a href="https://resume.sallyroth.dev/hire/" class="hire">~/coffee</a></nav>
+  <main id="main">
   <div class="kicker"><a href="../" style="color:inherit">SRE Lab</a> · changelog<span class="updated"> · updated <time datetime="2026-11-30">30 Nov 2026</time></span></div>
   <h1 id="changelog-h">Changelog</h1>
   <section class="changelog" aria-labelledby="changelog-h" style="margin-top:12px">
@@ -482,6 +485,7 @@ a.tool .upd.fresh { background: var(--accent); border-color: var(--accent); colo
     </ul></details>
   </section>
   <div data-lab-feedback="Feedback on the Changelog" data-lab-title="SRE Lab Changelog"></div>
+  </main>
   <footer><a href="../">SRE Lab</a> · <a href="https://resume.sallyroth.dev">resume.sallyroth.dev</a> · <a href="https://github.com/rothsa/sre-lab">source</a> · <a href="feed.xml">RSS</a></footer>
 </div>
 <script src="/site-chrome.js" defer></script>

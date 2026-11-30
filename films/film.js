@@ -88,6 +88,7 @@ jaguar:'<svg viewBox="0 0 120 120"><path d="M18 90 Q0 84 6 64" fill="none" strok
   show(0); stage.classList.add("paused"); label();
 
   const wrap = document.querySelector(".film-wrap");
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   if (!window.__sreLabChrome) {
     const sc = document.createElement("script");
     sc.src = "/site-chrome.js";
@@ -102,11 +103,11 @@ jaguar:'<svg viewBox="0 0 120 120"><path d="M18 90 Q0 84 6 64" fill="none" strok
       navEl.className = "film-playlist";
       navEl.setAttribute("aria-label", "Film playlist");
       const prevHtml = info.prev
-        ? `<a class="fp-link" href="../${info.prev.slug}/">← ${info.prev.title}</a>`
+        ? `<a class="fp-link" href="../${esc(info.prev.slug)}/">← ${esc(info.prev.title)}</a>`
         : `<span class="fp-dim">Start of track</span>`;
-      const midHtml = `<a class="fp-mid" href="../#${info.trackId}">${info.trackTitle} · ${info.index} / ${info.total}</a>`;
+      const midHtml = `<a class="fp-mid" href="../#${esc(info.trackId)}">${esc(info.trackTitle)} · ${esc(info.index)} / ${esc(info.total)}</a>`;
       const nextHtml = info.next
-        ? `<a class="fp-link fp-next" href="../${info.next.slug}/">Next: ${info.next.title} →</a>`
+        ? `<a class="fp-link fp-next" href="../${esc(info.next.slug)}/">Next: ${esc(info.next.title)} →</a>`
         : `<a class="fp-link" href="../">All films →</a>`;
       navEl.innerHTML = `${prevHtml}${midHtml}${nextHtml}`;
       const noteEl = wrap.querySelector(".film-note");
@@ -117,7 +118,7 @@ jaguar:'<svg viewBox="0 0 120 120"><path d="M18 90 Q0 84 6 64" fill="none" strok
         upNext.id = "film-next-banner";
         upNext.className = "film-upnext";
         upNext.hidden = true;
-        upNext.innerHTML = `<span>Up next in ${info.trackTitle}:</span> <a href="../${info.next.slug}/">▶ ${info.next.title} →</a>`;
+        upNext.innerHTML = `<span>Up next in ${esc(info.trackTitle)}:</span> <a href="../${esc(info.next.slug)}/">▶ ${esc(info.next.title)} →</a>`;
         wrap.insertBefore(upNext, navEl);
       }
     }).catch(() => {});
@@ -142,7 +143,7 @@ jaguar:'<svg viewBox="0 0 120 120"><path d="M18 90 Q0 84 6 64" fill="none" strok
         <input type="text" name="website" class="fb-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="fb-foot">
           <span class="fb-status" aria-live="polite"></span>
-          <a href="${issueHref}" target="_blank" rel="noopener">or open a GitHub issue</a>
+          <a href="${esc(issueHref)}" target="_blank" rel="noopener">or open a GitHub issue</a>
         </div>
       </form>`;
     wrap.appendChild(box);

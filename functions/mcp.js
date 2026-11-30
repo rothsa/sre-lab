@@ -6,6 +6,8 @@
 // deployed changelog/index.html. A new explainer needs one line in EXPLAINERS;
 // scripts/test-mcp.mjs fails if one is missing.
 import { withSpan } from "../worker/src/telemetry.js";
+import { readBodyCapped } from "../worker/src/untrusted.js";
+import { withSecurityHeaders } from "../worker/src/security-headers.js";
 import { CHAPTERS as agentic } from "../agentic/diagrams.js";
 import { CHAPTERS as cardinality } from "../cardinality/diagrams.js";
 import { CHAPTERS as delivery } from "../delivery/diagrams.js";
@@ -21,7 +23,12 @@ import { CHAPTERS as security } from "../security/diagrams.js";
 import { CHAPTERS as terraform } from "../terraform/diagrams.js";
 
 const ORIGIN = "https://lab.sallyroth.dev";
-const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
+// The handshake-based revisions (initialize, then plain JSON-RPC over POST). 2025-11-25 changes
+// nothing a tools-only, stateless JSON server has to do differently from 2025-06-18.
+// 2026-07-28 is a different protocol shape (no initialize; the version rides in each request's
+// _meta, and server/discover is mandatory) and is not implemented, so it is not listed: a client
+// that speaks both falls back to initialize when it gets a plain 400 for its version header.
+const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 
 export const EXPLAINERS = [
   { page: "agentic", title: "Agentic Engineering", chapters: agentic },
@@ -216,7 +223,17 @@ function listChapters(ex) {
 }
 
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", apos: "'", nbsp: " ", rarr: "→" };
-const decode = (s) => s.replace(/&(#?\w+);/g, (m, e) => ENTITIES[e] ?? (e[0] === "#" ? String.fromCodePoint(Number(e.slice(1)) || 32) : m));
+// Named references from the table, plus decimal (&#39;) and hex (&#x27;) numeric ones. As in
+// HTML, a number that is not a character (zero, a surrogate, past U+10FFFF) becomes U+FFFD.
+function decode(s) {
+  return s.replace(/&(#?\w+);/g, (m, e) => {
+    if (ENTITIES[e] !== undefined) return ENTITIES[e];
+    const num = /^#(?:x([0-9a-f]+)|(\d+))$/i.exec(e);
+    if (!num) return m;
+    const cp = num[1] !== undefined ? parseInt(num[1], 16) : parseInt(num[2], 10);
+    return cp > 0 && cp <= 0x10ffff && !(cp >= 0xd800 && cp <= 0xdfff) ? String.fromCodePoint(cp) : "\uFFFD";
+  });
+}
 
 // Parses the <details> blocks of changelog/index.html into days of items.
 export function parseChangelog(html, days = 3) {
@@ -347,7 +364,16 @@ export async function handleRpc(msg, ctx) {
 
 // ---- HTTP ------------------------------------------------------------------
 
-const MAX_BODY = 16 * 1024;
+const MAX_BODY = 16 * 1024; // bytes
+
+// Origin policy. The transport spec says servers MUST validate Origin "to prevent DNS rebinding
+// attacks", which it describes as remote websites reaching "local MCP servers". That attack
+// borrows the browser's network position or the user's credentials. This server has neither to
+// lend: it is on the public internet, takes no cookies or tokens, keeps no session and only
+// reads published pages, so a page on any origin gets exactly what curl gets. Every Origin is
+// therefore a valid one here, none is answered with 403, and `Access-Control-Allow-Origin: *`
+// (never with Allow-Credentials) is deliberate so browser-based clients can read the replies.
+// Revisit this the day the endpoint gains auth, state or a write.
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -355,20 +381,32 @@ const CORS = {
   "Access-Control-Max-Age": "86400",
 };
 const json = (body, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...CORS } });
+  new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...CORS } });
 
 const HELP =
   "MCP endpoint for SRE Lab (read-only). POST JSON-RPC here, or connect with:\n" +
   "  claude mcp add --transport http sre-lab https://lab.sallyroth.dev/mcp\n";
 
-export async function onRequest({ request, env }) {
+// `_headers` does not apply to Functions, so the security headers are added here.
+export async function onRequest(context) {
+  return withSecurityHeaders(await respond(context));
+}
+
+async function respond({ request, env }) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (request.method !== "POST") {
     return new Response(HELP, { status: 405, headers: { Allow: "POST, OPTIONS", "Content-Type": "text/plain; charset=utf-8", ...CORS } });
   }
   return withSpan("http.post.mcp", { route: "/mcp" }, async (span) => {
-    const raw = await request.text();
-    if (raw.length > MAX_BODY) {
+    // "If the server receives a request with an invalid or unsupported MCP-Protocol-Version, it
+    // MUST respond with 400 Bad Request." No header is fine: older clients do not send one.
+    const version = request.headers.get("mcp-protocol-version");
+    if (version !== null && !PROTOCOL_VERSIONS.includes(version.trim())) {
+      span.setAttribute("http_status", 400);
+      return json(rpcError(null, -32600, `Unsupported MCP-Protocol-Version. Supported: ${PROTOCOL_VERSIONS.join(", ")}`), 400);
+    }
+    const raw = await readBodyCapped(request, MAX_BODY);
+    if (raw === null) {
       span.setAttribute("http_status", 413);
       return json(rpcError(null, -32600, "Request too large"), 413);
     }

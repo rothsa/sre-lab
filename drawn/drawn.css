@@ -3,16 +3,16 @@
    chapters. Each chapter is a diagram you step through, then study aids underneath. */
 :root {
   --bg: #eef5e6; --bg2: #dcebcf; --panel: #fbfdf6; --fg: #14261a; --muted: #4a6250; --rule: #c4d9b3; --soft: #e3efd8;
-  --accent: #1f7a3a; --accent-soft: #d7ebd0; --store: #f4ecd7; --warn: #b45309; --good: #15803d;
+  --accent: #1f7a3a; --accent-fg: #fff; --accent-soft: #d7ebd0; --store: #f4ecd7; --warn: #b45309; --good: #15803d;
   --font-display: "Archivo", "Segoe UI", system-ui, sans-serif;
   --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg: #08130d; --bg2: #0d2016; --panel: #102318; --fg: #e3f0de; --muted: #9fb8a2; --rule: #21402c; --soft: #0d2016; --accent: #8fdc7a; --accent-soft: #1a3b26; --store: #252014; --warn: #f0a24c; --good: #4ade80; color-scheme: dark; }
+  :root:not([data-theme="light"]) { --bg: #08130d; --bg2: #0d2016; --panel: #102318; --fg: #e3f0de; --muted: #9fb8a2; --rule: #21402c; --soft: #0d2016; --accent: #8fdc7a; --accent-fg: #08130d; --accent-soft: #1a3b26; --store: #252014; --warn: #f0a24c; --good: #4ade80; color-scheme: dark; }
 }
-:root[data-theme="dark"] { --bg: #08130d; --bg2: #0d2016; --panel: #102318; --fg: #e3f0de; --muted: #9fb8a2; --rule: #21402c; --soft: #0d2016; --accent: #8fdc7a; --accent-soft: #1a3b26; --store: #252014; --warn: #f0a24c; --good: #4ade80; color-scheme: dark; }
+:root[data-theme="dark"] { --bg: #08130d; --bg2: #0d2016; --panel: #102318; --fg: #e3f0de; --muted: #9fb8a2; --rule: #21402c; --soft: #0d2016; --accent: #8fdc7a; --accent-fg: #08130d; --accent-soft: #1a3b26; --store: #252014; --warn: #f0a24c; --good: #4ade80; color-scheme: dark; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -30,6 +30,8 @@ nav.toc details { background: var(--panel); border: 1px solid var(--rule); borde
 nav.toc summary { cursor: pointer; font-weight: 600; }
 nav.toc ol { margin: 8px 0 0; padding-left: 22px; display: grid; gap: 4px; font-size: 14.5px; }
 nav.toc a { color: var(--fg); text-decoration: none; }
+nav.toc li.toc-all { list-style: none; margin: 6px 0 0 -22px; padding-top: 8px; border-top: 1px solid var(--rule); }
+nav.toc li.toc-all a { color: var(--accent); font-weight: 600; }
 nav.toc a:hover, nav.toc a:focus-visible, nav.toc a[aria-current="true"] { color: var(--accent); text-decoration: underline; }
 .chapter { padding-top: 26px; border-top: 1px solid var(--rule); margin-top: 26px; scroll-margin-top: 12px; }
 .chapter h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(24px, 3.6vw, 32px); margin: 0 0 4px; }
@@ -37,7 +39,7 @@ nav.toc a:hover, nav.toc a:focus-visible, nav.toc a[aria-current="true"] { color
 .chapter .q { color: var(--muted); margin: 0 0 14px; font-size: 17px; }
 .chapter .film-link { margin: -4px 0 14px; font-size: 15px; }
 .chapter .film-link a { color: var(--accent); font-weight: 600; text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 4px 14px; background: var(--panel); }
-.chapter .film-link a:hover, .chapter .film-link a:focus-visible { border-color: var(--accent); outline: none; }
+.chapter .film-link a:hover, .chapter .film-link a:focus-visible { border-color: var(--accent); }
 .chapter .film-link span { color: var(--muted); font-family: var(--font-mono); font-size: 12.5px; margin-left: 8px; }
 figure.diagram { margin: 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
 figure.diagram:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -45,12 +47,12 @@ figure.diagram:focus-visible { outline: 2px solid var(--accent); outline-offset:
 .frame svg { display: block; width: 100%; min-width: 560px; height: auto; color: var(--fg); font-family: var(--font-body); }
 .controls { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-top: 1px solid var(--rule); background: var(--soft); flex-wrap: wrap; }
 .controls button { font: inherit; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--rule); background: var(--panel); color: var(--fg); cursor: pointer; }
-.controls button:hover:not(:disabled), .controls button:focus-visible { border-color: var(--accent); outline: none; }
+.controls button:hover:not(:disabled), .controls button:focus-visible { border-color: var(--accent); }
 .controls button:disabled { opacity: .45; cursor: default; }
 .controls .count { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
 .controls .hint { margin-left: auto; font-size: 12.5px; color: var(--muted); }
 figcaption { padding: 12px 14px 14px; font-size: 16px; min-height: 4.2em; }
-.aids { display: grid; gap: 14px; margin-top: 14px; }
+.aids { display: grid; gap: 14px; margin-top: 14px; align-items: start; }
 @media (min-width: 760px) { .aids { grid-template-columns: 1fr 1fr; } }
 .aids > * { min-width: 0; } .chapter :not(pre) > code, .aid a { overflow-wrap: anywhere; } /* long identifiers wrap instead of widening the page */
 .aid { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; }
@@ -96,7 +98,7 @@ svg.stepping .d-edge.flow path { stroke-dasharray: 7 5; animation: march .8s lin
 
 /* Header link back to the lab */
 .kicker a { color: inherit; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
-.kicker a:hover, .kicker a:focus-visible { border-bottom-color: var(--accent); outline: none; }
+.kicker a:hover, .kicker a:focus-visible { border-bottom-color: var(--accent); }
 /* Side-by-side code */
 .codes { display: grid; gap: 10px; margin-top: 14px; grid-template-columns: 1fr; }
 @media (min-width: 900px) { .codes { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); } }
@@ -144,11 +146,13 @@ nav.site-nav { max-width: 1180px; }
 .fb-form textarea:focus-visible, .fb-form input[type="text"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
 .fb-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .fb-row input[type="text"] { flex: 1 1 220px; }
-.fb-row button { font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.fb-row button { font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-fg); cursor: pointer; }
 .fb-row button:disabled { opacity: .55; cursor: default; }
 .fb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .fb-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
 .fb-status.ok { color: var(--good); font-weight: 600; }
 .fb-status.err { color: var(--warn); font-weight: 600; }
 .toc-fb { margin-top: 10px; width: 100%; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--accent); background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 8px 12px; cursor: pointer; text-align: left; }
-.toc-fb:hover, .toc-fb:focus-visible { border-color: var(--accent); outline: none; }
+.toc-fb:hover, .toc-fb:focus-visible { border-color: var(--accent); }
+/* Keyboard focus ring for the controls above that only changed border colour. */
+.chapter .film-link a:focus-visible, .controls button:focus-visible, .kicker a:focus-visible, .toc-fb:focus-visible, .fb-row button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

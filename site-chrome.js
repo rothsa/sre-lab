@@ -56,7 +56,11 @@
     return score;
   }
 
+  // Search is a modal dialog holding a search field and a plain list of result links (no listbox roles).
+  // Up and Down move real focus through the links, so a screen reader reads each one. Tab stays inside,
+  // Escape closes from anywhere, and focus goes back to whatever opened it.
   let modal = null;
+  let opener = null;
   let activeIdx = 0;
   let shownItems = [];
 
@@ -67,11 +71,11 @@
     modal.hidden = true;
     modal.innerHTML = `<div class="lab-search-dialog" role="dialog" aria-modal="true" aria-label="Search SRE Lab">
       <div class="lab-search-top">
-        <input type="search" id="lab-search-input" placeholder="Search chapters, films, tools, 318 incidents..." autocomplete="off" spellcheck="false">
+        <input type="search" id="lab-search-input" aria-label="Search SRE Lab" aria-describedby="lab-search-meta" placeholder="Search chapters, films, tools, 318 incidents..." autocomplete="off" spellcheck="false">
         <button type="button" class="lab-search-close" aria-label="Close search">Esc</button>
       </div>
-      <div class="lab-search-meta" id="lab-search-meta">Type to search across SRE Lab</div>
-      <ul class="lab-search-list" id="lab-search-list" role="listbox"></ul>
+      <div class="lab-search-meta" id="lab-search-meta" role="status">Type to search across SRE Lab</div>
+      <ul class="lab-search-list" id="lab-search-list" aria-label="Results"></ul>
     </div>`;
     document.body.appendChild(modal);
 
@@ -91,21 +95,20 @@
       meta.textContent = query
         ? `${items.length} top match${items.length === 1 ? "" : "es"}`
         : "Jump to a tool, explainer, film, or incident";
-      list.innerHTML = items.map((it, idx) => `<li role="option" aria-selected="${idx === 0}">
-        <a href="${esc(it.url)}" data-idx="${idx}">
+      list.innerHTML = items.map((it, idx) => `<li>
+        <a href="${esc(it.url)}" data-idx="${idx}"${idx === 0 ? ' class="ls-active"' : ""}>
           <span class="ls-head"><strong>${esc(it.title)}</strong><em class="ls-tag ls-${esc(it.type)}">${esc(it.section || it.type)}</em></span>
           ${it.text ? `<span class="ls-sub">${esc(it.text.slice(0, 125))}</span>` : ""}
         </a>
       </li>`).join("");
     }
 
-    function updateActive(nextIdx) {
-      if (!shownItems.length) return;
-      activeIdx = (nextIdx + shownItems.length) % shownItems.length;
-      const rows = list.querySelectorAll("li");
-      rows.forEach((li, i) => {
-        li.setAttribute("aria-selected", String(i === activeIdx));
-        if (i === activeIdx) li.scrollIntoView({ block: "nearest" });
+    // Highlight result `idx` and move focus to its link. Enter in the search field opens the highlighted one.
+    function setActive(idx) {
+      activeIdx = idx;
+      list.querySelectorAll("a").forEach((a, i) => {
+        a.classList.toggle("ls-active", i === idx);
+        if (i === idx) { a.focus(); a.scrollIntoView({ block: "nearest" }); }
       });
     }
 
@@ -128,14 +131,31 @@
 
     input.addEventListener("input", runQuery);
     input.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowDown") { e.preventDefault(); updateActive(activeIdx + 1); }
-      else if (e.key === "ArrowUp") { e.preventDefault(); updateActive(activeIdx - 1); }
-      else if (e.key === "Enter" && shownItems[activeIdx]) {
+      if (e.key === "Enter" && shownItems[activeIdx]) {
         e.preventDefault();
         location.href = shownItems[activeIdx].url;
-      } else if (e.key === "Escape") {
+      }
+    });
+    list.addEventListener("focusin", (e) => {
+      const a = e.target.closest("a[data-idx]");
+      if (a && Number(a.dataset.idx) !== activeIdx) setActive(Number(a.dataset.idx));
+    });
+    modal.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { e.preventDefault(); closeSearch(); return; }
+      const inInput = e.target === input;
+      const onLink = e.target.closest?.("a[data-idx]");
+      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && (inInput || onLink) && shownItems.length) {
         e.preventDefault();
-        closeSearch();
+        const next = inInput ? (e.key === "ArrowDown" ? 0 : shownItems.length - 1) : activeIdx + (e.key === "ArrowDown" ? 1 : -1);
+        if (next < 0 || next >= shownItems.length) input.focus(); else setActive(next);
+      } else if (e.key === "Tab") {
+        // Keep Tab inside the dialog: wrap from the last control to the first and back.
+        const stops = [...modal.querySelectorAll("input, button, a[href]")];
+        const first = stops[0], last = stops[stops.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      } else if (onLink && e.key.length === 1 && e.key !== " " && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        input.focus(); // typing on a result carries on in the search field
       }
     });
     closeBtn.addEventListener("click", closeSearch);
@@ -146,15 +166,21 @@
 
   function openSearch() {
     const m = ensureModal();
-    m.hidden = false;
     const input = m.querySelector("#lab-search-input");
+    if (!m.hidden) { input.focus(); return; }
+    opener = document.activeElement;
+    m.hidden = false;
     input.value = "";
     input.focus();
     m._runQuery();
   }
 
   function closeSearch() {
-    if (modal) modal.hidden = true;
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    const back = opener && opener.isConnected && opener !== document.body ? opener : document.getElementById("lab-search-open");
+    opener = null;
+    if (back) back.focus();
   }
 
   function mountFeedbackWidgets() {
@@ -259,7 +285,9 @@
       applyTheme(next, true);
     });
 
-    tools.append(filmsLink, searchBtn, themeBtn);
+    tools.append(filmsLink, searchBtn);
+    // A page that only has one theme sets data-theme-locked and gets no toggle.
+    if (!document.documentElement.hasAttribute("data-theme-locked")) tools.append(themeBtn);
     nav.appendChild(tools);
     applyTheme(getEffectiveTheme(), false);
   }

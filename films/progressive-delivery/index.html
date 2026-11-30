@@ -69,8 +69,9 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../../" aria-current="page">~/lab</a></nav>
-<div class="film-wrap">
+<main class="film-wrap" id="main">
   <div class="kicker"><a href="../../">SRE Lab</a> · <a href="../../delivery/#progressive-delivery">Delivery</a> · film · recorded 15 Nov 2026</div>
   <h1 class="page">Rollout policy as a platform default</h1>
   <div id="viewport">
@@ -222,7 +223,7 @@
   </div>
   <p id="caption" aria-live="off"></p>
   <p class="film-note">Narration is a synthetic voice reading a shortened version of the chapter's steps. Anything on screen marked as an example is made up. The <a href="../../delivery/#progressive-delivery">chapter itself</a> has the sources and is updated more often than this film.</p>
-</div>
+</main>
 <script type="application/json" id="film-data">{"narration": ["Rollout policy as a platform default. How do you make wave-based, metric-gated rollout the default for every service in the fleet, and how do you measure how much of the fleet actually uses it? There are two halves. First, one service's canary, as the worked example. Then, how the platform gives every service that canary by default, and checks that it does.", "Google's S R E workbook says most of its incidents start with a binary or config push. So code, config and flag pushes all go out in steps, with a metric gate. And no team should have to build that machinery itself.", "The default lives in the service template. A new service on the golden path starts as a Rollout, with standard steps and the shared analysis already wired in. A team that does nothing gets the safe path.", "Here is one service. Argo C D syncs a new image. The Rollouts controller creates a canary replica set, and tells the router to send it twenty percent of traffic. Stable stays fully scaled, so traffic can snap back.", "An analysis run queries Prometheus on an interval. Say, requests that did not return a five hundred error, over all requests, at ninety-five percent or better. Past the failure limit, the rollout aborts and the canary drops to zero. An inconclusive result pauses for a human.", "Teams shouldn't each write that query. The platform ships analysis templates built from service level indicators, with the empty-result guard already in. Google advises keeping canary metrics to about a dozen. Prometheus is now in every deploy path, so analysis run errors alert the platform team.", "Argo Rollouts works inside one cluster. So regional waves come from Argo C D Progressive Syncs, which is in beta, or from your deploy system. Count the deploys that reached a second region before the first finished its bake. The target is zero.", "Defaults drift unless something checks them. A validating admission policy can catch a production Deployment that skips the Rollout. Run it in Warn and Audit first, fix what shows up, then switch to Deny.", "Some services need an exception: a singleton, a batch job, or too little traffic to judge. Each exception gets an owner and an end date. A list that only grows means the policy is failing.", "The scorecard says how much of the fleet really uses it. Argo Rollouts exports two metrics, rollout info and analysis run info. Join them with deploy records to get the share of production deploys that ran a gated canary, per org.", "Then check that the gate does work. Compare change fail rate, the DORA measure, for gated and ungated services, and count aborts per hundred deploys. A gate that never aborts is probably watching the wrong metric."], "seconds": [22.46, 14.91, 13.1, 14.93, 18.94, 20.07, 16.92, 13.14, 12.8, 16.13, 14.14]}</script>
 <script src="../film.js"></script>
 </body>

@@ -79,8 +79,9 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../../" aria-current="page">~/lab</a></nav>
-<div class="film-wrap">
+<main class="film-wrap" id="main">
   <div class="kicker"><a href="../../">SRE Lab</a> · <a href="../../delivery/#gitops">Delivery</a> · film · recorded 15 Nov 2026</div>
   <h1 class="page">Desired-state control across hundreds of clusters</h1>
   <div id="viewport">
@@ -220,7 +221,7 @@
   </div>
   <p id="caption" aria-live="off"></p>
   <p class="film-note">Narration is a synthetic voice reading a shortened version of the chapter's steps. Anything on screen marked as an example is made up. The <a href="../../delivery/#gitops">chapter itself</a> has the sources and is updated more often than this film.</p>
-</div>
+</main>
 <script type="application/json" id="film-data">{"narration": ["Desired-state control across hundreds of clusters. With Argo C D managing hundreds of clusters, how do you know how much of the fleet matches Git right now, and what is the policy when someone has to change production by hand? Git holds the desired state, and Argo C D pulls it into each cluster. So there are two questions. How much of the fleet matches Git right now? And who may make it not match?", "A change is a commit. An engineer merges a reviewed pull request, or C I opens one that bumps an image digest. Git history is the audit log and the undo button, whether that's for one app or three hundred clusters.", "A webhook triggers a refresh. Without one, the controller polls every hundred and twenty seconds, plus up to sixty of jitter. The repo server renders Helm or Kustomize into plain manifests. With thousands of apps, shard the controller by cluster, add repo servers, and set a target for ninety-ninth percentile reconcile time.", "The controller diffs Git against live state. If they are the same, the app is Synced. If they differ, it is Out Of Sync. Health is separate, so an app can be Synced and Degraded at the same time. Rollback is a git revert.", "Application Sets create one Application per target, such as every cluster labeled env prod. A new cluster gets the standard set with no YAML written. Count the clusters missing any of it. Progressive Syncs, a beta feature that is off until you enable it, step a change through clusters by label and wait for Healthy.", "Drift is when someone runs kube control edit. The app goes Out Of Sync. With self heal on, and it is off by default, Argo C D puts Git's value back within seconds. For production, make auto-sync, prune and self heal the platform default.", "Drift is a fleet metric. Argo C D's app info metric carries sync status and health status. Count Out Of Sync apps by project and by cluster, and how long each has been out. Minutes is a sync in flight. Days means a second source of truth.", "Break-glass is for when Git is too slow. Write down who may do it, and how. Set a deny sync window, or turn auto-sync off, for that one app. Make the fix. Land the same change in Git. Turn sync back on. The manual sync setting keeps a human sync path open in the meantime.", "Then measure break-glass. Count events per month, how long sync stayed paused, and whether Git caught up. A pause with no matching commit afterwards is drift that someone chose and then forgot."], "seconds": [24.02, 15.08, 21.59, 13.97, 20.8, 16.45, 16.36, 18.65, 12.03]}</script>
 <script src="../film.js"></script>
 </body>

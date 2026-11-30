@@ -78,8 +78,9 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../../" aria-current="page">~/lab</a></nav>
-<div class="film-wrap">
+<main class="film-wrap" id="main">
   <div class="kicker"><a href="../../">SRE Lab</a> · <a href="../../delivery/#supply-chain">Delivery</a> · film · recorded 15 Nov 2026</div>
   <h1 class="page">Supply chain: provenance, signing and SBOMs</h1>
   <div id="viewport">
@@ -198,7 +199,7 @@
   </div>
   <p id="caption" aria-live="off"></p>
   <p class="film-note">Narration is a synthetic voice reading a shortened version of the chapter's steps. Anything on screen marked as an example is made up. The <a href="../../delivery/#supply-chain">chapter itself</a> has the sources and is updated more often than this film.</p>
-</div>
+</main>
 <script type="application/json" id="film-data">{"narration": ["Supply chain: provenance, signing and S-BOMs. Hundreds of repos ship images every day. How do you prove each one running in production was built by your C I from a reviewed commit, and stop anything else from running? Ask three questions of every image in the fleet. Who built it? From what? Was it changed since? So you build, sign, record, and verify in every cluster. We'll follow one image.", "A reviewed commit triggers a build on a hosted runner. S L S A Build level two needs a hosted platform that signs provenance. Level three adds isolation between runs, and keeps the signing key away from user build steps.", "The job gets a signed O I D C token that describes it: repo, ref, workflow and environment. It swaps that token for cloud credentials that are valid for that one job. Across thousands of repos, that replaces thousands of stored keys, and each stored key is a leak point. Scope each trust policy by the sub claim, down to repo, branch or environment.", "This is keyless signing. Co-sign sends a throwaway public key and the I D token to Fulcio, and gets back a short-lived certificate for the workflow identity. It signs the digest and discards the private key. The signature goes into Rekor, an append-only log that anyone can audit. So a signature made with a stolen identity still shows up.", "C I pushes the image by digest, with S L S A provenance and an S-BOM, in S P D X or Cyclone D X format. For private repositories, GitHub signs attestations with its own Sigstore instance. That instance has no public transparency log, so your policies must trust that root.", "One C V E in a shared base layer touches thousands of images. Scanners match the stored S-BOMs against new vulnerability data. That tells you which images are affected. You rebuild them from the patched base and redeploy through the normal pipeline.", "An admission webhook, such as Sigstore policy-controller, checks every Pod, including each autoscale. So it sits in the path of every deploy. Run it highly available. Opt namespaces in by label. And choose fail-open or fail-closed on purpose.", "The webhook fetches the signature and the attestations. It checks that the certificate identity and issuer match your release workflow. It checks the chain to Sigstore's root, and inclusion in Rekor. And it checks provenance fields, like the builder and the source repo.", "On a pass, the Pod is admitted, with its tag resolved to the verified digest. Images that no policy matches are rejected by default. Vendor images get their own policies that name their signers, and run in warn mode while you onboard them."], "seconds": [24.73, 15.47, 23.89, 23.3, 20.97, 17.15, 16.75, 16.83, 16.38]}</script>
 <script src="../film.js"></script>
 </body>

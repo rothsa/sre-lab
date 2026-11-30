@@ -70,8 +70,9 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../../" aria-current="page">~/lab</a></nav>
-<div class="film-wrap">
+<main class="film-wrap" id="main">
   <div class="kicker"><a href="../../">SRE Lab</a> · <a href="../../next-agent/#upgrades">Engineering for the Next Agent</a> · film · recorded 15 Nov 2026</div>
   <h1 class="page">Upgrading models safely</h1>
   <div id="viewport">
@@ -222,7 +223,7 @@
   </div>
   <p id="caption" aria-live="off"></p>
   <p class="film-note">Narration is a synthetic voice reading a shortened version of the chapter's steps. Anything on screen marked as an example is made up. The <a href="../../next-agent/#upgrades">chapter itself</a> has the sources and is updated more often than this film.</p>
-</div>
+</main>
 <script type="application/json" id="film-data">{"narration": ["Upgrading models safely. Your provider just set a retirement date for a model hundreds of services call. How do you move them all without a quality regression, and roll back? A model retirement is a fleet-wide production change with a deadline you don't control. Treat it like any risky rollout. Test offline, compare on real inputs, expose a little traffic, and keep a way back.", "The vendor sets the deadline. Anthropic gives at least sixty days' notice. OpenAI gives at least six months for generally available models, but says previews may be retired with much shorter notice, such as two weeks. Its G P T four oh and G P T four point one shut down on the fourteenth of January, 2027.", "The day a notice lands, find every caller. Inventory usage by model I D, from Anthropic's console usage export or from your gateway logs. Then give each caller an owner.", "A new model can change the A P I too. Anthropic's Opus five point five guide lists settings that are now rejected with an error, prefill and manual thinking budgets, and a new default effort level. Run the full eval suite on the candidate, with a fresh effort sweep, because defaults shift between models.", "Next, shadow it. Send copies of real inputs to the new model. Compare its outputs and tool calls, and let nothing it does take effect. Shadow runs need read-only tools or dry-run modes.", "Canary one workload at a time, and keep the rest as control, so one bad workload stays visible. Google's S R E Workbook says to compare canary against control, rather than before against after, because time is a confounder. Split error rates and cost by model I D.", "Long-running agents need care at cutover. Anthropic runs its research agent with rainbow deployments. It keeps old and new versions up, so agents that are in flight aren't disrupted.", "Pin every model I D in one gateway, so a move is one config change, and log the model and provider behind each request. Aliases move. On the twenty-sixth of October, OpenRouter's Terra latest alias became G P T six point one Terra. Routers move too. Since the twenty-eighth, OpenRouter picks the provider by live price, speed, errors and tool-call quality, unless you set an order.", "Roll back by moving the pin, not by redeploying. OpenAI's G P T four oh rollback in April 2025 took about twenty-four hours. The old snapshot is only a fallback until its retirement date, so finish the move well before it.", "Pinning doesn't freeze everything. Anthropic's September 2025 postmortem traced degraded answers to routing and compiler bugs. Its April 2026 one traced Claude Code's to harness changes, including a lower default effort, with the A P I untouched. Keep service level indicators per model I D and harness version, and feed regressions back as eval cases."], "seconds": [23.34, 22.12, 12.1, 19.8, 13.1, 18.47, 12.22, 25.88, 17.71, 26.01]}</script>
 <script src="../film.js"></script>
 </body>

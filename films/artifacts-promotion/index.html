@@ -96,8 +96,9 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../../" aria-current="page">~/lab</a></nav>
-<div class="film-wrap">
+<main class="film-wrap" id="main">
   <div class="kicker"><a href="../../">SRE Lab</a> · <a href="../../delivery/#artifacts-promotion">Delivery</a> · film · recorded 15 Nov 2026</div>
   <h1 class="page">Build once, promote everywhere</h1>
   <div id="viewport">
@@ -239,7 +240,7 @@
   </div>
   <p id="caption" aria-live="off"></p>
   <p class="film-note">Narration is a synthetic voice reading a shortened version of the chapter's steps. Anything on screen marked as an example is made up. The <a href="../../delivery/#artifacts-promotion">chapter itself</a> has the sources and is updated more often than this film.</p>
-</div>
+</main>
 <script type="application/json" id="film-data">{"narration": ["Build once, promote everywhere. Thousands of services build on every merge. How do you make sure each one runs in production exactly what it ran in staging, and that the previous version is still there to roll back to? We'll follow one service's release: one artifact, three environments, three configs. The platform makes that the only path for every service, and keeps old digests around for rollback.", "C I builds the image once and pushes it. The digest is a hash of the content, so it always means the same bytes. With many build systems, artifact attestations bind provenance to the digest. Verifying the attestation proves the image came from your C I and not a laptop.", "A tag like version one point four point two is a movable name. Nodes that pull at different times can run different images under one tag, and a replaced node can silently upgrade. Turn on tag immutability for release repositories. E C R then rejects a push that reuses a tag. And pin digests in manifests.", "Dev deploys by digest. Its config, meaning endpoints, flags and credentials, is injected at deploy time. Config is whatever differs between deploys. So it stays out of the image, and goes through its own reviewed path.", "Checks pass, so the pipeline deploys the same digest to staging, with staging's config. Nothing is rebuilt. So what staging tests is what production will run.", "A human approval on every deploy of every service turns into rubber-stamping. Keep required reviewers for high-risk tiers, and automated checks for the rest. GitHub environments also accept custom protection rules from GitHub Apps.", "After the gate, the same digest goes to production. Environment secrets reach the job only after protection rules pass. And the O I D C trust policy can require the production environment.", "Replicate the registry so scale-ups don't pull across regions. E C R copies only images pushed after replication is set up. It doesn't replicate deletes, and most images arrive within thirty minutes. So the deploy waits until the digest exists in each region.", "Rollback is redeploying the previous digest. Lifecycle rules can expire an image that is still running, or one you need for rollback. So preview them, and exclude release tags or the last few deployed digests. The old code must also fit today's schema, data and config."], "seconds": [24.62, 19.05, 22.29, 15.4, 10.73, 15.45, 13.55, 18.07, 18.73]}</script>
 <script src="../film.js"></script>
 </body>

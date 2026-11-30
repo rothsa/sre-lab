@@ -100,8 +100,9 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../../" aria-current="page">~/lab</a></nav>
-<div class="film-wrap">
+<main class="film-wrap" id="main">
   <div class="kicker"><a href="../../">SRE Lab</a> · <a href="../../delivery/#feature-flags">Delivery</a> · film · recorded 15 Nov 2026</div>
   <h1 class="page">Flag governance</h1>
   <div id="viewport">
@@ -233,7 +234,7 @@
   </div>
   <p id="caption" aria-live="off"></p>
   <p class="film-note">Narration is a synthetic voice reading a shortened version of the chapter's steps. Anything on screen marked as an example is made up. The <a href="../../delivery/#feature-flags">chapter itself</a> has the sources and is updated more often than this film.</p>
-</div>
+</main>
 <script type="application/json" id="film-data">{"narration": ["Flag governance. How do you keep thousands of feature flags, across hundreds of teams, from turning into debt and an outage source, when the flag service itself is a dependency of almost everything? We follow one service's flag path, then the governance around all flags. With thousands of flags, the risk moves from one bad flip to the flag system as a whole.", "Code ships dark, behind a flag that is off. A server-side S D K pulls the full ruleset into memory, and gets changes over a stream. So each evaluate call is local.", "Release is a rule change. Internal users first, then one percent, ten percent, a hundred percent. A kill switch is the same path back, and it takes seconds. That speed is also the blast radius. One flip reaches every region at once.", "So changes to ops and permission flags roll out by percentage or by region, with approval. Google Cloud's twenty twenty-five Spot V M incident spread because rollout safety checks were not enforced. Each tier one service keeps a tested kill switch, with a documented safe state.", "The flag service is tier zero. Almost every service reads it at startup. Give it an S L O, an on-call, and S D Ks that reconnect with backoff and jitter. In game days, block it, and count the services that still start cleanly.", "Keep last-known rules close to services. A relay proxy gives servers a local stream, instead of many outbound connections. Add a store that new instances can read. Then a cold start during a vendor outage still gets real rules.", "Make the default in code the safe path. The OpenFeature spec returns the caller's default on any error. A release flag whose default is true turns a vendor outage into a release. So lint for it.", "Every flag gets an owner, a type and an expiry. Fowler's article describes tests that fail, or apps that won't start, once a flag passes its date. Some teams cap how many flags they hold.", "The scorecard counts debt per team. LaunchDarkly marks a flag Launched when it serves one variation. A temporary flag that has been Launched for thirty days is marked ready for code removal. Count those, expired flags, and flags with no owner."], "seconds": [22.83, 12.01, 16.13, 19.03, 15.7, 15.66, 13.1, 13.01, 16.53]}</script>
 <script src="../film.js"></script>
 </body>

@@ -48,8 +48,9 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../../" aria-current="page">~/lab</a><a href="https://resume.sallyroth.dev/flix/">~/flix</a><a href="https://resume.sallyroth.dev/hire/" class="hire">~/coffee</a></nav>
-<div class="film-wrap">
+<main class="film-wrap" id="main">
   <div class="kicker"><a href="../../">SRE Lab</a> · <a href="../../observability/#otel-collector">Observability</a> · film · recorded 22 Nov 2026</div>
   <h1 class="page">Telemetry pipeline as a platform</h1>
   <div id="viewport">
@@ -279,7 +280,7 @@
   </div>
   <p id="caption" aria-live="off"></p>
   <p class="film-note">Narration is a synthetic voice reading a shortened version of the chapter's steps. Anything on screen marked as an example is made up. The <a href="../../observability/#otel-collector">chapter itself</a> has the sources and is updated more often than this film.</p>
-</div>
+</main>
 <script type="application/json" id="film-data">{"narration": ["Telemetry pipeline as a platform. Once every team's spans, metrics, and logs flow through shared Open Telemetry Collectors, the pipeline stops being plumbing and becomes a tier-zero service. It needs its own S L Os, an on-call team carrying its pager, and fleet-wide config control.", "Every application exports O T L P to a node agent Collector over g R P C on port 4317 or H T T P on port 4318. The agent attaches host metadata and forwards to a gateway Collector, usually deployed per cluster or region.", "Inside the gateway, processor order decides whether you keep data under load. Put memory limiter first. When memory crosses its soft limit, it refuses incoming data with a retryable error so senders back off. Any sender that doesn't retry loses those events.", "Next come enrichment and policy: Kubernetes attributes before batching so pod context stays intact, then redaction in the attributes or transform processor. This is where org-wide rules live, stripping personal data and high-cardinality junk once for every team. Note that the standalone batch processor was deprecated in November 2026 as batching moves into exporter queues.", "Every exporter receives its own copy of the stream. For tail sampling, put a load-balancing exporter in front, keyed on trace ID, so every span of a request lands on the same tier-two sampler. Watch backend count changes closely, because rescaling shifts trace routes mid-flight.", "Telemetry is lost at the queues. In-memory queues vanish when a pod restarts, full queues drop new data, and a backend outage longer than the default five-minute retry window expires buffered batches.", "So measure the pipeline from its own internal metrics, per signal and cluster. Compare exporter sent against receiver accepted for delivery. Track receiver refused for backpressure, and watch enqueue failed for drops before the queue even fills.", "Scale before the pipeline drops a single event. Open Telemetry recommends scaling out around sixty to seventy percent queue usage. If queues stay full as you add Collectors, stop scaling Collectors and check the backend. And always set memory limiter below the container's memory limit.", "Finally, run it like production infrastructure. The platform team carries the pipeline pager, product teams get a status panel showing when missing data is the pipeline's fault, and tools like OpAMP roll config and upgrades across thousands of agents instead of blind deploys."], "seconds": [19.49, 18.46, 17.04, 25.63, 18.43, 13.18, 15.55, 18.1, 17.04]}</script>
 <script src="../film.js"></script>
 </body>

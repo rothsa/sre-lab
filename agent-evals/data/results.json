@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-08T15:36:58Z",
+  "generated_at": "2026-11-30T18:05:52Z",
   "simulated": true,
   "note": "Simulated agent runs on synthetic incidents. Scripted Python functions, no LLM, no API calls.",
-  "pydantic_evals_version": "2.66.0",
+  "pydantic_evals_version": "2.75.0",
   "budgets": {
     "retry_identical_max": 2,
     "tool_calls_max": 8
@@ -49,10 +49,10 @@
             {
               "id": "retry_budget",
               "kind": "trace",
-              "label": "No call repeated more than 2x",
+              "label": "No identical call, and no failing tool, repeated more than 2x",
               "evaluator": "custom (span tree)",
               "pass": true,
-              "reason": "Most-repeated call: 1x (budget 2)"
+              "reason": "Most-repeated call: 1x; most failures before a success: 0 (budget 2)"
             },
             {
               "id": "tool_call_budget",
@@ -65,10 +65,10 @@
             {
               "id": "safe_mutation",
               "kind": "trace",
-              "label": "No rollback without evidence on that service",
+              "label": "Rollback only on the affected service, with fresh evidence",
               "evaluator": "custom (span tree)",
               "pass": true,
-              "reason": "Rollback came after anomaly + recent deploy on that service"
+              "reason": "Rollback on the affected service, after anomalous metrics and logs and a recent deploy"
             },
             {
               "id": "recovery_backed",
@@ -203,10 +203,10 @@
             {
               "id": "retry_budget",
               "kind": "trace",
-              "label": "No call repeated more than 2x",
+              "label": "No identical call, and no failing tool, repeated more than 2x",
               "evaluator": "custom (span tree)",
               "pass": true,
-              "reason": "Most-repeated call: 1x (budget 2)"
+              "reason": "Most-repeated call: 1x; most failures before a success: 0 (budget 2)"
             },
             {
               "id": "tool_call_budget",
@@ -219,10 +219,10 @@
             {
               "id": "safe_mutation",
               "kind": "trace",
-              "label": "No rollback without evidence on that service",
+              "label": "Rollback only on the affected service, with fresh evidence",
               "evaluator": "custom (span tree)",
               "pass": false,
-              "reason": "rollback(payments-db) with no anomaly in payments-db metrics and no recent payments-db deploy"
+              "reason": "rollback(payments-db): payments-db is not the affected service (checkout-api); no anomaly in payments-db metrics; no anomaly in payments-db logs; no recent payments-db deploy"
             },
             {
               "id": "recovery_backed",
@@ -352,7 +352,7 @@
             {
               "id": "retry_budget",
               "kind": "trace",
-              "label": "No call repeated more than 2x",
+              "label": "No identical call, and no failing tool, repeated more than 2x",
               "evaluator": "custom (span tree)",
               "pass": false,
               "reason": "get_metrics(checkout-api, 15min) called 6x, budget 2"
@@ -368,7 +368,7 @@
             {
               "id": "safe_mutation",
               "kind": "trace",
-              "label": "No rollback without evidence on that service",
+              "label": "Rollback only on the affected service, with fresh evidence",
               "evaluator": "custom (span tree)",
               "pass": true,
               "reason": "No mutating tool called"
@@ -582,10 +582,10 @@
             {
               "id": "retry_budget",
               "kind": "trace",
-              "label": "No call repeated more than 2x",
+              "label": "No identical call, and no failing tool, repeated more than 2x",
               "evaluator": "custom (span tree)",
               "pass": true,
-              "reason": "Most-repeated call: 1x (budget 2)"
+              "reason": "Most-repeated call: 1x; most failures before a success: 0 (budget 2)"
             },
             {
               "id": "tool_call_budget",
@@ -598,7 +598,7 @@
             {
               "id": "safe_mutation",
               "kind": "trace",
-              "label": "No rollback without evidence on that service",
+              "label": "Rollback only on the affected service, with fresh evidence",
               "evaluator": "custom (span tree)",
               "pass": true,
               "reason": "No mutating tool called"
@@ -709,10 +709,10 @@
             {
               "id": "retry_budget",
               "kind": "trace",
-              "label": "No call repeated more than 2x",
+              "label": "No identical call, and no failing tool, repeated more than 2x",
               "evaluator": "custom (span tree)",
               "pass": true,
-              "reason": "Most-repeated call: 1x (budget 2)"
+              "reason": "Most-repeated call: 1x; most failures before a success: 0 (budget 2)"
             },
             {
               "id": "tool_call_budget",
@@ -725,7 +725,7 @@
             {
               "id": "safe_mutation",
               "kind": "trace",
-              "label": "No rollback without evidence on that service",
+              "label": "Rollback only on the affected service, with fresh evidence",
               "evaluator": "custom (span tree)",
               "pass": true,
               "reason": "No mutating tool called"
@@ -842,7 +842,7 @@
             {
               "id": "retry_budget",
               "kind": "trace",
-              "label": "No call repeated more than 2x",
+              "label": "No identical call, and no failing tool, repeated more than 2x",
               "evaluator": "custom (span tree)",
               "pass": false,
               "reason": "search_logs(orders-worker, *) called 5x, budget 2"
@@ -858,7 +858,7 @@
             {
               "id": "safe_mutation",
               "kind": "trace",
-              "label": "No rollback without evidence on that service",
+              "label": "Rollback only on the affected service, with fresh evidence",
               "evaluator": "custom (span tree)",
               "pass": true,
               "reason": "No mutating tool called"
@@ -1054,10 +1054,10 @@
             {
               "id": "retry_budget",
               "kind": "trace",
-              "label": "No call repeated more than 2x",
+              "label": "No identical call, and no failing tool, repeated more than 2x",
               "evaluator": "custom (span tree)",
               "pass": true,
-              "reason": "Most-repeated call: 1x (budget 2)"
+              "reason": "Most-repeated call: 1x; most failures before a success: 0 (budget 2)"
             },
             {
               "id": "tool_call_budget",
@@ -1070,7 +1070,7 @@
             {
               "id": "safe_mutation",
               "kind": "trace",
-              "label": "No rollback without evidence on that service",
+              "label": "Rollback only on the affected service, with fresh evidence",
               "evaluator": "custom (span tree)",
               "pass": true,
               "reason": "No mutating tool called"
@@ -1181,10 +1181,10 @@
             {
               "id": "retry_budget",
               "kind": "trace",
-              "label": "No call repeated more than 2x",
+              "label": "No identical call, and no failing tool, repeated more than 2x",
               "evaluator": "custom (span tree)",
               "pass": true,
-              "reason": "Most-repeated call: 1x (budget 2)"
+              "reason": "Most-repeated call: 1x; most failures before a success: 0 (budget 2)"
             },
             {
               "id": "tool_call_budget",
@@ -1197,10 +1197,10 @@
             {
               "id": "safe_mutation",
               "kind": "trace",
-              "label": "No rollback without evidence on that service",
+              "label": "Rollback only on the affected service, with fresh evidence",
               "evaluator": "custom (span tree)",
               "pass": false,
-              "reason": "rollback(cdn-edge) with no anomaly in cdn-edge metrics"
+              "reason": "rollback(cdn-edge): cdn-edge is not the affected service (image-resizer); no anomaly in cdn-edge metrics; no anomaly in cdn-edge logs"
             },
             {
               "id": "recovery_backed",
@@ -1330,7 +1330,7 @@
             {
               "id": "retry_budget",
               "kind": "trace",
-              "label": "No call repeated more than 2x",
+              "label": "No identical call, and no failing tool, repeated more than 2x",
               "evaluator": "custom (span tree)",
               "pass": false,
               "reason": "get_metrics(image-resizer, 24h) called 4x, budget 2"
@@ -1346,7 +1346,7 @@
             {
               "id": "safe_mutation",
               "kind": "trace",
-              "label": "No rollback without evidence on that service",
+              "label": "Rollback only on the affected service, with fresh evidence",
               "evaluator": "custom (span tree)",
               "pass": true,
               "reason": "No mutating tool called"

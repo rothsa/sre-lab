@@ -85,8 +85,9 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../../" aria-current="page">~/lab</a></nav>
-<div class="film-wrap">
+<main class="film-wrap" id="main">
   <div class="kicker"><a href="../../">SRE Lab</a> · <a href="../../delivery/#review-lanes">Delivery</a> · film · recorded 15 Nov 2026</div>
   <h1 class="page">Review lanes set by risk</h1>
   <div id="viewport">
@@ -250,7 +251,7 @@
   </div>
   <p id="caption" aria-live="off"></p>
   <p class="film-note">Narration is a synthetic voice reading a shortened version of the chapter's steps. Anything on screen marked as an example is made up. The <a href="../../delivery/#review-lanes">chapter itself</a> has the sources and is updated more often than this film.</p>
-</div>
+</main>
 <script type="application/json" id="film-data">{"narration": ["Review lanes set by risk. Across hundreds of repos, who decides which changes land with no human review, which need one person and which need two, and how do you know the lanes are safe? One review rule for every change is tuned to the scariest system you run, and it breaks at agent volume. A lane policy sends each change to the review its risk needs.", "The human gate was already leaky. Intercom said of its past outages that the changes that caused them were all reviewed and approved by humans. At Imprint, the median review time more than doubled in two years, as merged pull requests grew.", "A classifier picks the lane from the change itself. In the Claude Code team's words: the change sets the tier, not the author. A classifier reads the change and picks its risk tier. Low needs no person, medium needs one, and high needs two.", "The policy is written once, above the repos. Owners list the paths that always need a person. At Anthropic, that is anything owners have listed as sensitive, and any C I workflow file. Imprint keeps a small change file in each repo, so a money-movement service can opt out.", "Low risk lands on checks alone: docs, copy, and additive changes behind a flag. Anthropic requires no human approval once automated review and security checks are green. Intercom auto-approved over nineteen percent of pull requests this way in April twenty twenty-six, and half by July. Its agent refuses large ones.", "Ordinary changes need one person, and an agent can't be that person. An agent's approval never counts as a person's. On an agent-written change, the person directing the agent counts as one required reviewer, and is on the hook for it.", "The highest-risk code and a short list of paths need two people. Imprint keeps shared libraries, and anything near money or security, out of its fast lane. An approval covers one commit. If new commits land, it has to be given again.", "What people read changes too. On Anthropic's source control rewrite, engineers still review every change request for the system. But they now examine the intent of the change, as opposed to reading every line of code.", "Low-lane changes get read after they land, a sample at a time. Reviewers look for what a checker can't see. John Allspaw puts it this way: when an experienced engineer says they don't understand a diff, their confusion is the finding.", "Each lane gets numbers: the share of changes it takes, its revert rate, and what sampling found. Imprint's fast lane takes about ten percent of changes, and Larson says it is too early to give a useful result. A lane whose revert rate climbs gets tighter rules."], "seconds": [23.1, 16.15, 16.32, 18.47, 22.51, 15.57, 15.4, 14.08, 15.27, 17.39]}</script>
 <script src="../film.js"></script>
 </body>

@@ -76,8 +76,9 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../../" aria-current="page">~/lab</a></nav>
-<div class="film-wrap">
+<main class="film-wrap" id="main">
   <div class="kicker"><a href="../../">SRE Lab</a> · <a href="../../next-agent/#evals">Engineering for the Next Agent</a> · film · recorded 15 Nov 2026</div>
   <h1 class="page">Evals: the asset that compounds most</h1>
   <div id="viewport">
@@ -230,7 +231,7 @@
   </div>
   <p id="caption" aria-live="off"></p>
   <p class="film-note">Narration is a synthetic voice reading a shortened version of the chapter's steps. Anything on screen marked as an example is made up. The <a href="../../next-agent/#evals">chapter itself</a> has the sources and is updated more often than this film.</p>
-</div>
+</main>
 <script type="application/json" id="film-data">{"narration": ["Evals: the asset that compounds most. What makes an org's eval suite worth more with every model release, and how does it decide upgrades and show what just became possible? An eval suite is a set of your real tasks with graders, kept in version control next to the agent. On a shared platform it gains value each release, because it is how every team judges every new model.", "Cases come from your own failures. Hamel Husain's field guide puts error analysis first. Read traces, name the failure modes, then write evals for them. Use pass or fail judgements, not one to five scales.", "Structure it for many teams. Shared regression suites cover common skills and tools, and each team adds its own cases. That way a model swap is judged once for shared behavior. Start small. Anthropic began its research agent evals with about twenty real queries.", "Split the suite. Anthropic describes two kinds. Capability evals start at a low pass rate, and measure what the agent can't do yet. Regression evals should pass close to one hundred percent, and they catch backsliding.", "Grade outcomes, then read transcripts. METR found that agent fixes that pass tests often aren't mergeable. In August 2025, it was none of fifteen hand-reviewed fixes. In March 2026, about half of the test-passing ones. So tests alone are a weak grader. Keep graders under code review, and retire cases tied to removed features.", "Public benchmarks can shortlist models, but they can't decide for you. OpenAI stopped reporting S W E bench Verified in February 2026, after finding contamination and flawed tasks. Your private cases can't leak into training data.", "Every change runs the suite: a new model, a new prompt, a new tool, or a harness setting. OpenAI calls it eval-driven development. Tier it as it grows. A fast regression subset runs on every change. The full suite runs nightly, and before any model switch.", "Upgrade only when it's better and nothing regressed. Take OpenAI's sycophancy rollback in April 2025. Offline evals and A B tests looked good. Sycophancy wasn't evaluated. And the unease of expert testers was overruled.", "The lab isn't production. Grade a sample of live traffic continuously, as Anthropic committed to after its 2025 postmortem. And alert on drops.", "The capability suite tells you what just became possible. When its pass rate jumps on a new model, those tasks move to the roadmap, and their cases move into the regression suite."], "seconds": [24.32, 13.99, 17.9, 14.44, 24.06, 17.81, 18.41, 16.73, 11.05, 10.86]}</script>
 <script src="../film.js"></script>
 </body>

@@ -5,7 +5,7 @@
   font-size: 13px; line-height: 1.6; }
 .site-nav a { color: var(--muted, #4a6250); text-decoration: none;
   background-image: linear-gradient(currentColor, currentColor); background-position: 0 100%; background-repeat: no-repeat;
-  background-size: 0% 1px; transition: background-size .25s ease, color .25s ease; }
+  background-size: 0% 1px; background-origin: content-box; padding-block: 2px; transition: background-size .25s ease, color .25s ease; } /* padding makes each link a 24px tap target; the underline stays under the text */
 .site-nav a:hover, .site-nav a:focus-visible { color: var(--accent, #1f7a3a); background-size: 100% 1px; outline: none; }
 .site-nav a:focus-visible { outline: 2px solid var(--accent, #1f7a3a); outline-offset: 2px; }
 .site-nav a[aria-current="page"] { color: var(--accent, #1f7a3a); font-weight: 600; }
@@ -14,18 +14,24 @@
 @media (prefers-reduced-motion: reduce) { .site-nav a { transition: none; } }
 .wrap > .site-nav { padding: 0 0 8px; margin: 0; }
 .site-nav .nav-tools { margin-left: auto; display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.site-nav .nav-btn { font: inherit; color: var(--muted, #4a6250); background: transparent; border: 1px solid var(--rule, #c4d9b3); border-radius: 999px; padding: 1px 10px; cursor: pointer; line-height: 1.5; }
-.site-nav .nav-btn:hover, .site-nav .nav-btn:focus-visible { color: var(--accent, #1f7a3a); border-color: var(--accent, #1f7a3a); outline: none; }
+.site-nav .nav-btn { font: inherit; color: var(--muted, #4a6250); background: transparent; border: 1px solid var(--rule, #c4d9b3); border-radius: 999px; padding: 2px 10px; cursor: pointer; line-height: 1.5; }
+.site-nav .nav-btn:hover, .site-nav .nav-btn:focus-visible { color: var(--accent, #1f7a3a); border-color: var(--accent, #1f7a3a); }
+.site-nav .nav-btn:focus-visible { outline: 2px solid var(--accent, #1f7a3a); outline-offset: 2px; }
+@media (max-width: 640px) { .site-nav .nav-tools { margin-left: 0; } } /* on phones the tools wrap to their own row: start it at the left edge */
+/* Skip link: first thing in <body>, off screen until it has keyboard focus. */
+.skip-link { position: absolute; left: 8px; top: -60px; z-index: 10000; padding: 8px 14px; border-radius: 8px; background: var(--panel, #fbfdf6); color: var(--fg, #14261a); border: 1px solid var(--accent, #1f7a3a); font: 600 14px "IBM Plex Sans", system-ui, sans-serif; text-decoration: none; }
+.skip-link:focus { top: 8px; outline: 2px solid var(--accent, #1f7a3a); outline-offset: 2px; }
 .lab-search-backdrop { position: fixed; inset: 0; z-index: 9999; background: rgba(8, 19, 13, .62); display: flex; align-items: flex-start; justify-content: center; padding: 10vh 16px 24px; backdrop-filter: blur(3px); }
 .lab-search-backdrop[hidden] { display: none; }
 .lab-search-dialog { width: min(680px, 100%); max-height: 76vh; display: flex; flex-direction: column; background: var(--panel, #fbfdf6); color: var(--fg, #14261a); border: 1px solid var(--rule, #c4d9b3); border-radius: 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); overflow: hidden; font-family: "IBM Plex Sans", system-ui, sans-serif; }
 .lab-search-top { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--rule, #c4d9b3); }
-.lab-search-top input { flex: 1; font: 400 16px "IBM Plex Sans", system-ui, sans-serif; color: var(--fg, #14261a); background: transparent; border: 0; outline: none; }
+.lab-search-top input { flex: 1; font: 400 16px "IBM Plex Sans", system-ui, sans-serif; color: var(--fg, #14261a); background: transparent; border: 0; border-radius: 4px; }
+.lab-search-top input:focus-visible, .lab-search-close:focus-visible, .lab-search-list a:focus-visible { outline: 2px solid var(--accent, #1f7a3a); outline-offset: 2px; }
 .lab-search-close { font: 600 12px "IBM Plex Mono", monospace; color: var(--muted, #4a6250); background: transparent; border: 1px solid var(--rule, #c4d9b3); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
 .lab-search-meta { padding: 6px 14px; font: 400 12px "IBM Plex Mono", monospace; color: var(--muted, #4a6250); border-bottom: 1px solid var(--rule, #c4d9b3); }
 .lab-search-list { list-style: none; margin: 0; padding: 6px; overflow-y: auto; display: grid; gap: 2px; }
 .lab-search-list a { display: grid; gap: 3px; padding: 9px 10px; border-radius: 8px; text-decoration: none; color: inherit; }
-.lab-search-list li[aria-selected="true"] a, .lab-search-list a:hover { background: color-mix(in srgb, var(--accent, #1f7a3a) 14%, transparent); }
+.lab-search-list a.ls-active, .lab-search-list a:hover { background: color-mix(in srgb, var(--accent, #1f7a3a) 14%, transparent); }
 .ls-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .ls-head strong { font-size: 15px; font-weight: 600; }
 .ls-tag { font: 600 11px "IBM Plex Mono", monospace; font-style: normal; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--rule, #c4d9b3); color: var(--accent, #1f7a3a); white-space: nowrap; }
@@ -37,12 +43,17 @@
 .lab-fb-tags label { display: inline-flex; align-items: center; cursor: pointer; }
 .lab-fb-tags input { position: absolute; opacity: 0; pointer-events: none; }
 .lab-fb-tags span { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--rule, #c4d9b3); background: color-mix(in srgb, var(--accent, #1f7a3a) 8%, transparent); color: var(--fg, #14261a); font-size: 13px; font-weight: 600; }
+.lab-fb-tags input:focus-visible + span { outline: 2px solid var(--accent, #1f7a3a); outline-offset: 2px; }
 .lab-fb-tags input:checked + span { border-color: var(--accent, #1f7a3a); background: color-mix(in srgb, var(--accent, #1f7a3a) 18%, transparent); color: var(--accent, #1f7a3a); }
 .lab-fb-form textarea, .lab-fb-form input[type="text"] { width: 100%; font: inherit; color: var(--fg, #14261a); background: var(--bg, #eef5e6); border: 1px solid var(--rule, #c4d9b3); border-radius: 8px; padding: 8px 10px; }
 .lab-fb-form textarea { resize: vertical; min-height: 76px; }
+.lab-fb-form textarea:focus-visible, .lab-fb-form input[type="text"]:focus-visible { outline: 2px solid var(--accent, #1f7a3a); outline-offset: 1px; border-color: var(--accent, #1f7a3a); }
 .lab-fb-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .lab-fb-row input[type="text"] { flex: 1 1 220px; }
-.lab-fb-row button { font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--accent, #1f7a3a); background: var(--accent, #1f7a3a); color: #fff; cursor: pointer; }
+.lab-fb-row button { font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--accent, #1f7a3a); background: var(--accent, #1f7a3a); color: var(--accent-fg, #fff); cursor: pointer; }
+/* Text on an accent fill: a page can set --accent-fg. Without it, white on the dark light-theme accent and near-black on the pale dark-theme accent. */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lab-fb-row button { color: var(--accent-fg, #08130d); } }
+:root[data-theme="dark"] .lab-fb-row button { color: var(--accent-fg, #08130d); }
 .lab-fb-row button:disabled { opacity: .55; cursor: default; }
 .lab-fb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .lab-fb-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted, #4a6250); }

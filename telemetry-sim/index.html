@@ -46,7 +46,8 @@ h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 
 .lede { color: var(--muted); max-width: 70ch; margin: 0; }
 .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .presets button { font-family: var(--font-mono); font-size: 12.5px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--panel); color: var(--fg); cursor: pointer; }
-.presets button:hover, .presets button:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+.presets button:hover, .presets button:focus-visible { border-color: var(--accent); color: var(--accent); }
+.presets button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .grid { display: grid; grid-template-columns: minmax(280px, 350px) 1fr; gap: 20px; align-items: start; }
 @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
 .panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 16px; min-width: 0; }
@@ -91,10 +92,12 @@ footer a { color: var(--accent); }
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site" style="max-width:1120px"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../" aria-current="page">~/lab</a><a href="https://resume.sallyroth.dev/flix/">~/flix</a><a href="https://resume.sallyroth.dev/hire/" class="hire">~/coffee</a></nav>
 <div class="wrap">
+  <main id="main">
   <header>
-    <div class="kicker"><a href="../">SRE Lab</a> · observability simulator · updated <time datetime="2026-11-22">22 Nov 2026</time></div>
+    <div class="kicker"><a href="../">SRE Lab</a> · observability simulator · updated <time datetime="2026-11-30">30 Nov 2026</time></div>
     <h1>Cardinality &amp; Sampling Cost Explorer</h1>
     <p class="lede">See how one high-cardinality metric label blows up active series, how head vs. tail sampling changes outage visibility, and how a 3-pillar stack compares against wide structured events. Pricing uses illustrative cloud unit rates so you can compare relative shape.</p>
     <div class="presets" role="group" aria-label="Scenarios">
@@ -116,6 +119,7 @@ footer a { color: var(--accent); }
       <label class="ctrl">
         <span class="ctrl-top"><span>Pods across fleet</span><span class="val" id="podsOut">40 pods</span></span>
         <input type="range" id="pods" min="4" max="500" step="2" value="40">
+        <span class="hint" id="podsHint">Prometheus scrapes each pod as its own target, so fleet series = series per pod × pods.</span>
       </label>
 
       <label class="ctrl">
@@ -124,11 +128,11 @@ footer a { color: var(--accent); }
       </label>
 
       <div class="ctrl">
-        <span class="ctrl-top"><span>Metric labels (multiply series!)</span></span>
+        <span class="ctrl-top"><span>Metric labels (multiply series!)</span><span class="hint">worst case</span></span>
         <div class="checks">
           <label><span><input type="checkbox" id="lblStatus" checked> status_code</span><small>×5</small></label>
           <label><span><input type="checkbox" id="lblRoute" checked> route</span><small>×20</small></label>
-          <label><span><input type="checkbox" id="lblPod"> pod_name</span><small id="podMult">×40</small></label>
+          <label style="cursor:default" title="Prometheus adds an instance label to every scraped pod, so this multiplier is always on. A pod_name label would repeat it, not multiply again."><span><input type="checkbox" id="lblInstance" checked disabled> instance (one per pod)</span><small id="podMult">×40</small></label>
           <label class="danger"><span><input type="checkbox" id="lblUser"> user_id</span><small>×50,000</small></label>
           <label class="danger"><span><input type="checkbox" id="lblTrace"> trace_id</span><small>×500,000</small></label>
         </div>
@@ -140,7 +144,8 @@ footer a { color: var(--accent); }
           <option value="none">No sampling (100% traces + logs)</option>
           <option value="head10">Head sampling 10% (ParentBased)</option>
           <option value="head1">Head sampling 1% (ParentBased)</option>
-          <option value="hybrid" selected>Hybrid: 25% head + tail keep errors/p99</option>
+          <option value="tail" selected>Tail sampling: keep errors, p99 + 5% baseline</option>
+          <option value="hybrid">Hybrid: 25% head, then tail on what is left</option>
           <option value="wide">Observability 2.0: wide events + dynamic sampling</option>
         </select>
       </label>
@@ -173,8 +178,8 @@ footer a { color: var(--accent); }
 
       <section class="panel notes">
         <h2>Why this breaks across hundreds of teams</h2>
-        <div><b>Cardinality multiplies silently:</b> Prometheus and managed metric stores bill per unique label combination. Adding <code>user_id</code> or <code>trace_id</code> to a metric turns 100 series into millions and triggers <code>sample_limit</code> scrape failures. Keep IDs in wide events or structured metadata instead.</div>
-        <div><b>Sampling trades cost against outage visibility:</b> Plain head sampling throws away 90% to 99% of error traces before a downstream service even fails. Hybrid tail sampling or dynamic wide-event sampling keeps ~100% of errors and slow p99s while thinning routine 200 OK traffic.</div>
+        <div><b>Cardinality multiplies silently:</b> Prometheus and managed metric stores bill per unique label combination. Every scraped pod is its own target with its own <code>instance</code> label, so the fleet total is series per pod times pods. Adding <code>user_id</code> or <code>trace_id</code> to a metric turns 100 series per pod into millions and trips <code>sample_limit</code>, which Prometheus checks on each scrape of one pod and enforces by failing that whole scrape. The multipliers here are a worst case: they assume every label value shows up with every other. Keep IDs in wide events or structured metadata instead.</div>
+        <div><b>Sampling trades cost against outage visibility:</b> Head sampling at 10% or 1% decides at the root span, before any downstream call has failed, so it throws away 90% or 99% of error traces. Tail sampling or dynamic wide-event sampling decides after the trace is complete and keeps ~100% of errors and slow p99s while thinning routine 200 OK traffic. Put a head sampler in front of the tail sampler (hybrid) and the tail stage only sees what the head stage let through: 25% head means at most 25% of errors.</div>
         <div><b>Catch cardinality bombs in PR review before deploy:</b> <a href="https://github.com/telemetry-prs/telemetry-prs" target="_blank" rel="noopener"><b>Telemetry PRs</b></a> is an open-source static GitHub Action (<code>telemetry-prs/telemetry-prs@v0.2.0</code>, <code>block-on: high</code>) that flags unbounded metric labels like <code>user_id</code>, <code>trace_id</code>, and <code>req.url</code> across OpenTelemetry and <code>prom-client</code> right in your pull request diff, 100% inside CI with no SaaS upload or LLM keys.</div>
         <div>Related chapters: <a href="../observability/#three-signals">Telemetry strategy &amp; budget</a> · <a href="../observability/#sampling">Org sampling policy</a> · <a href="../cardinality/">Taming Cardinality</a></div>
       </section>
@@ -182,60 +187,128 @@ footer a { color: var(--accent); }
   </div>
 
   <div data-lab-feedback="Feedback on the Telemetry Simulator" data-lab-title="Cardinality & Sampling Cost Explorer"></div>
+  </main>
   <footer>Part of <a href="../">SRE Lab</a> by Sally Roth · <a href="https://resume.sallyroth.dev">resume.sallyroth.dev</a> · <a href="https://github.com/rothsa/sre-lab">source</a></footer>
 </div>
 <script src="/site-chrome.js" defer></script>
 <script>
 const $ = (id) => document.getElementById(id);
-const fmtNum = (n) => n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(n >= 1e4 ? 0 : 1)}k` : String(Math.round(n));
-const fmtUsd = (n) => n >= 1e6 ? `$${(n / 1e6).toFixed(2)}M` : n >= 1e3 ? `$${Math.round(n).toLocaleString()}` : `$${Math.round(n)}`;
+const fmtNum = (n) => n >= 1e15 ? n.toExponential(1).replace("e+", "e") : n >= 1e12 ? `${(n / 1e12).toFixed(1)}T` : n >= 1e9 ? `${(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(n >= 1e4 ? 0 : 1)}k` : String(Math.round(n));
+const fmtUsd = (n) => n >= 1e12 ? `$${(n / 1e12).toFixed(1)}T` : n >= 1e9 ? `$${(n / 1e9).toFixed(2)}B` : n >= 1e6 ? `$${(n / 1e6).toFixed(2)}M` : n >= 1e3 ? `$${Math.round(n).toLocaleString()}` : `$${Math.round(n)}`;
 const rpsFromSlider = (v) => Math.round(Math.pow(10, v / 10));
 
-function compute() {
-  const rps = rpsFromSlider(Number($("rps").value));
-  const pods = Number($("pods").value);
-  const errPct = Number($("err").value) / 10;
-  const strategy = $("strategy").value;
+// Model. Pure functions, no DOM, so check.mjs can run them.
+const BASE_METRICS = 12;        // metric names per pod before labels
+const SLOW_SHARE = 0.01;        // traces over the p99 latency threshold
+const BASELINE_SHARE = 0.05;    // probabilistic baseline in the tail stage
+const DECISION_WAIT_S = 30;
+const LIMIT_HEADROOM = 1.5;
+// head: share of traces the SDK head sampler lets through. tail: a Collector tail_sampling stage follows.
+const STRATEGIES = {
+  none: { head: 1, tail: false, logKeep: 1.0, wideKeep: () => 1.0 },
+  head10: { head: 0.10, tail: false, logKeep: 1.0, wideKeep: () => 0.15 },
+  head1: { head: 0.01, tail: false, logKeep: 1.0, wideKeep: () => 0.08 },
+  tail: { head: 1, tail: true, logKeep: 0.55, wideKeep: (e) => Math.min(1, e + 0.06) },
+  hybrid: { head: 0.25, tail: true, logKeep: 0.55, wideKeep: (e) => Math.min(1, e + 0.06) },
+  wide: { head: 1, tail: true, logKeep: 0.2, wideKeep: (e) => Math.min(1, e + 0.05), dynamic: true },
+};
 
-  $("rpsOut").textContent = `${rps.toLocaleString()} req/s`;
-  $("podsOut").textContent = `${pods} pods`;
-  $("errOut").textContent = `${errPct.toFixed(1)}%`;
-  $("podMult").textContent = `×${pods}`;
+function model({ rps, pods, errPct, strategy, labels }) {
+  const s = STRATEGIES[strategy];
+  const e = errPct / 100;
 
-  let series = 12;
-  if ($("lblStatus").checked) series *= 5;
-  if ($("lblRoute").checked) series *= 20;
-  if ($("lblPod").checked) series *= pods;
-  if ($("lblUser").checked) series *= 50000;
-  if ($("lblTrace").checked) series *= 500000;
+  // Metrics. One pod is one scrape target; Prometheus gives each target its own instance label.
+  const boundedPerPod = BASE_METRICS * (labels.status ? 5 : 1) * (labels.route ? 20 : 1);
+  const seriesPerPod = boundedPerPod * (labels.user ? 50000 : 1) * (labels.trace ? 500000 : 1);
+  const series = seriesPerPod * pods;
+  // sample_limit is checked per scrape of one target, so size it from one pod's intended series.
+  const sampleLimit = Math.ceil((boundedPerPod * LIMIT_HEADROOM) / 500) * 500;
+
+  // Traces. The tail stage only sees what the head stage let through.
+  const tailKeep = s.dynamic ? Math.min(1, e + BASELINE_SHARE) : s.tail ? Math.min(1, e + SLOW_SHARE + BASELINE_SHARE) : 1;
+  const traceKeep = s.head * tailKeep;
+  const errCaptured = s.dynamic ? 99 : Math.round(s.head * 100);
+  const numTraces = Math.max(50000, Math.ceil((rps * s.head * DECISION_WAIT_S * 1.3) / 1000) * 1000);
 
   const reqPerMonth = rps * 86400 * 30;
   const rawTraceGb = (reqPerMonth * 4 * 650) / 1e9;
   const rawLogGb = (reqPerMonth * 8 * 450) / 1e9;
   const rawWideGb = (reqPerMonth * 1.2 * 1400) / 1e9;
 
-  const profiles = {
-    none: { traceKeep: 1.0, logKeep: 1.0, errCap: 100, wideKeep: 1.0, headArg: "1.0" },
-    head10: { traceKeep: 0.10, logKeep: 1.0, errCap: 10, wideKeep: 0.15, headArg: "0.1" },
-    head1: { traceKeep: 0.01, logKeep: 1.0, errCap: 1, wideKeep: 0.08, headArg: "0.01" },
-    hybrid: { traceKeep: Math.min(1, 0.25 * (errPct / 100 + 0.06)), logKeep: 0.55, errCap: 25, wideKeep: Math.min(1, errPct / 100 + 0.06), headArg: "0.25" },
-    wide: { traceKeep: Math.min(1, errPct / 100 + 0.05), logKeep: 0.2, errCap: 99, wideKeep: Math.min(1, errPct / 100 + 0.05), headArg: "1.0" },
-  };
-  const p = profiles[strategy];
-  const errCaptured = strategy === "hybrid" ? (rps > 5000 ? 25 : 99) : p.errCap;
-  const effectiveTraceKeep = strategy === "hybrid" && rps <= 5000 ? Math.min(1, errPct / 100 + 0.07) : p.traceKeep;
-
   const costMetrics = (series / 1000) * 8;
-  const costLogs = rawLogGb * p.logKeep * 0.55;
-  const costTraces = rawTraceGb * effectiveTraceKeep * 0.50;
-  const total3 = costMetrics + costLogs + costTraces;
-
+  const costLogs = rawLogGb * s.logKeep * 0.55;
+  const costTraces = rawTraceGb * traceKeep * 0.50;
   const slimInfraMetrics = (Math.min(series, 4000) / 1000) * 8;
-  const wideEventsCost = rawWideGb * p.wideKeep * 0.40;
-  const totalWide = slimInfraMetrics + wideEventsCost;
+  const wideEventsCost = rawWideGb * s.wideKeep(e) * 0.40;
+
+  return {
+    rps, pods, errPct, strategy, head: s.head, tail: s.tail, boundedPerPod, seriesPerPod, series, sampleLimit,
+    traceKeep, errCaptured, numTraces, costMetrics, costLogs, costTraces, total3: costMetrics + costLogs + costTraces,
+    slimInfraMetrics, wideEventsCost, totalWide: slimInfraMetrics + wideEventsCost,
+  };
+}
+
+function configYaml(m) {
+  const lines = [
+    `scrape_configs:`,
+    `  - job_name: checkout`,
+    `    # checked on each scrape of one pod: ${m.boundedPerPod.toLocaleString("en-US")} series x ${LIMIT_HEADROOM} headroom, rounded up to 500`,
+    `    sample_limit: ${m.sampleLimit}`,
+    ``,
+  ];
+  if (m.head < 1) {
+    lines.push(
+      `# Head sampling is set in each service's SDK, not in the Collector:`,
+      `#   OTEL_TRACES_SAMPLER=parentbased_traceidratio`,
+      `#   OTEL_TRACES_SAMPLER_ARG=${m.head}`,
+      ``,
+    );
+  }
+  if (m.tail) {
+    lines.push(
+      `processors:`,
+      `  tail_sampling:   # every span of a trace must reach the same Collector`,
+      `    decision_wait: ${DECISION_WAIT_S}s`,
+      `    # ${Math.round(m.rps * m.head).toLocaleString("en-US")} traces/s arriving x ${DECISION_WAIT_S}s x 1.3 headroom, never under the default 50000`,
+      `    num_traces: ${m.numTraces}`,
+      `    policies:`,
+      `      - name: errors`,
+      `        type: status_code`,
+      `        status_code: { status_codes: [ERROR] }`,
+      `      - name: slow-p99`,
+      `        type: latency`,
+      `        latency: { threshold_ms: 2000 }`,
+      `      - name: baseline`,
+      `        type: probabilistic`,
+      `        probabilistic: { sampling_percentage: ${BASELINE_SHARE * 100} }`,
+      ``,
+    );
+  } else {
+    lines.push(`# No tail_sampling processor: ${m.head < 1 ? "the head sampler above is the only trace sampling" : "every trace is kept"}.`, ``);
+  }
+  lines.push(`connectors:`, `  spanmetrics:`, `    aggregation_cardinality_limit: 5000`);
+  return lines.join("\n");
+}
+
+function compute() {
+  const m = model({
+    rps: rpsFromSlider(Number($("rps").value)),
+    pods: Number($("pods").value),
+    errPct: Number($("err").value) / 10,
+    strategy: $("strategy").value,
+    labels: { status: $("lblStatus").checked, route: $("lblRoute").checked, user: $("lblUser").checked, trace: $("lblTrace").checked },
+  });
+  const { rps, pods, errPct, strategy, series, errCaptured, costMetrics, costLogs, costTraces, total3, slimInfraMetrics, wideEventsCost, totalWide } = m;
+  const perPod = m.seriesPerPod >= 1e4 ? fmtNum(m.seriesPerPod) : m.seriesPerPod.toLocaleString("en-US");
+
+  $("rpsOut").textContent = `${rps.toLocaleString()} req/s`;
+  $("podsOut").textContent = `${pods} pods`;
+  $("errOut").textContent = `${errPct.toFixed(1)}%`;
+  $("podMult").textContent = `×${pods}`;
+  $("podsHint").textContent = `Prometheus scrapes each pod as its own target: ${perPod} series per pod × ${pods} pods = ${fmtNum(series)}.`;
 
   $("stSeries").textContent = fmtNum(series);
-  $("stSeries").className = `v ${series > 500000 ? "bad" : series > 50000 ? "warn" : "ok"}`;
+  $("stSeries").className = `v ${m.seriesPerPod > m.sampleLimit ? "bad" : series > 500000 ? "warn" : "ok"}`;
   $("stCost3").textContent = fmtUsd(total3);
   $("stCostW").textContent = fmtUsd(totalWide);
   $("stCostW").className = "v ok";
@@ -245,19 +318,19 @@ function compute() {
   const banner = $("banner");
   if ($("lblUser").checked || $("lblTrace").checked) {
     banner.className = "banner bad";
-    banner.textContent = `Cardinality explosion: ${fmtNum(series)} active metric series. Prometheus sample_limit will fail scrapes whole (up = 0). Move user_id and trace_id out of metric labels into wide events or Loki structured metadata.`;
+    banner.textContent = `Cardinality explosion: ${perPod} series per pod, ${fmtNum(series)} across ${pods} pods. Each pod is far over sample_limit (${m.sampleLimit.toLocaleString("en-US")}), so Prometheus fails every scrape whole (up = 0). Move user_id and trace_id out of metric labels into wide events or Loki structured metadata.`;
   } else if (errCaptured < 20) {
     banner.className = "banner warn";
-    banner.textContent = `Blind spot: ${strategy === "head1" ? "1%" : "10%"} head sampling drops ${100 - errCaptured}% of outage error traces before payments or downstream calls even fail. Add a tail sampler or dynamic wide-event sampling.`;
+    banner.textContent = `Blind spot: ${strategy === "head1" ? "1%" : "10%"} head sampling drops ${100 - errCaptured}% of outage error traces before payments or downstream calls even fail. Use a tail sampler or dynamic wide-event sampling to keep them.`;
   } else if (strategy === "none" && rps >= 1000) {
     banner.className = "banner warn";
-    banner.textContent = `Unsampled at ${rps.toLocaleString()} req/s: storing 100% of traces and raw logs runs ${fmtUsd(total3)}/mo. OpenTelemetry recommends sampling past ~1,000 traces/s.`;
-  } else if (strategy === "hybrid" && rps > 5000) {
+    banner.textContent = `Unsampled at ${rps.toLocaleString()} req/s: storing 100% of traces and raw logs runs ${fmtUsd(total3)}/mo. OpenTelemetry says to consider sampling at 1,000 or more traces per second.`;
+  } else if (strategy === "hybrid") {
     banner.className = "banner warn";
-    banner.textContent = `High-QPS hybrid trade-off: 25% head sampling protects the Collector tier at ${rps.toLocaleString()} req/s, so the tail tier keeps ~100% of arriving errors (25% of total). Drive SLOs from app metrics or unsampled wide-event counters.`;
+    banner.textContent = `Hybrid trade-off: the 25% head sampler drops 75% of traces, errors included, before the Collector sees them. That cuts the tail tier's load to ${Math.round(rps * m.head).toLocaleString()} traces/s, and the tail tier keeps every error that arrives, which is 25% of all errors. Drive SLOs from app metrics or unsampled wide-event counters.`;
   } else {
     banner.className = "banner";
-    banner.textContent = `Healthy balance: bounded metric cardinality (${fmtNum(series)} series), ${errCaptured}% outage error visibility, and predictable monthly spend.`;
+    banner.textContent = `Healthy balance: bounded metric cardinality (${perPod} series per pod, ${fmtNum(series)} across the fleet), ${errCaptured}% outage error visibility, and predictable monthly spend.`;
   }
 
   const maxCost = Math.max(total3, totalWide, 100);
@@ -283,38 +356,14 @@ function compute() {
     <rect x="150" y="186" width="12" height="12" rx="2" fill="var(--wide)"/><text x="168" y="196">Columnar wide events (${fmtUsd(wideEventsCost)})</text>
   `;
 
-  const sampleLimit = Math.max(5000, Math.min(50000, Math.ceil((Math.min(series, 25000) * 1.5) / 1000) * 1000));
-  $("cfg").textContent = [
-    `scrape_configs:`,
-    `  - job_name: checkout`,
-    `    sample_limit: ${sampleLimit}`,
-    ``,
-    `processors:`,
-    `  tail_sampling:`,
-    `    decision_wait: 30s`,
-    `    num_traces: ${Math.min(500000, Math.max(50000, Math.round(rps * 40)))}`,
-    `    policies:`,
-    `      - name: errors`,
-    `        type: status_code`,
-    `        status_code: { status_codes: [ERROR] }`,
-    `      - name: slow-p99`,
-    `        type: latency`,
-    `        latency: { threshold_ms: 2000 }`,
-    `      - name: baseline`,
-    `        type: probabilistic`,
-    `        probabilistic: { sampling_percentage: ${strategy === "head1" ? 1 : 5} }`,
-    ``,
-    `connectors:`,
-    `  spanmetrics:`,
-    `    aggregation_cardinality_limit: 5000`,
-  ].join("\n");
+  $("cfg").textContent = configYaml(m);
 }
 
 const PRESETS = {
-  healthy: { rps: 27, pods: 30, err: 3, lblStatus: true, lblRoute: true, lblPod: false, lblUser: false, lblTrace: false, strategy: "hybrid" },
-  userid: { rps: 27, pods: 30, err: 5, lblStatus: true, lblRoute: true, lblPod: false, lblUser: true, lblTrace: false, strategy: "hybrid" },
-  highqps: { rps: 42, pods: 240, err: 4, lblStatus: true, lblRoute: true, lblPod: true, lblUser: false, lblTrace: false, strategy: "hybrid" },
-  wide: { rps: 36, pods: 120, err: 5, lblStatus: true, lblRoute: true, lblPod: false, lblUser: false, lblTrace: false, strategy: "wide" },
+  healthy: { rps: 27, pods: 30, err: 3, lblStatus: true, lblRoute: true, lblUser: false, lblTrace: false, strategy: "tail" },
+  userid: { rps: 27, pods: 30, err: 5, lblStatus: true, lblRoute: true, lblUser: true, lblTrace: false, strategy: "tail" },
+  highqps: { rps: 42, pods: 240, err: 4, lblStatus: true, lblRoute: true, lblUser: false, lblTrace: false, strategy: "hybrid" },
+  wide: { rps: 36, pods: 120, err: 5, lblStatus: true, lblRoute: true, lblUser: false, lblTrace: false, strategy: "wide" },
 };
 
 document.querySelectorAll("[data-preset]").forEach((btn) => {
@@ -325,7 +374,6 @@ document.querySelectorAll("[data-preset]").forEach((btn) => {
     $("err").value = p.err;
     $("lblStatus").checked = p.lblStatus;
     $("lblRoute").checked = p.lblRoute;
-    $("lblPod").checked = p.lblPod;
     $("lblUser").checked = p.lblUser;
     $("lblTrace").checked = p.lblTrace;
     $("strategy").value = p.strategy;
@@ -333,7 +381,7 @@ document.querySelectorAll("[data-preset]").forEach((btn) => {
   });
 });
 
-["rps", "pods", "err", "lblStatus", "lblRoute", "lblPod", "lblUser", "lblTrace", "strategy"].forEach((id) => {
+["rps", "pods", "err", "lblStatus", "lblRoute", "lblUser", "lblTrace", "strategy"].forEach((id) => {
   $(id).addEventListener("input", compute);
   $(id).addEventListener("change", compute);
 });

@@ -46,8 +46,9 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../../" aria-current="page">~/lab</a><a href="https://resume.sallyroth.dev/flix/">~/flix</a><a href="https://resume.sallyroth.dev/hire/" class="hire">~/coffee</a></nav>
-<div class="film-wrap">
+<main class="film-wrap" id="main">
   <div class="kicker"><a href="../../">SRE Lab</a> · <a href="../../observability/#sampling">Observability</a> · film · recorded 22 Nov 2026</div>
   <h1 class="page">Org sampling policy: head and tail</h1>
   <div id="viewport">
@@ -239,7 +240,7 @@
   </div>
   <p id="caption" aria-live="off"></p>
   <p class="film-note">Narration is a synthetic voice reading a shortened version of the chapter's steps. Anything on screen marked as an example is made up. The <a href="../../observability/#sampling">chapter itself</a> has the sources and is updated more often than this film.</p>
-</div>
+</main>
 <script type="application/json" id="film-data">{"narration": ["Org sampling policy: head and tail. Across hundreds of services, keeping every trace blows up the bill, while random sampling drops the failures you need during an outage. Who sets the sampling policy, what must it always keep, and how do you show each team what it costs and what it throws away?", "Head sampling decides at the root span, before the request has finished, using the trace ID and a fixed ratio like ten percent. That choice rides downstream in the traceparent sampled flag, and parent-based children follow it so whole traces stay intact. The other ninety percent are never recorded.", "Here is the blind spot. Checkout made that sampling decision before payments ever failed. If the request fell in the dropped ninety percent, the error trace is gone forever. Plain head sampling cannot promise you every error or every slow trace.", "Tail sampling flips the timing. Services export all or most spans to tier-one Collectors running a load-balancing exporter keyed on trace ID, so every span of one trace lands on the same tier-two sampler. That sampler buffers the trace for thirty seconds by default before deciding.", "Tier-two policies keep traces with an error status, latency above a threshold like two seconds, and a small probabilistic baseline. Dynamic sampling goes further, raising the keep rate for rare routes or error shapes while thinning routine health checks. One catch: you still pay to export and buffer spans before dropping them.", "Make the platform team own one clear org policy. Ship parent-based head ratios by service tier in every template, plus one shared tail tier that keeps errors and slow traces. The highest-volume services head-sample first so they don't swamp the pipeline.", "Give every team a bounded share. The composite policy caps total spans per second and splits that cap across sub-policies by percentage, while rate limiting caps any single rule. When one service gets noisy, it fills only its own slice instead of crowding out the rest of the fleet.", "Never compute request or error rates from sampled traces, because keep-errors policies inflate error rates by design. Put the spanmetrics connector in tier one before tail sampling so R E D metrics count every arriving span, and pair it with app metrics wherever services head-sample. Always set its cardinality limit.", "Publish two numbers per team every week. Cost is kept spans per second against the team's share. Fidelity is error spans kept divided by error spans seen before sampling, which should stay near a hundred percent, alongside traces evicted early before a decision."], "seconds": [19.03, 18.91, 15.67, 18.07, 21.02, 16.1, 18.19, 20.42, 17.14]}</script>
 <script src="../film.js"></script>
 </body>

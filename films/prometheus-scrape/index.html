@@ -48,8 +48,9 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../../" aria-current="page">~/lab</a><a href="https://resume.sallyroth.dev/flix/">~/flix</a><a href="https://resume.sallyroth.dev/hire/" class="hire">~/coffee</a></nav>
-<div class="film-wrap">
+<main class="film-wrap" id="main">
   <div class="kicker"><a href="../../">SRE Lab</a> · <a href="../../observability/#prometheus-scrape">Observability</a> · film · recorded 22 Nov 2026</div>
   <h1 class="page">Prometheus topology: shards, HA and remote write</h1>
   <div id="viewport">
@@ -225,7 +226,7 @@
   </div>
   <p id="caption" aria-live="off"></p>
   <p class="film-note">Narration is a synthetic voice reading a shortened version of the chapter's steps. Anything on screen marked as an example is made up. The <a href="../../observability/#prometheus-scrape">chapter itself</a> has the sources and is updated more often than this film.</p>
-</div>
+</main>
 <script type="application/json" id="film-data">{"narration": ["Prometheus topology: shards, high availability, and remote write. When hundreds of clusters each run Prometheus, how do you shard and pair servers, build one global view, and prove no targets quietly disappeared?", "Service discovery watches the Kubernetes A P I for pods and EndpointSlices, attaching internal metadata labels. Before a single scrape happens, relabel configs keep opted-in targets and promote namespace and pod into real labels. Every cluster inherits this from one shared config.", "The scrape loop pulls slash metrics on each interval and writes the up series for every target. If a scrape exceeds its timeout or hits sample limit, it fails whole: up becomes zero and no samples land. Even trickier, a target dropped by discovery has no up series at all.", "Scraped samples land in an in-memory head block, logged to a write-ahead log in 128-megabyte segments, then cut into two-hour blocks on local disk for fifteen days by default. Because storage is single-node and the head lives in RAM, one server has a hard ceiling.", "Size every server with simple arithmetic: disk tracks retention seconds times samples per second times one to two bytes. When a cluster outgrows one server, split by team or service group first. Using a hashmod relabel rule to shard one job across servers is the last step.", "Run every server or shard as an H A pair with identical config. External labels stamp cluster and replica on every sample. Give each pair its own cluster label so a store like Mimir can elect one leader per pair and deduplicate the other copy cleanly.", "Remote write tails the write-ahead log and posts batches to long-term storage like Mimir or Thanos for your global view. One full shard queue stalls log reads for every shard, and if the backend stays down past two hours, compaction drops unsent samples.", "Clusters that only forward metrics can run Prometheus in agent mode: same discovery and scraping, a write-ahead log cleared after each successful push, and no local queries or rules. The trade-off is that paging now depends on the central store.", "Keep federation for a handful of recorded aggregates, never raw high-resolution data. Then track three fleet S L Is per cluster: target coverage against expected services, remote write lag against a two-minute ceiling, and active series against planned capacity."], "seconds": [14.78, 18.94, 19.61, 18.36, 18.02, 17.3, 16.58, 16.44, 17.28]}</script>
 <script src="../film.js"></script>
 </body>

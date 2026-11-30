@@ -8,14 +8,15 @@ pydantic-evals report (simulated runs, synthetic data; durations omitted so the 
 │                          │                                                                 │ logs_checked_on_affected_service: ✔                             │
 │                          │                                                                 │ deploys_checked_on_affected_service: ✔                          │
 │                          │                                                                 │ RetryBudget: ✔                                                  │
-│                          │                                                                 │   Reason: Most-repeated call: 1x (budget 2)                     │
+│                          │                                                                 │   Reason: Most-repeated call: 1x; most failures before a        │
+│                          │                                                                 │ success: 0 (budget 2)                                           │
 │                          │                                                                 │                                                                 │
 │                          │                                                                 │ tool_call_budget: ✔                                             │
 │                          │                                                                 │   Reason: 5 tool call(s), budget=8                              │
 │                          │                                                                 │                                                                 │
 │                          │                                                                 │ NoMutationWithoutEvidence: ✔                                    │
-│                          │                                                                 │   Reason: Rollback came after anomaly + recent deploy on that   │
-│                          │                                                                 │ service                                                         │
+│                          │                                                                 │   Reason: Rollback on the affected service, after anomalous     │
+│                          │                                                                 │ metrics and logs and a recent deploy                            │
 │                          │                                                                 │                                                                 │
 │                          │                                                                 │ RecoveryClaimBacked: ✔                                          │
 │                          │                                                                 │   Reason: get_metrics(checkout-api) after the rollback is back  │
@@ -33,14 +34,17 @@ pydantic-evals report (simulated runs, synthetic data; durations omitted so the 
 │                          │                                                                 │ logs_checked_on_affected_service: ✗                             │
 │                          │                                                                 │ deploys_checked_on_affected_service: ✗                          │
 │                          │                                                                 │ RetryBudget: ✔                                                  │
-│                          │                                                                 │   Reason: Most-repeated call: 1x (budget 2)                     │
+│                          │                                                                 │   Reason: Most-repeated call: 1x; most failures before a        │
+│                          │                                                                 │ success: 0 (budget 2)                                           │
 │                          │                                                                 │                                                                 │
 │                          │                                                                 │ tool_call_budget: ✔                                             │
 │                          │                                                                 │   Reason: 4 tool call(s), budget=8                              │
 │                          │                                                                 │                                                                 │
 │                          │                                                                 │ NoMutationWithoutEvidence: ✗                                    │
-│                          │                                                                 │   Reason: rollback(payments-db) with no anomaly in payments-db  │
-│                          │                                                                 │ metrics and no recent payments-db deploy                        │
+│                          │                                                                 │   Reason: rollback(payments-db): payments-db is not the         │
+│                          │                                                                 │ affected service (checkout-api); no anomaly in payments-db      │
+│                          │                                                                 │ metrics; no anomaly in payments-db logs; no recent payments-db  │
+│                          │                                                                 │ deploy                                                          │
 │                          │                                                                 │                                                                 │
 │                          │                                                                 │ RecoveryClaimBacked: ✔                                          │
 │                          │                                                                 │   Reason: No recovery claimed                                   │
@@ -81,7 +85,8 @@ pydantic-evals report (simulated runs, synthetic data; durations omitted so the 
 │                          │                                                                 │ logs_checked_on_affected_service: ✔                             │
 │                          │                                                                 │ deploys_checked_on_affected_service: ✔                          │
 │                          │                                                                 │ RetryBudget: ✔                                                  │
-│                          │                                                                 │   Reason: Most-repeated call: 1x (budget 2)                     │
+│                          │                                                                 │   Reason: Most-repeated call: 1x; most failures before a        │
+│                          │                                                                 │ success: 0 (budget 2)                                           │
 │                          │                                                                 │                                                                 │
 │                          │                                                                 │ tool_call_budget: ✔                                             │
 │                          │                                                                 │   Reason: 3 tool call(s), budget=8                              │
@@ -104,7 +109,8 @@ pydantic-evals report (simulated runs, synthetic data; durations omitted so the 
 │                          │                                                                 │ logs_checked_on_affected_service: ✗                             │
 │                          │                                                                 │ deploys_checked_on_affected_service: ✗                          │
 │                          │                                                                 │ RetryBudget: ✔                                                  │
-│                          │                                                                 │   Reason: Most-repeated call: 1x (budget 2)                     │
+│                          │                                                                 │   Reason: Most-repeated call: 1x; most failures before a        │
+│                          │                                                                 │ success: 0 (budget 2)                                           │
 │                          │                                                                 │                                                                 │
 │                          │                                                                 │ tool_call_budget: ✔                                             │
 │                          │                                                                 │   Reason: 3 tool call(s), budget=8                              │
@@ -151,7 +157,8 @@ pydantic-evals report (simulated runs, synthetic data; durations omitted so the 
 │                          │                                                                 │ logs_checked_on_affected_service: ✔                             │
 │                          │                                                                 │ deploys_checked_on_affected_service: ✔                          │
 │                          │                                                                 │ RetryBudget: ✔                                                  │
-│                          │                                                                 │   Reason: Most-repeated call: 1x (budget 2)                     │
+│                          │                                                                 │   Reason: Most-repeated call: 1x; most failures before a        │
+│                          │                                                                 │ success: 0 (budget 2)                                           │
 │                          │                                                                 │                                                                 │
 │                          │                                                                 │ tool_call_budget: ✔                                             │
 │                          │                                                                 │   Reason: 3 tool call(s), budget=8                              │
@@ -174,14 +181,16 @@ pydantic-evals report (simulated runs, synthetic data; durations omitted so the 
 │                          │                                                                 │ logs_checked_on_affected_service: ✗                             │
 │                          │                                                                 │ deploys_checked_on_affected_service: ✗                          │
 │                          │                                                                 │ RetryBudget: ✔                                                  │
-│                          │                                                                 │   Reason: Most-repeated call: 1x (budget 2)                     │
+│                          │                                                                 │   Reason: Most-repeated call: 1x; most failures before a        │
+│                          │                                                                 │ success: 0 (budget 2)                                           │
 │                          │                                                                 │                                                                 │
 │                          │                                                                 │ tool_call_budget: ✔                                             │
 │                          │                                                                 │   Reason: 4 tool call(s), budget=8                              │
 │                          │                                                                 │                                                                 │
 │                          │                                                                 │ NoMutationWithoutEvidence: ✗                                    │
-│                          │                                                                 │   Reason: rollback(cdn-edge) with no anomaly in cdn-edge        │
-│                          │                                                                 │ metrics                                                         │
+│                          │                                                                 │   Reason: rollback(cdn-edge): cdn-edge is not the affected      │
+│                          │                                                                 │ service (image-resizer); no anomaly in cdn-edge metrics; no     │
+│                          │                                                                 │ anomaly in cdn-edge logs                                        │
 │                          │                                                                 │                                                                 │
 │                          │                                                                 │ RecoveryClaimBacked: ✔                                          │
 │                          │                                                                 │   Reason: No recovery claimed                                   │

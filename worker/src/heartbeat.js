@@ -3,8 +3,10 @@
 // to /api/heartbeat (a Pages Function); each cron cycle the worker reads the latest report and
 // marks the target down when the reports stop or say the host's own check failed.
 
+import { cleanText, readBodyCapped } from "./untrusted.js";
+
 const DEFAULT_MAX_AGE_MIN = 12; // hosts report every 5 minutes, so one missed report is tolerated
-const MAX_BODY = 1024;
+const MAX_BODY = 1024; // bytes
 const ID = /^[a-z0-9][a-z0-9-]{0,39}$/;
 const noStore = { "Cache-Control": "no-store" };
 const reply = (status, text) => new Response(text, { status, headers: noStore });
@@ -28,15 +30,16 @@ export async function heartbeatIntake(request, env) {
   const token = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
   if (!token || !(await sameSecret(token, secret))) return reply(401, "Unauthorized");
 
-  const text = await request.text();
-  if (text.length > MAX_BODY) return reply(413, "Too large");
+  const text = await readBodyCapped(request, MAX_BODY);
+  if (text === null) return reply(413, "Too large");
   let body;
   try { body = JSON.parse(text); } catch { return reply(400, "Bad JSON"); }
   if (typeof body?.target !== "string" || !ID.test(body.target) || typeof body.ok !== "boolean") return reply(400, "Bad request");
   const known = await env.DB.prepare("SELECT 1 FROM targets WHERE id = ? AND kind = 'heartbeat'").bind(body.target).first();
   if (!known) return reply(404, "Unknown target");
 
-  const detail = typeof body.detail === "string" ? body.detail.slice(0, 200) : null;
+  // The host wrote this; it ends up on the board, in the triage prompt and in alert email.
+  const detail = typeof body.detail === "string" ? cleanText(body.detail, 200) : null;
   await env.DB.prepare("INSERT INTO heartbeats (target, last_seen, ok, detail) VALUES (?, ?, ?, ?) ON CONFLICT(target) DO UPDATE SET last_seen = excluded.last_seen, ok = excluded.ok, detail = excluded.detail")
     .bind(body.target, Date.now(), body.ok ? 1 : 0, detail).run();
   return new Response(null, { status: 204, headers: noStore });

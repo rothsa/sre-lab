@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme-locked="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -93,13 +93,19 @@ mark { background: var(--mark); color: var(--bone); border-radius: 2px; padding:
 .monster.agentic b { color: var(--bone); }
 footer { margin-top: 40px; border-top: 1px solid var(--rule); padding-top: 16px; color: var(--muted); font-size: 14px; }
 footer p { margin: 0 0 8px; }
+/* Dark only: no theme toggle here, and the shared nav gets dark-theme colours whatever data-theme says. */
+.site-nav #lab-theme-toggle { display: none; }
+.site-nav { --accent: var(--moss); --flower: #ff7a4d; }
+.skip-link { position: absolute; left: 8px; top: -60px; z-index: 20; padding: 6px 12px; border-radius: 8px; background: var(--panel); color: var(--fg); border: 1px solid var(--rule); font: 600 14px var(--font-body); }
+.skip-link:focus { top: 8px; }
 </style>
 <link rel="stylesheet" href="../site-nav.css">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site" style="max-width:1040px"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../" aria-current="page">~/lab</a><a href="https://resume.sallyroth.dev/flix/">~/flix</a><a href="https://resume.sallyroth.dev/hire/" class="hire">~/coffee</a></nav>
-<div class="wrap">
+<main class="wrap" id="main">
   <div class="kicker"><a href="../" style="color:inherit">SRE Lab</a> · case files<span class="updated"> · updated <time datetime="2026-11-12">12 Nov 2026</time></span></div>
   <h1>The Incident <span>Files</span></h1>
   <p class="sub">Real outages. Real breaches. Nearly all told by the companies that lived through them.</p>
@@ -145,14 +151,109 @@ footer p { margin: 0 0 8px; }
     <p class="method"><b>How it works.</b> Each case file holds facts and a summary written for this page from the linked write-up, nearly always the company's own; follow the links for the originals. Cases were found through <a href="https://github.com/danluu/post-mortems">danluu/post-mortems</a>. Search combines a small embedding model (<a href="https://huggingface.co/Xenova/all-MiniLM-L6-v2">all-MiniLM-L6-v2</a> via <a href="https://huggingface.co/docs/transformers.js">Transformers.js</a>, which matches by meaning) with BM25 keyword ranking, merged with reciprocal rank fusion. It runs entirely in your browser after a one-time 23&nbsp;MB download; nothing you type leaves your device. Monster groupings were proposed by the same model and confirmed by hand. Each control sums up what the cited companies changed or planned; the case files say which. The &ldquo;Retired when&rdquo; metrics are this page's suggestion, not the companies'.</p>
     <p>Part of <a href="../">SRE Lab</a> by Sally Roth · <a href="https://resume.sallyroth.dev">resume.sallyroth.dev</a> · <a href="https://github.com/rothsa/sre-lab/tree/main/incidents">source</a></p>
   </footer>
-</div>
+</main>
 
+<!-- The search library is the one script this page runs from another origin. The hash below is
+     of the exact file in the npm package (4.3.2); a browser that supports import map integrity
+     (Chrome 127, Firefox 138, Safari 18) refuses to run anything else from that address. Older
+     browsers ignore the key and load the file unchecked, as before. -->
+<script type="importmap">
+{
+  "integrity": {
+    "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js": "sha384-xFDNfwR3J/vPYzGjMr1VSM8LHIcA+ii2Ha4x+6WAuISKpT9I0dxgF/mVQW+I0kSd"
+  }
+}
+</script>
 <script type="module">
-import { pipeline, env } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
-env.allowLocalModels = false;
 
+// >>> search-core
+// The whole ranking lives between these two markers and uses no browser APIs. The page runs it
+// in place; evalnode.mjs and build.mjs lift this exact text out of the file (see core.mjs), so
+// the offline eval measures what ships and cannot drift from it.
 const MODEL = "Xenova/all-MiniLM-L6-v2";
+// The model repo commit the committed vectors were built with. Pinned so the page, the build
+// and the eval all load the same files even if the repo's main branch moves.
+const MODEL_REVISION = "751bff37182d3f1213fa05d7196b954e230abad9";
+const DTYPE = "q8";
 const TOP = 6;
+// Keyword ranking counts half: it catches exact terms, but one shared word ("key") shouldn't outvote meaning.
+const KW_WEIGHT = 0.5;
+const RRF_K = 60;
+// A case only counts as a meaning match above this cosine. Measured with this model and these
+// vectors: 306 nonsense queries peak at 0.27 (95th percentile) and 0.35 (worst); real queries
+// start at 0.20 and sit at 0.43 (median). 0.28 sends 97% of the nonsense to the empty state and
+// leaves the eval set's rankings as they were; 0.30 starts to lose real answers.
+const MIN_COSINE = 0.28;
+// The text that gets embedded (build.mjs) and the wider text that keywords search.
+const docText = (d) => `${d.title}. ${d.trigger} ${d.impact} ${d.summary}`;
+const kwText = (d) => `${d.company} ${d.category.join(" ")} ${docText(d)} ${d.detection} ${d.fix}`;
+
+const STOP = new Set("a an and are as at be but by for from had has have in into is it its of on or that the their then there these this to was were when which while with after before during got went".split(" "));
+// Keep identifiers like us-east-1, max_connections and 502 intact.
+const tokenize = (s) => s.toLowerCase().split(/[^a-z0-9_\-./]+/).map((t) => t.replace(/^[\-./]+|[\-./]+$/g, "")).filter((t) => t && !STOP.has(t)).map((t) => (t.length > 3 && t.endsWith("s") && !t.endsWith("ss") ? t.slice(0, -1) : t));
+// BM25 keyword ranking: returns a function from a query to one score per doc.
+function makeBM25(docs) {
+  const k1 = 1.2, b = 0.75;
+  const tfs = docs.map((d) => {
+    const tf = new Map();
+    for (const t of tokenize(kwText(d))) tf.set(t, (tf.get(t) || 0) + 1);
+    return tf;
+  });
+  const lens = tfs.map((tf) => [...tf.values()].reduce((a, c) => a + c, 0));
+  const avg = lens.reduce((a, c) => a + c, 0) / lens.length;
+  const df = new Map();
+  for (const tf of tfs) for (const t of tf.keys()) df.set(t, (df.get(t) || 0) + 1);
+  const N = docs.length;
+  const idf = (t) => Math.log(1 + (N - (df.get(t) || 0) + 0.5) / ((df.get(t) || 0) + 0.5));
+  return (query) => {
+    const terms = [...new Set(tokenize(query))];
+    return tfs.map((tf, i) => {
+      let s = 0;
+      for (const t of terms) {
+        const f = tf.get(t);
+        if (f) s += idf(t) * (f * (k1 + 1)) / (f + k1 * (1 - b + b * lens[i] / avg));
+      }
+      return s;
+    });
+  };
+}
+// Dot product of a normalized query vector with every (normalized) doc vector.
+function cosineScores(qv, vectors, dim) {
+  const n = vectors.length / dim;
+  const scores = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    let s = 0;
+    const o = i * dim;
+    for (let j = 0; j < dim; j++) s += qv[j] * vectors[o + j];
+    scores[i] = s;
+  }
+  return scores;
+}
+const ranked = (scores, floor = 0) => [...scores].map((s, i) => [i, s]).filter(([, s]) => s > floor).sort((a, b) => b[1] - a[1]);
+// Reciprocal rank fusion: merge two rankings without comparing their incompatible scores.
+const rrf = (sem, kw, kwWeight, k) => {
+  const sc = new Map();
+  [[sem, 1], [kw, kwWeight]].forEach(([list, w]) => list.forEach(([i], r) => sc.set(i, (sc.get(i) || 0) + w / (k + r + 1))));
+  return [...sc].sort((x, y) => y[1] - x[1]);
+};
+// The one ranking. kwScores: one BM25 score per doc. semScores: one cosine per doc, or null
+// while the model is loading (keyword-only). Returns [docIndex, score] rows, best first; the
+// page shows the first `top`.
+function rankHybrid(kwScores, semScores, opts = {}) {
+  const { top = TOP, kwWeight = KW_WEIGHT, minCosine = MIN_COSINE, k = RRF_K } = opts;
+  const kw = ranked(kwScores);
+  if (!semScores) return kw;
+  const rows = rrf(ranked(semScores, minCosine), kw, kwWeight, k);
+  // The best keyword match always gets a place on the page. Fusion alone drops an exact match
+  // (a company name, an error code) once enough vaguely similar cases outrank it on meaning.
+  if (kw.length) {
+    const at = rows.findIndex(([i]) => i === kw[0][0]);
+    if (at >= top) rows.splice(top - 1, 0, rows.splice(at, 1)[0]);
+  }
+  return rows;
+}
+// <<< search-core
+
 const EXAMPLES = ["DNS broke everything", "API key leaked", "certificate expired", "retries made it worse", "someone deleted production", "integer overflow", "heatwave cooked the servers", "BGP"];
 
 const $ = (id) => document.getElementById(id);
@@ -160,9 +261,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const year = (d) => (d.date === "unknown" ? "date not stated" : d.date);
 
 // ---------- data ----------
-let docs = [], byId = new Map(), vectors = null, dim = 0, patterns = [];
-// Keep in sync with docText() in build.mjs.
-const docText = (d) => `${d.title}. ${d.trigger} ${d.impact} ${d.summary}`;
+let docs = [], byId = new Map(), vectors = null, dim = 0, patterns = [], bm = null;
 
 async function loadData() {
   const [incidents, index, bin, pats] = await Promise.all([
@@ -178,63 +277,59 @@ async function loadData() {
   patterns = pats;
 }
 
-// ---------- BM25 keyword ranking ----------
-const STOP = new Set("a an and are as at be but by for from had has have in into is it its of on or that the their then there these this to was were when which while with after before during got went".split(" "));
-// Keep identifiers like us-east-1, max_connections and 502 intact.
-const tokenize = (s) => s.toLowerCase().split(/[^a-z0-9_\-./]+/).map((t) => t.replace(/^[\-./]+|[\-./]+$/g, "")).filter((t) => t && !STOP.has(t)).map((t) => (t.length > 3 && t.endsWith("s") && !t.endsWith("ss") ? t.slice(0, -1) : t));
-let bm = null;
-function buildBM25() {
-  const k1 = 1.2, b = 0.75;
-  const tfs = docs.map((d) => {
-    const tf = new Map();
-    for (const t of tokenize(`${d.company} ${d.category.join(" ")} ${docText(d)} ${d.detection} ${d.fix}`)) tf.set(t, (tf.get(t) || 0) + 1);
-    return tf;
-  });
-  const lens = tfs.map((tf) => [...tf.values()].reduce((a, c) => a + c, 0));
-  const avg = lens.reduce((a, c) => a + c, 0) / lens.length;
-  const df = new Map();
-  for (const tf of tfs) for (const t of tf.keys()) df.set(t, (df.get(t) || 0) + 1);
-  const N = docs.length;
-  const idf = (t) => Math.log(1 + (N - (df.get(t) || 0) + 0.5) / ((df.get(t) || 0) + 0.5));
-  bm = (query) => {
-    const terms = [...new Set(tokenize(query))];
-    return tfs.map((tf, i) => {
-      let s = 0;
-      for (const t of terms) {
-        const f = tf.get(t);
-        if (f) s += idf(t) * (f * (k1 + 1)) / (f + k1 * (1 - b + b * lens[i] / avg));
-      }
-      return s;
-    });
-  };
-}
-
 // ---------- embedding model ----------
 let extractor = null, modelFailed = false;
-async function loadModel() {
-  extractor = await pipeline("feature-extraction", MODEL, { dtype: "q8" });
-}
-async function semanticScores(q) {
-  const qv = (await extractor(q, { pooling: "mean", normalize: true })).data;
-  const scores = new Float32Array(docs.length);
-  for (let i = 0; i < docs.length; i++) {
-    let s = 0;
-    const o = i * dim;
-    for (let j = 0; j < dim; j++) s += qv[j] * vectors[o + j];
-    scores[i] = s;
-  }
-  return scores;
-}
-
-// ---------- ranking ----------
-const ranked = (scores) => [...scores].map((s, i) => [i, s]).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]);
-// Reciprocal rank fusion: merge two rankings without comparing their incompatible scores.
-const rrf = (a, b, k = 60) => {
-  const sc = new Map();
-  // Keyword ranking counts half: it catches exact terms, but one shared word ("key") shouldn't outvote meaning.
-  [[a, 1], [b, 0.5]].forEach(([list, w]) => list.forEach(([i], r) => sc.set(i, (sc.get(i) || 0) + w / (k + r + 1))));
-  return [...sc].sort((x, y) => y[1] - x[1]);
+// The library runs the model on the ONNX runtime, which it would fetch from jsDelivr itself,
+// unchecked: a script (run from a blob: URL, so the import map above can't cover it) and a wasm
+// binary. Fetch both here with their hashes instead and hand them over. A file that doesn't
+// match fails the load, and the page stays keyword-only. Hashes are of the files in the npm
+// package onnxruntime-web 1.31.0-dev.20260914-8d85527a0, the version transformers 4.3.2 asks for; the
+// library picks the plain build for Safari before 26 and the asyncify build everywhere else.
+const RUNTIME = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/";
+const RUNTIME_SRI = {
+  "ort-wasm-simd-threaded.asyncify.mjs": "sha384-ik7L7J2uXfXmGuWHh3yOUDPpUslz/dJjcvZgdX5hcItLjxlkEpUF7mpCcATr3Dg8",
+  "ort-wasm-simd-threaded.asyncify.wasm": "sha384-JuzrCV6BUmTUbsgNhgU94qo0vZ4l3w0VqgQAKPm0La2hXL9kmv8P9pGenfsWJY9c",
+  "ort-wasm-simd-threaded.mjs": "sha384-rwgdUeIyqfd2lxMuhdqXYPnZiluDqSM5liz/q+ulIt4vYtB52NCoTVWBkm1KFOeN",
+  "ort-wasm-simd-threaded.wasm": "sha384-LrOPe1yNsLVzhsriuQfxO06RWx/XakR0S8uiOMx7HVJP6N/IEaR1EAgJMFeTanif",
 };
+async function loadRuntime() {
+  const wasm = env.backends.onnx.wasm;
+  const verified = async (url) => {
+    const integrity = url.startsWith(RUNTIME) ? RUNTIME_SRI[url.slice(RUNTIME.length)] : null;
+    if (!integrity) throw new Error(`No hash on file for ${url}`);
+    const res = await fetch(url, { integrity });
+    if (!res.ok) throw new Error(`${res.status} for ${url}`);
+    return res.arrayBuffer();
+  };
+  const [mjs, bin] = await Promise.all([verified(wasm.wasmPaths.mjs), verified(wasm.wasmPaths.wasm)]);
+  wasm.wasmBinary = bin;
+  wasm.wasmPaths = { mjs: URL.createObjectURL(new Blob([mjs], { type: "text/javascript" })) };
+  // Otherwise the library downloads both files again by itself and uses those copies.
+  env.useWasmCache = false;
+}
+// The library is imported here, not at the top of the script, so the case files and keyword
+// search never wait on the CDN: if this import is blocked (wrong hash), fails or stalls, the
+// page stays keyword-only. The import map's hash applies to this import too; the address must
+// match the import map's key exactly.
+const LIBRARY = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js";
+const LIBRARY_TIMEOUT_MS = 30000;
+let pipeline = null, env = null;
+async function loadLibrary() {
+  let timer;
+  const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("The search library took too long to load")), LIBRARY_TIMEOUT_MS); });
+  try {
+    ({ pipeline, env } = await Promise.race([import(LIBRARY), late]));
+  } finally {
+    clearTimeout(timer);
+  }
+  env.allowLocalModels = false;
+}
+async function loadModel() {
+  await loadLibrary();
+  await loadRuntime();
+  extractor = await pipeline("feature-extraction", MODEL, { dtype: DTYPE, revision: MODEL_REVISION });
+}
+const embedQuery = async (q) => (await extractor(q, { pooling: "mean", normalize: true })).data;
 
 // ---------- rendering ----------
 function highlight(text, query) {
@@ -259,16 +354,15 @@ async function search(query) {
   const my = ++seq;
   query = query.trim();
   if (!query) { $("results").innerHTML = ""; $("resultsHead").textContent = ""; return; }
-  const kw = ranked(bm(query));
-  let rows = kw;
+  let sem = null;
   if (extractor) {
-    const sem = ranked(await semanticScores(query));
+    sem = cosineScores(await embedQuery(query), vectors, dim);
     if (my !== seq) return;
-    rows = rrf(sem, kw);
   }
+  const rows = rankHybrid(bm(query), sem);
   const top = rows.slice(0, TOP).map(([i]) => docs[i]);
   $("resultsHead").textContent = top.length ? `Top ${top.length} case files for “${query}”` : "";
-  $("results").innerHTML = top.length ? top.map((d) => caseFile(d, caseNo(d), query)).join("") : `<p class="status">${modelFailed ? "Nothing matches those words. Try other words for the symptom." : "Nothing matches those words yet. The meaning-based search is still loading; try again in a moment."}</p>`;
+  $("results").innerHTML = top.length ? top.map((d) => caseFile(d, caseNo(d), query)).join("") : `<p class="status">${extractor ? "Nothing in the case files matches that. Try other words for the symptom." : modelFailed ? "Nothing matches those words. Try other words for the symptom." : "Nothing matches those words yet. The meaning-based search is still loading; try again in a moment."}</p>`;
 }
 
 function showMonster(p) {
@@ -306,7 +400,7 @@ $("q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout
 
 try {
   await loadData();
-  buildBM25();
+  bm = makeBM25(docs);
   renderMonsters();
   $("status").textContent = `${docs.length} case files open. Loading the meaning-based search (23 MB, once)…`;
   search($("q").value);

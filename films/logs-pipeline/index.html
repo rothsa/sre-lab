@@ -46,8 +46,9 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../../" aria-current="page">~/lab</a><a href="https://resume.sallyroth.dev/flix/">~/flix</a><a href="https://resume.sallyroth.dev/hire/" class="hire">~/coffee</a></nav>
-<div class="film-wrap">
+<main class="film-wrap" id="main">
   <div class="kicker"><a href="../../">SRE Lab</a> · <a href="../../observability/#logs-pipeline">Observability</a> · film · recorded 22 Nov 2026</div>
   <h1 class="page">Log standards: schema, labels and retention tiers</h1>
   <div id="viewport">
@@ -252,7 +253,7 @@
   </div>
   <p id="caption" aria-live="off"></p>
   <p class="film-note">Narration is a synthetic voice reading a shortened version of the chapter's steps. Anything on screen marked as an example is made up. The <a href="../../observability/#logs-pipeline">chapter itself</a> has the sources and is updated more often than this film.</p>
-</div>
+</main>
 <script type="application/json" id="film-data">{"narration": ["Log standards: schema, labels, and retention tiers. When hundreds of teams ship logs into one shared store, how do you stop noisy debug floods and unbounded labels from blowing up the bill, while still letting on-call engineers find answers fast?", "Start with one shared schema. Every service writes a single structured event per line in J S O N or logfmt with the same core fields: service name, severity, message, and trace ID. Emit one rich canonical event per request rather than twenty scattered lines, so an engineer or agent gets full context without stitching fragments together.", "On each node, an agent like Grafana Alloy tails container output, parses fields, and attaches labels. In Loki, every unique label combination creates a separate stream. Keep labels to a short allowlist like team, namespace, app, and env, and put high-cardinality fields like user ID and trace ID into structured metadata.", "Loki's O T L P ingest follows this same split by default: a small set of resource attributes like service name and namespace become indexed labels, while everything else lands in structured metadata. Teams don't have to invent their own label rules from scratch.", "One chatty pod dumping debug logs at full rate can outspend the rest of the team and burn its shared ingestion quota. Drop debug noise right at the node agent with stage drop, which counts every dropped line, or cap it per label value so limits hit the offending pod first.", "At the distributor, Loki enforces per-tenant ingestion rates and per-stream limits, returning H T T P 429 when a team goes over. Because agents retry 429s, sustained throttling shows up as delayed or missing recent logs during an outage. Always check discarded samples first to see which limit fired.", "Ingesters pack each stream into compressed chunks and flush them to object storage, indexing only labels rather than full log text. Too many streams create tiny chunks and a bloated index, so Grafana advises keeping even huge tenants under one hundred thousand active streams.", "Make retention tiers explicit policy. Loki keeps logs forever until compactor retention is enabled. Set a default period like thirty-one days, then apply retention stream rules by label: a few days for dev or debug, a month for app logs, and a year for audit.", "Make every team a tenant so distributor bytes received break down directly into gigabytes per team and retention tier. And remind query writers and agents alike: narrow labels and time first, put plain text filters before J S O N parsing, and turn any field every dashboard parses into a metric."], "seconds": [16.97, 23.04, 23.04, 16.58, 16.49, 20.83, 18.19, 18.24, 19.85]}</script>
 <script src="../film.js"></script>
 </body>

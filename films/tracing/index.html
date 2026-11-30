@@ -48,8 +48,9 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../../" aria-current="page">~/lab</a><a href="https://resume.sallyroth.dev/flix/">~/flix</a><a href="https://resume.sallyroth.dev/hire/" class="hire">~/coffee</a></nav>
-<div class="film-wrap">
+<main class="film-wrap" id="main">
   <div class="kicker"><a href="../../">SRE Lab</a> · <a href="../../observability/#tracing">Observability</a> · film · recorded 22 Nov 2026</div>
   <h1 class="page">Trace propagation as a fleet standard</h1>
   <div id="viewport">
@@ -230,7 +231,7 @@
   </div>
   <p id="caption" aria-live="off"></p>
   <p class="film-note">Narration is a synthetic voice reading a shortened version of the chapter's steps. Anything on screen marked as an example is made up. The <a href="../../observability/#tracing">chapter itself</a> has the sources and is updated more often than this film.</p>
-</div>
+</main>
 <script type="application/json" id="film-data">{"narration": ["Trace propagation as a fleet standard. Across hundreds of services in different languages, with queues and proxies in between, one broken hop splits a request into disconnected pieces. How do you make one standard hold everywhere and measure completeness across the fleet?", "A browser sends no trace headers, so your edge A P I gateway starts the trace: a random sixteen-byte trace ID and a root span with no parent. Calling checkout, it injects a W 3 C traceparent header, and checkout begins a child server span.", "Inside a process, the S D K carries the active span in a context object, like Go context or Python contextvars. Outbound clients inject a fresh traceparent with the same trace ID and their own span ID as parent. Hand work to a background thread without that context and the chain snaps.", "Asynchronous queues carry trace context inside message headers. Producers inject it on publish and workers extract it on consume. Open Telemetry messaging conventions attach a span link rather than a strict parent, because one consumer batch often mixes messages from many traces.", "Here is how traces break in production: an older proxy strips the traceparent header, so the fraud service starts a brand-new root span and one request shows up as two unrelated traces. Even a service mesh like Istio can't fix this alone; apps still have to forward headers.", "Make the right path the platform default. Set O T E L propagators to tracecontext and baggage everywhere, and use the Open Telemetry Operator to auto-inject standard instrumentation, propagators, and samplers into opted-in pods from one shared resource.", "Pair that default with two boundary rules. During a B 3 to W 3 C migration, run a composite propagator that reads and writes both until B 3 disappears. And at the public edge, always start a fresh trace, storing any external caller ID only as a link so outsiders can't forge your traces.", "Each service batches finished spans and exports them over O T L P to a Collector and then a trace store like Tempo. Remember that spans carry rich wide-event context, so set an attribute value length limit and watch the default two-thousand-forty-eight span export queue so bursts don't drop data.", "Finally, treat trace completeness as a fleet metric. Tempo service graphs count unpaired client and server spans, and unexpected root spans in internal services point straight to broken hops. Publish both per service, fix the worst hop first, and keep every new service on the default."], "seconds": [17.45, 17.02, 19.94, 18.26, 17.42, 16.49, 20.71, 18.74, 19.25]}</script>
 <script src="../film.js"></script>
 </body>

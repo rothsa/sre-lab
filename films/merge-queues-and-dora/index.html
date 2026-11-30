@@ -60,8 +60,9 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../../" aria-current="page">~/lab</a></nav>
-<div class="film-wrap">
+<main class="film-wrap" id="main">
   <div class="kicker"><a href="../../">SRE Lab</a> · <a href="../../delivery/#delivery-at-scale">Delivery</a> · film · recorded 15 Nov 2026</div>
   <h1 class="page">Merge queues, monorepos and DORA</h1>
   <div id="viewport">
@@ -261,7 +262,7 @@
   </div>
   <p id="caption" aria-live="off"></p>
   <p class="film-note">Narration is a synthetic voice reading a shortened version of the chapter's steps. Anything on screen marked as an example is made up. The <a href="../../delivery/#delivery-at-scale">chapter itself</a> has the sources and is updated more often than this film.</p>
-</div>
+</main>
 <script type="application/json" id="film-data">{"narration": ["Merge queues, monorepos and DORA. Hundreds of engineers merge into one main branch every day. How do you keep it green and deployable, and how do you know delivery is getting better? A merge queue keeps main green, and DORA shows whether delivery is improving. We'll follow three pull requests through the queue.", "Start with trunk-based development. Work lands in small batches, merged into main at least once a day, on branches that live for hours, not weeks. DORA links having three or fewer active branches to better delivery performance.", "Why a queue? A pull request's checks ran against the main of an hour ago. Two pull requests that each pass alone can break main together. A merge queue tests each one against main plus every pull request ahead of it.", "The queue builds temporary branches and runs C I on each of them in parallel. In GitHub Actions, the workflow must listen for the merge group event. If it doesn't, the required check never reports.", "C I time sets the queue's throughput. GitHub can test up to a hundred groups at once and merge several pull requests per group, with minimum and maximum group sizes and a wait time. Shard tests across runners. In a monorepo, run only the tests that the changed paths affect.", "Pull request two fails. With only merge non-failing pull requests switched on, it is removed and its author is told why. Groups behind it are rebuilt without it, so number three is retested as main plus one plus three. One flaky test does this to a good pull request and every group behind it, so treat eject rate as a health metric.", "Passing groups merge. So main only ever moves to commits that passed C I as a whole. A green main means anyone can deploy it at any time.", "Each merge flows through the deploy pipeline: canary first, then the fleet. Small, frequent deploys keep each change easy to understand and easy to revert.", "DORA measures each application. Throughput is change lead time, deployment frequency, and failed deployment recovery time. Instability is change fail rate and deployment rework rate. Across hundreds of services, use them for each team's trend and bottleneck, never as a leaderboard.", "A company-wide freeze stacks up weeks of changes into one risky first deploy after it lifts. DORA finds that high performers avoid code freezes and can deploy on demand, even in business hours. Spend the effort on canaries, automated rollback and flags.", "When the queue stalls, every engineer stops. The queue, C I and deploy tooling are a product. It has an owning platform team, on-call, and targets for queue wait, C I success rate and deploy duration."], "seconds": [19.56, 15.49, 13.7, 12.97, 18.6, 22.1, 9.17, 10.69, 19.05, 17.83, 13.72]}</script>
 <script src="../film.js"></script>
 </body>

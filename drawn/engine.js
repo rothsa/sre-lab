@@ -246,11 +246,17 @@ function chapterHTML(ch) {
   </section>`;
 }
 
+// "Read more" comes from the chapter spec, so it renders with the chapter. "Seen in the wild" needs
+// incidents.json and is added above it once that has loaded.
+function fillSeen(ch) {
+  const seen = (ch.incidents || []).map((id) => incidents.get(id)).filter(Boolean);
+  if (!seen.length) return;
+  document.querySelector(`[data-more="${ch.id}"]`).insertAdjacentHTML("afterbegin", `<h3>Seen in the wild</h3>${seen.map((d) => `<p><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.company)}: ${esc(d.title)}</a></p>`).join("")}`);
+}
+
 function fillMore(ch) {
   const box = document.querySelector(`[data-more="${ch.id}"]`);
-  const seen = (ch.incidents || []).map((id) => incidents.get(id)).filter(Boolean);
   const parts = [];
-  if (seen.length) parts.push(`<h3>Seen in the wild</h3>${seen.map((d) => `<p><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.company)}: ${esc(d.title)}</a></p>`).join("")}`);
   const links = ch.sources.map((s) => `<p><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></p>`).join("");
   // Long source lists (one citation per fact) fold away so they don't lengthen the page.
   parts.push(ch.sources.length > COLLAPSE_OVER
@@ -279,6 +285,19 @@ function mount(ch) {
   mountFeedback(sec, ch);
 }
 
+// Keep `el` at the top of the viewport while the page above it changes height (chapters mounting, fonts,
+// the chapter list closing on phones). Stops when the reader scrolls, clicks or types, or when the
+// returned function is called. The jump is instant, so reduced-motion readers get no animation.
+function holdInView(el) {
+  const pin = () => el.scrollIntoView({ behavior: "instant", block: "start" });
+  const ro = new ResizeObserver(pin);
+  const user = ["wheel", "touchstart", "pointerdown", "keydown"];
+  const release = () => { ro.disconnect(); user.forEach((t) => removeEventListener(t, release)); };
+  user.forEach((t) => addEventListener(t, release, { passive: true }));
+  ro.observe(document.body);
+  pin();
+  return release;
+}
 
 export async function mountExplainer(CHAPTERS, { key = "drawn", collapseSourcesOver = Infinity } = {}) {
   if (!window.__sreLabChrome) {
@@ -289,11 +308,28 @@ export async function mountExplainer(CHAPTERS, { key = "drawn", collapseSourcesO
   KEY = key;
   COLLAPSE_OVER = collapseSourcesOver;
   // ?only=<chapter id> renders a single chapter (handy for sharing one diagram, and for screenshots).
-  const only = new URLSearchParams(location.search).get("only");
-  const LIST = only ? CHAPTERS.filter((c) => c.id === only) : CHAPTERS;
-  document.getElementById("toc").innerHTML = CHAPTERS.map((c) => `<li><a href="#${c.id}">${esc(c.title)}</a></li>`).join("");
+  // The chapter list then shows that chapter and a link back to the full page. An unknown id shows the full page.
+  const params = new URLSearchParams(location.search);
+  const only = params.get("only");
+  const one = only ? CHAPTERS.find((c) => c.id === only) : null;
+  const LIST = one ? [one] : CHAPTERS;
+  let tocHTML = LIST.map((c) => `<li><a href="#${c.id}">${esc(c.title)}</a></li>`).join("");
+  if (one) {
+    params.delete("only");
+    const qs = params.toString();
+    tocHTML += `<li class="toc-all"><a href="${esc(`${location.pathname}${qs ? `?${qs}` : ""}#${one.id}`)}">View all chapters</a></li>`;
+  }
+  document.getElementById("toc").innerHTML = tocHTML;
+  if (only && !one) {
+    const note = document.createElement("p");
+    note.className = "lede only-note";
+    note.setAttribute("role", "status");
+    note.textContent = `This page has no chapter called "${only}". Showing all chapters.`;
+    document.getElementById("chapters").before(note);
+  }
   document.getElementById("chapters").innerHTML = LIST.map(chapterHTML).join("");
   LIST.forEach(mount);
+  LIST.forEach(fillMore);
   const tocNav = document.querySelector("nav.toc");
   if (tocNav && !tocNav.querySelector(".toc-fb")) {
     const fbJump = document.createElement("button");
@@ -314,11 +350,20 @@ export async function mountExplainer(CHAPTERS, { key = "drawn", collapseSourcesO
   if (matchMedia("(max-width: 999px)").matches) document.getElementById("tocBox").open = false;
   document.getElementById("toc").addEventListener("click", () => { if (matchMedia("(max-width: 999px)").matches) document.getElementById("tocBox").open = false; });
   // Highlight the chapter in view in the table of contents.
-  const links = new Map([...document.querySelectorAll("#toc a")].map((a) => [a.hash.slice(1), a]));
+  const links = new Map([...document.querySelectorAll('#toc a[href^="#"]')].map((a) => [a.hash.slice(1), a]));
   const io = new IntersectionObserver((entries) => {
     for (const en of entries) if (en.isIntersecting) { for (const a of links.values()) a.removeAttribute("aria-current"); links.get(en.target.id)?.setAttribute("aria-current", "true"); }
   }, { rootMargin: "-20% 0px -70% 0px" });
   document.querySelectorAll(".chapter").forEach((s) => io.observe(s));
+  // A link to #<chapter id> lands before the chapters exist, so go there now and stay there while the layout settles.
+  const linked = LIST.find((c) => `#${c.id}` === location.hash);
+  const release = linked ? holdInView(document.getElementById(linked.id)) : null;
+  // The hold is still on while incidents.json loads, so the blocks it adds above the target do not move it
+  // (unless the reader has already scrolled away).
   await loadIncidents();
-  LIST.forEach(fillMore);
+  LIST.forEach(fillSeen);
+  if (release) {
+    await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]);
+    setTimeout(release, 1000);
+  }
 }

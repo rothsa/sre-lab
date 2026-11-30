@@ -66,13 +66,16 @@ a.film-card:hover, a.film-card:focus-visible {
 .film-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
 footer { margin-top: 36px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule); padding-top: 14px; }
 footer a { color: var(--accent); }
+.skip-link { position: absolute; left: 8px; top: -60px; z-index: 20; padding: 6px 12px; border-radius: 8px; background: var(--panel); color: var(--fg); border: 1px solid var(--rule); font: 600 14px var(--font-body); }
+.skip-link:focus { top: 8px; }
 </style>
 <link rel="stylesheet" href="../site-nav.css">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site" style="max-width:960px"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../">~/lab</a><a href="https://resume.sallyroth.dev/flix/">~/flix</a><a href="https://resume.sallyroth.dev/hire/" class="hire">~/coffee</a></nav>
-<div class="wrap">
+<main class="wrap" id="main">
   <div class="kicker"><a href="../">SRE Lab</a> · narrated chapter films</div>
   <h1>Chapter Films</h1>
   <p class="lede">Each film turns a written chapter into a 3-minute animated walk-through with voice narration and synced captions. Play any track in order or jump straight to the topic you need.</p>
@@ -80,7 +83,7 @@ footer a { color: var(--accent); }
   <div id="tracks">Loading films...</div>
   <div data-lab-feedback="Feedback on the films" data-lab-title="SRE Lab Chapter Films"></div>
   <footer>Part of <a href="../">SRE Lab</a> by Sally Roth · <a href="https://resume.sallyroth.dev">resume.sallyroth.dev</a> · <a href="https://github.com/rothsa/sre-lab">source</a></footer>
-</div>
+</main>
 <script src="/site-chrome.js" defer></script>
 <script>
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

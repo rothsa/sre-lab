@@ -48,8 +48,9 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../../" aria-current="page">~/lab</a><a href="https://resume.sallyroth.dev/flix/">~/flix</a><a href="https://resume.sallyroth.dev/hire/" class="hire">~/coffee</a></nav>
-<div class="film-wrap">
+<main class="film-wrap" id="main">
   <div class="kicker"><a href="../../">SRE Lab</a> · <a href="../../observability/#promql-essentials">Observability</a> · film · recorded 22 Nov 2026</div>
   <h1 class="page">Query and rule standards for the fleet</h1>
   <div id="viewport">
@@ -208,7 +209,7 @@
   </div>
   <p id="caption" aria-live="off"></p>
   <p class="film-note">Narration is a synthetic voice reading a shortened version of the chapter's steps. Anything on screen marked as an example is made up. The <a href="../../observability/#promql-essentials">chapter itself</a> has the sources and is updated more often than this film.</p>
-</div>
+</main>
 <script type="application/json" id="film-data">{"narration": ["Query and rule standards for the fleet. Hundreds of teams query the same metrics every day. Without a shared library of recording rules and S L O rules, every team writes its own p99 formula, and half of them quietly get the math wrong.", "Counters only climb and reset whenever a pod restarts. Always call rate per series first over a window like five minutes, which handles resets cleanly, and only then sum by job. Sum first and every restart looks like a fake traffic spike.", "Classic histograms are counters too, with one bucket series per upper bound. Take the rate of each bucket, sum while keeping the l e label, and call histogram quantile last. Drop l e and the math breaks. Native histograms collapse those buckets into a single series per label set.", "The classic fleet mistake is averaging per-pod p99s from summaries. An average of percentiles is statistically meaningless. Multiply that mistake across a hundred teams and leadership dashboards disagree on the latency of the same service.", "So record the right expression once in a shared library, named by level, metric, and operations. Aggregate numerators and denominators separately before dividing, and let every dashboard read the same recorded series so two teams asking for checkout latency get the same number.", "Generate S L O rules from a single spec per service instead of hand-writing them. Tools like Sloth turn an Open S L O spec into multi-window S L I recording rules and burn-rate alerts at both page and ticket tiers, so fixes roll out everywhere at once.", "For shared infrastructure like Kubernetes, node exporter, and Prometheus itself, don't reinvent the wheel. Adopt community monitoring mixins that bundle tested dashboards, recording rules, and alerts together.", "Put every library rule behind promtool unit tests in C I and enforce a per-rule series limit. A renamed label then breaks a pull request instead of silently breaking hundreds of dashboards. Remember: keep Prom Q L libraries for fleet S L Is, and lean on wide events or traces for high-cardinality debugging."], "seconds": [16.51, 16.39, 18.91, 15.98, 17.86, 16.94, 13.97, 21.29]}</script>
 <script src="../film.js"></script>
 </body>

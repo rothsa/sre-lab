@@ -44,7 +44,7 @@ body {
 .canopy svg { position: absolute; top: 0; height: 230px; }
 .canopy .left { left: -20px; width: 300px; }
 .canopy .right { right: -20px; width: 300px; transform: scaleX(-1); }
-@media (max-width: 700px) { .canopy .left, .canopy .right { width: 170px; height: 150px; } .canopy { height: 150px; } }
+@media (max-width: 700px) { .canopy .left, .canopy .right { width: 130px; height: 115px; } .canopy { height: 115px; } } /* small enough that the vines end above the site nav */
 @media (prefers-reduced-motion: no-preference) {
   .canopy .sway { transform-origin: top center; animation: sway 7s ease-in-out infinite; }
   .canopy .sway.b { animation-duration: 9s; animation-delay: -3s; }
@@ -75,7 +75,8 @@ a.tool::before {
   content: ""; position: absolute; left: 18px; top: 20px; width: 24px; height: 24px; background: var(--leaf);
   border-radius: 0 70% 0 70%; transform: rotate(-12deg); box-shadow: inset -3px 3px 0 color-mix(in srgb, var(--leaf2) 60%, transparent);
 }
-a.tool:hover, a.tool:focus-visible { border-color: var(--accent); outline: none; box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--accent) 60%, transparent); }
+a.tool:hover, a.tool:focus-visible { border-color: var(--accent); box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--accent) 60%, transparent); }
+a.tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) { a.tool:hover, a.tool:focus-visible { transform: translateY(-2px) rotate(-.25deg); } }
 a.tool strong { font-family: var(--font-display); font-weight: 800; font-size: 21px; }
 a.tool span { color: var(--muted); }
@@ -114,6 +115,7 @@ a.tool .upd.fresh { background: var(--accent); border-color: var(--accent); colo
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="canopy" aria-hidden="true">
   <svg class="left" viewBox="0 0 300 230">
     <defs>
@@ -171,6 +173,7 @@ a.tool .upd.fresh { background: var(--accent); border-color: var(--accent); colo
 </div>
 <div class="wrap">
   <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="./" aria-current="page">~/lab</a><a href="https://resume.sallyroth.dev/flix/">~/flix</a><a href="https://resume.sallyroth.dev/hire/" class="hire">~/coffee</a></nav>
+  <main id="main">
   <div class="kicker">Sally Roth</div>
   <h1>SRE <span class="leafy">Lab</span></h1>
   <p class="lede">Step-through explainers and working tools for engineers who run systems across many teams, revised every day with fresh research from the frontier. Each chapter gives the mental model, the org-level control, the number to watch and the ways it fails, with primary sources. Start with the exponential curve below, or jump straight to the tools, reliability explainers and AI engineering section.</p>
@@ -181,12 +184,12 @@ a.tool .upd.fresh { background: var(--accent); border-color: var(--accent); colo
   <h2 class="section-head">Tools</h2>
   <div class="tools">
     <a class="tool" href="slo/"><strong>SLO Burn Simulator</strong><span>See how fast an error budget drains, which burn-rate alerts fire and when, matching Prometheus rules, and how to run SLOs across thousands of services.</span><em class="upd">updated <time datetime="2026-11-11">11 Nov 2026</time></em></a>
-    <a class="tool" href="telemetry-sim/"><strong>Cardinality &amp; Sampling Explorer</strong><span>Test how one high-cardinality label explodes active metric series, compare head vs. tail sampling and wide events, and check what share of outage errors survive.</span><em class="upd">updated <time datetime="2026-11-22">22 Nov 2026</time></em></a>
+    <a class="tool" href="telemetry-sim/"><strong>Cardinality &amp; Sampling Explorer</strong><span>Test how one high-cardinality label explodes active metric series, compare head vs. tail sampling and wide events, and check what share of outage errors survive.</span><em class="upd">updated <time datetime="2026-11-30">30 Nov 2026</time></em></a>
     <a class="tool" href="https://github.com/telemetry-prs/telemetry-prs" target="_blank" rel="noopener"><strong>Telemetry PRs (GitHub Action)</strong><span>Open-source static CI check that catches high-cardinality metric labels (like user_id or trace_id), silent catch blocks, and uninstrumented handlers or workers in TypeScript/Node pull requests. Zero SaaS, zero LLM keys.</span><em class="upd">v0.2.0 · <time datetime="2026-11-22">22 Nov 2026</time></em></a>
     <a class="tool" href="films/"><strong>Chapter Films</strong><span>29 short narrated, animated walk-throughs across Observability, Delivery, and AI Engineering, playable in order with synced captions.</span><em class="upd">updated <time datetime="2026-11-22">22 Nov 2026</time></em></a>
     <a class="tool" href="status/"><strong>Down or Me</strong><span>Uptime checks with an AI classifier that sorts each failure into one of five causes, and emails only when its cause score and its notify probability both reach 0.8.</span><em class="upd">updated <time datetime="2026-11-22">22 Nov 2026</time></em></a>
     <a class="tool" href="incidents/"><strong>The Incident Files</strong><span>318 real postmortems, searchable by failure mode, plus the nine failure patterns that keep coming back and the controls that retire them.</span><em class="upd">updated <time datetime="2026-11-11">11 Nov 2026</time></em></a>
-    <a class="tool" href="agent-evals/"><strong>Did the Agent Do It Right?</strong><span>Three simulated agent runs on the same incident: one checks the evidence, one confidently blames the wrong service, one gets stuck retrying. Pydantic Evals judges each by its tool-call trace, not its explanation.</span><em class="upd">updated <time datetime="2026-11-22">22 Nov 2026</time></em></a>
+    <a class="tool" href="agent-evals/"><strong>Did the Agent Do It Right?</strong><span>Three simulated agent runs on the same incident: one checks the evidence, one confidently blames the wrong service, one gets stuck retrying. Pydantic Evals judges each by its tool-call trace, not its explanation.</span><em class="upd">updated <time datetime="2026-11-30">30 Nov 2026</time></em></a>
   </div>
   <h2 class="section-head">Reliability explainers</h2>
   <div class="tools">
@@ -234,6 +237,7 @@ a.tool .upd.fresh { background: var(--accent); border-color: var(--accent); colo
     <p class="all"><a href="changelog/">Full changelog →</a> · <a href="changelog/feed.xml">RSS feed</a></p>
   </section>
   <div data-lab-feedback="Feedback on SRE Lab" data-lab-title="SRE Lab"></div>
+  </main>
   <footer><a href="https://resume.sallyroth.dev">resume.sallyroth.dev</a> · <a href="https://github.com/rothsa/sre-lab">source</a> · <a href="changelog/feed.xml">RSS</a></footer>
 </div>
 <script src="/site-chrome.js" defer></script>

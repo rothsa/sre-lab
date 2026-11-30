@@ -46,8 +46,9 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../../" aria-current="page">~/lab</a><a href="https://resume.sallyroth.dev/flix/">~/flix</a><a href="https://resume.sallyroth.dev/hire/" class="hire">~/coffee</a></nav>
-<div class="film-wrap">
+<main class="film-wrap" id="main">
   <div class="kicker"><a href="../../">SRE Lab</a> · <a href="../../observability/#alerting">Observability</a> · film · recorded 22 Nov 2026</div>
   <h1 class="page">Paging as an org control loop</h1>
   <div id="viewport">
@@ -250,7 +251,7 @@
   </div>
   <p id="caption" aria-live="off"></p>
   <p class="film-note">Narration is a synthetic voice reading a shortened version of the chapter's steps. Anything on screen marked as an example is made up. The <a href="../../observability/#alerting">chapter itself</a> has the sources and is updated more often than this film.</p>
-</div>
+</main>
 <script type="application/json" id="film-data">{"narration": ["Paging as an org control loop. Hundreds of teams carry their own pagers. How does one failure turn into one actionable page for the right owner, which fleet numbers tell you paging is healthy, and what happens when a team blows past its pager budget?", "Page on symptoms users actually feel, not noisy infrastructure thresholds. Multi-window S L O burn-rate alerts check a long window to confirm real budget spend and a short window to confirm it is still burning, so pages reset within minutes once the outage ends.", "Both Prometheus high-availability replicas evaluate the same rules and send every firing alert to every Alertmanager, never through a load balancer. Dropping the replica label merges the duplicate pair into one alert, and Alertmanagers gossip silences and a shared notification log so normally only one sends the page.", "Route strictly on ownership labels: team and severity, required on every rule and enforced in C I. Any alert that matches no route falls through to the default receiver, so that receiver needs a real owner who audits it every week.", "Grouping, inhibition, and silences turn an alert storm into one clean page. An inhibit rule lets a top-level cluster down alert mute fifty downstream per-service pages in that same cluster, keeping the on-call engineer focused on the root problem.", "Fast burns wake the on-call engineer, slow burns open tickets, and every page writes a record: team, alert name, timestamp, and whether a human had to act. A scheduled synthetic page running end to end proves the paging pipeline itself hasn't silently broken.", "Google's S R E book sets the pager budget: at most two incidents per twelve-hour shift, with a median of zero. Track it per team on a twenty-one-day trailing average, and watch two companion metrics: actionable page rate and unowned alerts hitting the default receiver.", "Every page should require human action. Alerts closed with no action get deleted, automated, or demoted to tickets, and new alerts run non-paging for about a week before earning pager rights. Never silence noise by quietly loosening S L O thresholds.", "When a team stays over budget, run a fixed org response: review the noisiest alerts, put reliability fixes ahead of features, and loan an experienced S R E with a quarterly target under two pages per shift. And keep investigation agents read-only on Alertmanager so no automation can silently mute future pages."], "seconds": [15.67, 17.71, 21.19, 14.62, 15.58, 18.12, 16.8, 17.3, 20.69]}</script>
 <script src="../film.js"></script>
 </body>
