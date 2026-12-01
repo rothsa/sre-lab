@@ -57,7 +57,7 @@ export const CHAPTERS = [
     ],
     say30: "A loop is an agent repeating cycles of work until a stop condition is met. Every loop in a fleet needs five parts: a prompt file in plain Markdown, a check the agent can't argue with, a keep-or-revert rule, a stop condition written as a checkable predicate, and a budget in turns, tokens or days. The trigger sets the type: a prompt, /goal, a timer or an event. Across hundreds of loops, timers match how often things change, a watchdog loop catches stalled agents, and a second agent with fresh context reviews results.",
     gotchas: [
-      "No checkable exit means the loop runs until something outside stops it. Ralph's bash loop and autoresearch's \"NEVER STOP\" are built that way on purpose; copy them only with a human watching and a budget.",
+      "No checkable exit means a loop runs until something outside stops it, and hooks can loop too. Ralph's bash loop and autoresearch's \"NEVER STOP\" are built that way on purpose; copy them only with a human watching and a budget. Claude Code 2.1.333 (30 Nov 2026) caps an `asyncRewake` hook that keeps exiting with code 2 at 8 wakes in a row (`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` changes it).",
       "The /goal evaluator \"doesn't run commands or read files independently\": it judges what Claude has shown in the conversation. Write one measurable end state and how to prove it, such as \"`npm test` exits 0\". The Claude Code team says deterministic criteria, such as the number of tests passed, are \"so effective\".",
       "Keep-or-revert needs a metric the agent can't edit. In autoresearch, prepare.py and its evaluate_bpb are read-only ground truth; train.py is the only file the agent changes.",
       "Session loops are not durable. /loop tasks belong to the session and recurring ones expire after 30 days (7 before Claude Code 2.1.330); for work that must keep running, use cloud or Desktop scheduled tasks.",
@@ -134,6 +134,7 @@ export const CHAPTERS = [
       { title: "Boris Cherny on X: loops automate types of busywork (2026-07-15)", url: "https://x.com/bcherny/status/2077460395279692197" },
       { title: "Boris Cherny at Sequoia AI Ascent 2026 (event 2026-04-20, video 2026-05-04)", url: "https://www.youtube.com/watch?v=SlGRN8jh2RI" },
       { title: "Simon Willison: Designing agentic loops (2025-09-30)", url: "https://simonwillison.net/2025/Sep/30/designing-agentic-loops/" },
+      { title: "Claude Code CHANGELOG (v2.1.333, 30 Nov 2026: asyncRewake loop cap)", url: "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21333" },
     ],
   },
   {
@@ -192,7 +193,7 @@ export const CHAPTERS = [
       "The graph is code, not a picture. In Claude Code and LangGraph the runnable graph is a script; any diagram is a view of it, so review the script or the phase list, not a sketch that may have drifted.",
       "Every back edge needs a condition and a cap. LangGraph's 10,007-step default recursion limit is a backstop that raises an error, not a budget; set your own round limit in the routing function.",
       "`parallel()` waits for all of its tasks, so one slow branch holds up the join. Join only where a step needs every result together, such as a dedupe.",
-      "A null is not an empty result: an `agent()` that is stopped or hits an unrecoverable API error resolves to null, and `pipeline()` keeps it in the results. Filter it and say what was dropped.",
+      "A null is not an empty result: an `agent()` that is stopped or hits an unrecoverable API error resolves to null, and `pipeline()` keeps it in the results. Since Claude Code 2.1.333 (30 Nov 2026), Claude can stop one stuck workflow agent while the others continue; filter nulls and report what was dropped.",
     ],
     quiz: [
       { q: "Name Anthropic's five workflow patterns. Which one contains a loop?", a: "Prompt chaining, routing, parallelization, orchestrator-workers and evaluator-optimizer. Evaluator-optimizer loops: one call generates, another evaluates and gives feedback, until the output passes." },
@@ -274,6 +275,7 @@ export const CHAPTERS = [
       { title: "Dex Horthy: 12-Factor Agents README (repo created 2025-03-30)", url: "https://github.com/humanlayer/12-factor-agents/blob/main/README.md" },
       { title: "Andrej Karpathy: 2025 LLM Year in Review (2025-12-19)", url: "https://karpathy.bearblog.dev/year-in-review-2025/" },
       { title: "Claude Code docs: Orchestrate subagents at scale with dynamic workflows", url: "https://code.claude.com/docs/en/workflows" },
+      { title: "Claude Code CHANGELOG (v2.1.333, 30 Nov 2026: stop one workflow agent while others continue)", url: "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21333" },
       { title: "Boris Cherny at Y Combinator: \"algebra for agents\" (2026-07-27)", url: "https://www.youtube.com/watch?v=qyPCVqFUyDo" },
       { title: "Boris Cherny at @Scale, with Jesse Chen (2026-06-19)", url: "https://www.youtube.com/watch?v=Z47vatpsGPI" },
       { title: "LangGraph docs: Graph API overview (recursion limit)", url: "https://docs.langchain.com/oss/python/langgraph/graph-api" },
