@@ -21,7 +21,7 @@ export const CHAPTERS = [
       { id: "runs", label: "Run record", sub: "script saved per run", x: 630, y: 170, w: 150, h: 56 },
       { id: "plugin", label: "Plugin", sub: "across repos", x: 820, y: 170, w: 130, h: 56 },
       { id: "canvas", label: "Canvas tool", sub: "drag-and-drop", x: 20, y: 295, w: 150, h: 56 },
-      { id: "ab", label: "Agent Builder", sub: "shutdown 30 Nov 2026", x: 220, y: 295, w: 170, h: 56 },
+      { id: "ab", label: "Agent Builder", sub: "shut down 30 Nov 2026", x: 220, y: 295, w: 170, h: 56 },
       { id: "export", label: "Export", sub: "code, not the graph", x: 440, y: 295, w: 160, h: 56 },
     ],
     edges: [
@@ -45,7 +45,7 @@ export const CHAPTERS = [
       { text: "One workflow, many repos. A plugin can ship workflows, namespaced by the plugin's name, such as `/acme-tools:release-audit`. A change can reach every team that uses it, so version it, roll it out to a few repos first, and keep the previous version installable.", on: ["repo", "plugin"], flow: ["e-plug"] },
       { text: "Every run writes its script to a file under the session's directory. Diff it against the reviewed copy in the repo and flag runs that don't match: something ran that nobody reviewed.", on: ["repo", "runs"], flow: ["e-run"] },
       { text: "What reviewers check: every loop back has an exit, every fan-out has a cap, a verify step runs before anything is reported or merged, and permissions are scoped. Read the raw script. The approval prompt's phase list hides those details.", on: ["owners", "pr"] },
-      { text: "The side branch. OpenAI's Agent Builder gave teams a drag-and-drop canvas, deprecated on 3 Jun 2026 with a shutdown date of 30 Nov 2026, so every workflow built there has to move.", on: ["canvas", "ab"], flow: ["e-ab"] },
+      { text: "The side branch. OpenAI's Agent Builder gave teams a drag-and-drop canvas, deprecated on 3 Jun 2026 and shut down on 30 Nov 2026, so every workflow built there had to move.", on: ["canvas", "ab"], flow: ["e-ab"] },
       { text: "The migration guide exports Agents SDK code and warns that it \"does not convert your workflow graph\". The source of truth lived in someone else's product.", on: ["ab", "export", "pr"], flow: ["e-exp", "e-move"] },
       { text: "Harrison Chase (Oct 2025) says complex tasks get \"too complicated to manage in a visual builder\", and code is the best option for lots of branching and parallelism. At fleet scale, keep the graph in code and generate the pictures.", on: ["canvas", "export", "pic"] },
       { text: "Nobody reviews a run of hundreds of agents box by box. Claude Code's /workflows view shows each phase with its agent count, and you drill into a phase only when it looks wrong. Review the file carefully once, then watch runs by phase.", on: ["runs", "pic"] },
@@ -59,7 +59,7 @@ export const CHAPTERS = [
     quiz: [
       { q: "Where does a team's workflow live, and how is it reviewed?", a: "As a .js file in .claude/workflows/, merged through a pull request. CODEOWNERS requests review from the owners, but one owner's approval meets a code-owner requirement. A ruleset's required-reviewers rule makes each team approve. A Mermaid picture generated from the script goes with the PR." },
       { q: "Why generate the picture from the script instead of drawing it?", a: "A separate drawing drifts from what runs, and across hundreds of workflows nobody notices. A picture generated on each change always matches the code." },
-      { q: "What's the risk of building workflows on a hosted canvas?", a: "The product can change or close. Agent Builder was deprecated with a shutdown date of 30 Nov 2026, and its export gives Agents SDK code without the workflow graph." },
+      { q: "What's the risk of building workflows on a hosted canvas?", a: "The product can change or close. Agent Builder shut down on 30 Nov 2026, and its export gave Agents SDK code without the workflow graph." },
     ],
     code: [
       { lang: "text", label: ".github/CODEOWNERS (sketch)", src: "# the owning team plus the platform team\n/payments/.claude/workflows/  @org/payments @org/platform-sre\n/search/.claude/workflows/    @org/search @org/platform-sre" },
@@ -73,7 +73,7 @@ export const CHAPTERS = [
       { title: "GitHub docs: Available rules for rulesets (Required reviewers, GA 2026-02-17)", url: "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#required-reviewers" },
       { title: "LangGraph docs: Visualize your graph", url: "https://docs.langchain.com/oss/python/langgraph/graph-api-visualize" },
       { title: "GitHub Blog: Include diagrams in your Markdown files with Mermaid (2022-02-14, updated 2024-07-23)", url: "https://github.blog/developer-skills/github/include-diagrams-markdown-files-mermaid/" },
-      { title: "OpenAI docs: Deprecations (Agent Builder, announced 2026-06-03, fetched 2026-10-20)", url: "https://developers.openai.com/api/docs/deprecations" },
+      { title: "OpenAI docs: Deprecations (Agent Builder, announced 2026-06-03, shut down 2026-11-30)", url: "https://developers.openai.com/api/docs/deprecations" },
       { title: "OpenAI docs: Migrate from Agent Builder", url: "https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder" },
       { title: "Harrison Chase, LangChain blog: Not Another Workflow Builder (2025-10-07)", url: "https://www.langchain.com/blog/not-another-workflow-builder" },
     ],

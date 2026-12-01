@@ -398,7 +398,7 @@ export const CHAPTERS = [
     steps: [
       { text: "Skills and policy pass an eval gate, agent PRs are labelled and capped, and results return as data. Press Next to follow one skill change." },
       { text: "Platform before agents. Stripe's minions (1,300+ merged PRs a week) reuse the devboxes, linters and CI built for its engineers. Plan sandboxes as capacity, like CI: vendors report GKE Agent Sandbox's warm pool allocating 300 sandboxes a second per cluster and Modal supporting up to 50,000 concurrent per customer.", on: ["platform", "skills"], flow: ["e-own"] },
-      { text: "Old, fragile environments move off laptops too. Capture the one working setup as code and keep the last good build: Cursor's setup scripts \"must be idempotent\" and a failed build \"doesn't replace the active Build\". Amp's paused orbs \"can resume on another worker node\".", on: ["platform"] },
+      { text: "Old, fragile environments move off laptops too. Capture the one working setup as code and keep the last good build: Grok Build's (formerly Cursor's) setup scripts \"must be idempotent\" and a failed build \"doesn't replace the active Build\". Amp's paused orbs \"can resume on another worker node\".", on: ["platform"] },
       { text: "For on-prem, VPN-only or licensed systems, send execution to their network and keep the agent loop in the cloud. Amp's self-hosted orbs serve teams that \"need access to internal networks\"; Devin Outposts run commands \"on machines you operate\". Simulators, hardware and local-only auth stay local.", on: ["platform", "teams"] },
       { text: "A skill or prompt change is a code change, so it must pass evals. pstack's eval playbook keeps them blind: no hint to candidates that they're tested, a held-back rubric, a judge from another model family, and you read every output.", on: ["skills", "evals"], flow: ["e-gate"] },
       { text: "A model swap is a policy change, and snapshot IDs hard-coded across repos all break on one date. Anthropic gives at least 60 days' notice before retiring a model; pin models centrally, find stragglers in usage exports by key and model, and start the eval run when the notice lands.", on: ["vendor", "evals"], flow: ["e-model"] },
@@ -428,7 +428,7 @@ export const CHAPTERS = [
     codeNote: "A sketch: `evals/run` and the policy keys stand for your platform. Any skill, playbook or pinned-model change reruns one suite; spend alerts mirror Uber's.",
     incidents: [],
     sources: [
-      { title: "Cursor Docs: cloud agent setup", url: "https://cursor.com/docs/cloud-agent/setup" },
+      { title: "Grok Build docs (formerly Cursor): cloud agent setup", url: "https://docs.grok.com/build/agents-window/cloud-agent/setup" },
       { title: "Amp news: self-hosted orbs (22 Oct 2026)", url: "https://ampcode.com/news/self-hosted-orbs" },
       { title: "Devin Docs: Outposts", url: "https://docs.devin.ai/cloud/outposts/overview" },
       { title: "Devin Docs: environment and snapshots", url: "https://docs.devin.ai/onboard-devin/environment" },

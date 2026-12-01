@@ -198,8 +198,8 @@ export const CHAPTERS = [
     say30: "I treat a model retirement as a fleet migration with a vendor-set deadline. Anthropic gives at least 60 days, and OpenAI shuts down GPT-4o and GPT-4.1 in January 2027, so the day a notice lands I inventory every caller by model ID and give each an owner. Model IDs are pinned in one gateway, so moving the pin is a config change. Each workload's candidate runs the eval suite, then a shadow run with no side effects, then a canary against a control, with SLIs and cost split by model ID. Rollback is moving the pin, so we finish well before the old snapshot retires.",
     gotchas: [
       "A retired model is a rollback target that no longer exists, and its ID may not fail cleanly. Calls to retired Anthropic models fail, but some vendors reroute: from 1 December 2026 calls to `gemini-2.5-pro` \"will automatically route to `gemini-3.8-flash`\" at its prices, with breaking API changes. Watch cost and quality per caller, and log the model each response reports.",
-      "The same model can retire on different dates in different places: Claude Sonnet 4.5's retirement date on Anthropic's API is 30 November 2026, but its Bedrock end-of-life is 8 April 2027. Track the date for the platform you actually call.",
-      "A feature can retire before its model. Fast mode on Claude Opus 4.8 has a removal date of 30 November 2026; after removal, fast requests to it \"will return an error\" and don't fall back to standard speed. Inventory callers by model ID and the features they use.",
+      "The same model can retire on different dates in different places: Claude Sonnet 4.5 retired on Anthropic's API on 30 November 2026, but its Bedrock end-of-life is 8 April 2027. Track the date for the platform you actually call.",
+      "A feature can retire before its model. Fast mode on Claude Opus 4.8 was removed on 30 November 2026; fast requests to it \"now return an error\" and don't fall back to standard speed. Inventory callers by model ID and the features they use.",
       "Server-side conversation state changes failover. Claude's message threads (beta, 2 Nov 2026) keep the conversation on the API side, but a thread is \"best-effort\": if it is gone, you send the whole conversation again. So the gateway still keeps every message: \"Your application stays the source of truth\".",
     ],
     quiz: [
@@ -224,7 +224,7 @@ export const CHAPTERS = [
       { title: "OpenAI: GPT-5.4 model page (snapshots)", url: "https://developers.openai.com/api/docs/models/gpt-5.4" },
       { title: "OpenRouter: ~openai/gpt-terra-latest, redirects to the latest GPT Terra model", url: "https://openrouter.ai/~openai/gpt-terra-latest" },
       { title: "OpenRouter: How we rebuilt provider routing (28 Oct 2026)", url: "https://openrouter.ai/blog/announcements/how-we-rebuilt-provider-routing/" },
-      { title: "Claude docs: Fast mode (Opus 4.8 fast mode deprecated, removal 30 Nov 2026)", url: "https://platform.claude.com/docs/en/build-with-claude/fast-mode" },
+      { title: "Claude release notes: Opus 4.8 fast mode removed (30 Nov 2026)", url: "https://platform.claude.com/docs/en/release-notes/overview" },
       { title: "Google: Gemini API models (stable, preview, latest)", url: "https://aistudio.google.com/docs/models" },
       { title: "Google: Gemini API changelog (8 Oct 2026, gemini-3.7-flash routed to 3.8)", url: "https://aistudio.google.com/docs/changelog" },
       { title: "Google: Gemini API deprecations", url: "https://aistudio.google.com/docs/deprecations" },

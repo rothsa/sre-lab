@@ -69,7 +69,7 @@ export const CHAPTERS = [
       { title: "OpenTelemetry: Deprecating span events (Mar 2026)", url: "https://opentelemetry.io/blog/2026/deprecating-span-events/" },
       { title: "OpenTelemetry: Profiles alpha (26 Mar 2026)", url: "https://opentelemetry.io/blog/2026/profiles-alpha/" },
       { title: "Grafana Labs: Introducing Pyroscope 2.0: faster, more cost-effective continuous profiling at scale (21 Apr 2026)", url: "https://grafana.com/blog/2026/04/21/introducing-pyroscope-2-0-faster-more-cost-effective-continuous-profiling-at-scale/" },
-      { title: "AWS: Amazon CloudWatch now supports profiles (preview, 29 Nov 2026)", url: "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-now-supports-profiles/" },
+      { title: "AWS: Amazon CloudWatch now supports profiles (preview, 29 Nov 2026)", url: "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-profiles-preview/" },
       { title: "OpenTelemetry: OBI v1.0 release (30 Oct 2026)", url: "https://opentelemetry.io/blog/2026/obi-v1-release/" },
       { title: "OpenTelemetry: Cardinality limits (Aug 2026)", url: "https://opentelemetry.io/blog/2026/cardinality-limits-in-opentelemetry/" },
       { title: "OpenTelemetry: GenAI observability (May 2026)", url: "https://opentelemetry.io/blog/2026/genai-observability/" },
