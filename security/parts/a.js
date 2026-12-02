@@ -367,7 +367,7 @@ export const CHAPTERS = [
     gotchas: [
       "An attestation tells you where and how something was built. GitHub's own docs say it doesn't guarantee the artifact is secure.",
       "One stolen developer credential can be the whole path to production. 1Password (25 Nov 2026) said an attacker with an employee's corporate GitHub account used it \"to access source code and push malicious code to backend services, which downloaded administrative data\". At Todoist (22 to 23 Nov 2026) a stolen version-control credential was used \"to modify automated workflows in three repositories and obtain additional credentials\", and one of those led to its cloud. Check that no single account can both push and deploy: a second approver on the deploy path, and CI secrets that a pushed branch or an edited workflow can't read.",
-      "From 2 December 2026 GitHub blocks `pull_request_target` by default in all public repos, \"unless an applicable Actions event policy explicitly allows them\". Find the workflows that use it and decide the allow list once at org level, not per repo.",
+      "Since 2 December 2026 GitHub blocks `pull_request_target` by default in public repos (private and internal repos are unaffected), \"unless an applicable Actions event policy explicitly allows them\". Check Policy insights for blocked runs and set the allow list once at org level, not per repo.",
       "Vendor scripts on signed-in pages run with the user's session. In October 2026 a compromised performance-monitoring script on Polymarket \"used their active session to sell positions and move funds\". Pin or self-host them, sandbox them, and set a strict CSP.",
     ],
     agentic: [
