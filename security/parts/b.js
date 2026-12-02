@@ -233,7 +233,7 @@ export const CHAPTERS = [
     ],
     steps: [
       { text: "An agent with its own identity, reading untrusted input and calling tools through a gateway. Press Next." },
-      { text: "Every agent gets its own workload identity, tied to the person or service that launched it. A shared agent account makes attribution and per-agent policy impossible. OWASP's NHI Top 10 lists NHI reuse and human use of NHIs as risks.", on: ["human", "agent"], flow: ["e-launch"] },
+      { text: "Every agent gets its own workload identity, tied to the person or service that launched it. A shared agent account makes attribution and per-agent policy impossible. Clouds now issue agent identities: Google Cloud's is generally available for calls to outside services (23 Nov 2026), and AWS IAM's is in preview (1 Dec 2026).", on: ["human", "agent"], flow: ["e-launch"] },
       { text: "Agents read untrusted text all day: issues, web pages, logs. Assume any of it can steer the agent.", on: ["input", "agent"], flow: ["e-input"] },
       { text: "Meta's Agents Rule of Two (October 2025): in one session an agent should have at most two of untrusted input, access to sensitive systems or data, and the ability to change state or communicate out. All three needs human approval or another reliable check.", on: ["input", "data", "act", "approve"], flow: ["e-approve"] },
       { text: "Tools go through a gateway you run, with one central allowlist of MCP servers and tools. Scopes start minimal, with step-up for privileged tools. The MCP spec forbids token passthrough, so each hop authenticates as itself. The gateway logs every call, so strip tokens before anything reaches its logs or traces.", on: ["agent", "gw", "data", "act"], flow: ["e-tools", "e-read", "e-act"] },
@@ -262,6 +262,8 @@ export const CHAPTERS = [
     sources: [
       { title: "Meta: Agents Rule of Two (2025-10-31)", url: "https://ai.meta.com/blog/practical-ai-agent-security/" },
       { title: "OWASP Non-Human Identities Top 10 (2025)", url: "https://owasp.github.io/www-project-non-human-identities-top-10/2025/top-10-2025" },
+      { title: "Google Cloud IAM release notes: authenticating with an agent's own identity is generally available (23 Nov 2026)", url: "https://docs.cloud.google.com/iam/docs/release-notes#November_23_2026" },
+      { title: "AWS: IAM announces support for agent and workload identity, preview (1 Dec 2026)", url: "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/" },
       { title: "MCP Security Best Practices (spec 2026-07-28)", url: "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices" },
       { title: "IBM: Security bulletin, Langflow OSS (28 Oct 2026, updated 29 Oct)", url: "https://www.ibm.com/support/pages/security-bulletin-langflow-oss-affected-multiple-vulnerabilities-2" },
       { title: "E2B changelog: DNS server allowlists (26 Oct 2026)", url: "https://docs.e2b.dev/changelog#october-26-2026" },

@@ -286,7 +286,7 @@ export const CHAPTERS = [
       "Deleting a commit doesn't unleak a secret. Revoke it at the issuer first, then clean history.",
       "By default anyone with write access can bypass push protection by giving a reason. Use delegated bypass and review the bypass alerts.",
       "Rotation without an inventory misses the copy in the other environment. Cloudflare's 2025 R2 incident began with a rotated credential sent to the wrong Worker environment.",
-      "An API gateway is a secret store, and a flaw on the provider's side can empty it. Norway's NSM (20 Nov 2026) said an unknown actor went after access tokens, secrets and named values in Azure API Management, and told every customer to assume theirs are exposed and rotate them all. Equinor was among those hit. Inventory what each gateway holds and rehearse rotating all of it.",
+      "When a provider is breached or fixes a flaw on its side, you still rotate everything it held for you. Norway's NSM (20 Nov 2026) said the Azure API Management flaw was closed, and still told every customer to assume their tokens, secrets and named values are exposed and rotate them all. easyDNS (26 Nov 2026) told customers who stored AWS keys with it for Route 53 to rotate them at once. Inventory which gateways and vendors hold static keys and rehearse rotating all of it.",
       "Rotation doesn't evict an attacker who changed who is trusted. The wfx-loot stealer (from 10 Nov 2026) ran in GitHub Actions on stolen developer tokens, from 4,837 compromised accounts by Aikido's count. Fly.io (12 Nov) traced some to its own deploys, which \"left a GitHub access token in the .git/config file of the build directory\" that apps then served. It set AWS role trust policies to any account and added Azure federated credentials that work \"even after every token has been rotated\". After a CI compromise, diff role trust policies and federated credentials as well as rotating secrets.",
     ],
     agentic: [
@@ -306,6 +306,7 @@ export const CHAPTERS = [
       { title: "SafeDep: wfx GitHub Actions credential stealer hits 8,000 repos (12 Nov 2026)", url: "https://safedep.io/blog/github-actions-wfx-credential-stealer" },
       { title: "Dragos: Three breaches, endless leaks: your AI supply chain needs canaries (19 Nov 2026)", url: "https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens" },
       { title: "Phala: November detailed incident report (23 Nov 2026, supersedes the 10 Nov preliminary report)", url: "https://phala.com/posts/phala-november-detailed-incident-report" },
+      { title: "easyDNS: Urgent: rotate AWS keys stored in easyDNS CP immediately (26 Nov 2026)", url: "https://easydns.com/blog/2026/11/26/urgent-rotate-aws-keys-stored-in-easydns-cp-immediately/" },
       { title: "NSM (Norway): NSM deler tiltak mot sårbarhet i Azure API Management (20 Nov 2026, updated 23 Nov)", url: "https://nsm.no/aktuelt/nsm-deler-tiltak-mot-sarbarhet-i-azure-api-management" },
       { title: "Together AI: Security event: prompt leakage for requests in June and July of 2026 (21 Nov 2026)", url: "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026" },
       { title: "OpenRouter: Data Processing Incidents on Inference Providers (22 Nov 2026)", url: "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/" },
