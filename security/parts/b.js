@@ -174,7 +174,7 @@ export const CHAPTERS = [
     agentic: [
       "Agents are good at the first hour: pulling logs across sources and building a timeline. Keep containment actions behind a person and an incident.",
       "Agent tool calls need their own logs with the agent's identity, or an investigation can't tell an agent's change from an attacker's.",
-      "Attack agents are now routine traffic, running on credentials left in reach. Cloudflare (13 Nov 2026) saw \"over 50 framework families\" scan customers in three days and traced incidents to \"static, non-expiring tokens running inside CI/CD pipelines\". Datadog (9 Nov) watched one search CloudWatch logs for long-lived keys, Microsoft (5 Nov) saw GitHub secrets lead to \"exfiltrating data from Azure Key Vault\" in five minutes, and CERT-In (4 Nov) saw entry via UAT and staging into prod \"using shared credentials, tokens or network paths\". Expire CI tokens, scope them per environment, and keep secrets out of logs.",
+      "Attack agents are now routine traffic, and they hunt for credentials left in reach. Cloudflare (13 Nov 2026) saw \"over 50 framework families\" scan customers in three days and traced incidents to \"static, non-expiring tokens running inside CI/CD pipelines\". Perplexity (2 Dec 2026) caught one cycling through throwaway accounts and proxies; its exposed server showed the same agent had found \"a live customer OAuth credential in deleted git history\" at another company. Expire CI tokens, scope them per environment, purge secrets from history, and group signups by shared infrastructure.",
       "Offensive harnesses also leave cross-account fingerprints. Wiz Research (25 Nov 2026) found frameworks such as ARTEX and Cairn stamp sequential Intent IDs (`iNNNN`) into prompts and workspace paths, leaking them into workflow filenames, created accounts and cloud logs. Correlate those markers across clouds and rotating proxies, then confirm against IAM and workload logs since forked tools reuse the same counters.",
     ],
     quiz: [
@@ -184,6 +184,7 @@ export const CHAPTERS = [
     ],
     incidents: ["circleci-2022-session-cookie-theft-secrets-exfil", "cloudflare-2025-salesloft-drift-salesforce-breach", "circleci-2013-mongohq-database-breach"],
     sources: [
+      { title: "Perplexity: How Perplexity defended against an autonomous AI attacker (2 Dec 2026)", url: "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker" },
       { title: "Wiz Research: Inside Agentic Offensive Frameworks: Intent IDs (25 Nov 2026)", url: "https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn" },
       { title: "Google Threat Intelligence: COLD RELIC, a case study in impersonation and compromise (17 Nov 2026)", url: "https://cloud.google.com/blog/topics/threat-intelligence/cold-relic-a-case-study-in-impersonation-and-compromise" },
       { title: "Cloudflare: Adapting to AI penetration testing orchestrators (13 Nov 2026)", url: "https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/" },
