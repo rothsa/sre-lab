@@ -60,7 +60,7 @@ export const CHAPTERS = [
       "No checkable exit means a loop runs until something outside stops it, and hooks can loop too. Ralph's bash loop and autoresearch's \"NEVER STOP\" are built that way on purpose; copy them only with a human watching and a budget. Claude Code 2.1.333 (30 Nov 2026) caps an `asyncRewake` hook that keeps exiting with code 2 at 8 wakes in a row (`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` changes it).",
       "The /goal evaluator \"doesn't run commands or read files independently\": it judges what Claude has shown in the conversation. Write one measurable end state and how to prove it, such as \"`npm test` exits 0\". The Claude Code team says deterministic criteria, such as the number of tests passed, are \"so effective\".",
       "Keep-or-revert needs a metric the agent can't edit. In autoresearch, prepare.py and its evaluate_bpb are read-only ground truth; train.py is the only file the agent changes.",
-      "Session loops are not durable. /loop tasks belong to the session and recurring ones expire after 30 days (7 before Claude Code 2.1.330); for work that must keep running, use cloud or Desktop scheduled tasks.",
+      "Session loops are not durable, and scheduler bugs still bite unattended runs. `/loop` tasks belong to the session and expire after 30 days (7 before Claude Code 2.1.330); 2.1.337 (4 Dec) fixed `/loop` tasks firing twice after forking an open session. For durable work use cloud or Desktop scheduled tasks: 2.1.336 (3 Dec) fixed `/schedule` DST hour shifts and added `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` to bound subagent waits at usage limits.",
     ],
     quiz: [
       { q: "Besides the agent, what five things do you write for a loop?", a: "The instructions (a prompt file such as loop.md or program.md), the check (tests, a metric), the keep-or-revert rule, the stop condition as a checkable predicate, and the budget (turns, tokens, time)." },
@@ -135,6 +135,8 @@ export const CHAPTERS = [
       { title: "Boris Cherny at Sequoia AI Ascent 2026 (event 2026-04-20, video 2026-05-04)", url: "https://www.youtube.com/watch?v=SlGRN8jh2RI" },
       { title: "Simon Willison: Designing agentic loops (2025-09-30)", url: "https://simonwillison.net/2025/Sep/30/designing-agentic-loops/" },
       { title: "Claude Code CHANGELOG (v2.1.333, 30 Nov 2026: asyncRewake loop cap)", url: "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21333" },
+      { title: "Claude Code CHANGELOG (v2.1.336, 3 Dec 2026: /schedule DST fix, retry watchdog subagent wait cap)", url: "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21336" },
+      { title: "Claude Code CHANGELOG (v2.1.337, 4 Dec 2026: duplicate /loop tasks on forked sessions fix)", url: "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21337" },
     ],
   },
   {
