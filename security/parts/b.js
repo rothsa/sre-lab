@@ -172,9 +172,9 @@ export const CHAPTERS = [
       "Containment exclusions are attack surface. In an AD CS intrusion Microsoft described (30 Oct 2026), \"One privileged account was excluded from automated response\", and resetting the password or reimaging \"does not revoke an issued certificate\". Give every exclusion an owner and an expiry, and make playbooks revoke certificates and tickets.",
     ],
     agentic: [
-      "Agents are good at the first hour: pulling logs across sources and building a timeline. Keep containment actions behind a person and an incident.",
+      "Agents are good at the first hour: pulling logs across sources and building a timeline. Containment is moving the other way for agent-speed attacks: the FBI (5 Dec 2026) says revoking compromised credentials and isolating systems \"should be configured to execute automatically\". Pre-approve those narrow playbooks and keep anything broader behind a person and an incident.",
       "Agent tool calls need their own logs with the agent's identity, or an investigation can't tell an agent's change from an attacker's.",
-      "Attack agents are now routine traffic, and they hunt for credentials left in reach. Cloudflare (13 Nov 2026) saw \"over 50 framework families\" scan customers in three days and traced incidents to \"static, non-expiring tokens running inside CI/CD pipelines\". Perplexity (2 Dec 2026) caught one cycling through throwaway accounts and proxies; its exposed server showed the same agent had found \"a live customer OAuth credential in deleted git history\" at another company. Expire CI tokens, scope them per environment, purge secrets from history, and group signups by shared infrastructure.",
+      "Attack agents are now routine traffic, and they hunt for credentials left in reach. CISA (1 Dec 2026) has responded to \"numerous incidents\" involving agentic offensive frameworks at federal agencies, state and local governments and critical infrastructure; they use the same techniques \"at a greater speed and scale\". Cloudflare (13 Nov 2026) traced incidents to \"static, non-expiring tokens running inside CI/CD pipelines\". Expire CI tokens, scope them per environment, purge secrets from history, and make credential revocation fast enough to beat an agent.",
       "Offensive harnesses also leave cross-account fingerprints. Wiz Research (25 Nov 2026) found frameworks such as ARTEX and Cairn stamp sequential Intent IDs (`iNNNN`) into prompts and workspace paths, leaking them into workflow filenames, created accounts and cloud logs. Correlate those markers across clouds and rotating proxies, then confirm against IAM and workload logs since forked tools reuse the same counters.",
     ],
     quiz: [
@@ -184,6 +184,8 @@ export const CHAPTERS = [
     ],
     incidents: ["circleci-2022-session-cookie-theft-secrets-exfil", "cloudflare-2025-salesloft-drift-salesforce-breach", "circleci-2013-mongohq-database-breach"],
     sources: [
+      { title: "CISA: Defending Against Malicious Use of Agentic Offensive Frameworks (1 Dec 2026)", url: "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/434989d" },
+      { title: "FBI IC3: Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector, I-120526-PSA (5 Dec 2026)", url: "https://www.ic3.gov/PSA/2026/PSA261205" },
       { title: "Perplexity: How Perplexity defended against an autonomous AI attacker (2 Dec 2026)", url: "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker" },
       { title: "Wiz Research: Inside Agentic Offensive Frameworks: Intent IDs (25 Nov 2026)", url: "https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn" },
       { title: "Google Threat Intelligence: COLD RELIC, a case study in impersonation and compromise (17 Nov 2026)", url: "https://cloud.google.com/blog/topics/threat-intelligence/cold-relic-a-case-study-in-impersonation-and-compromise" },

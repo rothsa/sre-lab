@@ -156,7 +156,7 @@ export const CHAPTERS = [
       { title: "Vercel AI SDK: Providers and models", url: "https://ai-sdk.dev/docs/foundations/providers-and-models" },
       { title: "LiteLLM docs", url: "https://docs.litellm.ai/docs/" },
       { title: "incident.io: Degrade gracefully: designing AI features that keep working when the model doesn't (29 Oct 2026)", url: "https://incident.io/blog/degrade-gracefully-designing-ai-features-that-keep-working-when-the-model-doesnt" },
-      { title: "GitHub Availability Report: October 2026 (12 Nov 2026)", url: "https://github.blog/news-insights/company-news/github-availability-report-october-2026/" },
+      { title: "GitHub Availability Report: October 2026 (12 Nov 2026)", url: "https://blog.github.com/news-insights/company-news/github-availability-report-october-2026/" },
       { title: "OpenAI: Structured outputs guide", url: "https://developers.openai.com/api/docs/guides/structured-outputs" },
       { title: "Anthropic: Structured outputs on the Claude Developer Platform (2025-11-14, GA 2026-02-04)", url: "https://claude.com/resources/articles/structured-outputs-on-the-claude-developer-platform" },
       { title: "Claude docs: Structured outputs", url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs" },

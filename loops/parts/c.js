@@ -72,7 +72,7 @@ export const CHAPTERS = [
       { title: "GitHub docs: About code owners (fetched 2026-10-20)", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners" },
       { title: "GitHub docs: Available rules for rulesets (Required reviewers, GA 2026-02-17)", url: "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#required-reviewers" },
       { title: "LangGraph docs: Visualize your graph", url: "https://docs.langchain.com/oss/python/langgraph/graph-api-visualize" },
-      { title: "GitHub Blog: Include diagrams in your Markdown files with Mermaid (2022-02-14, updated 2024-07-23)", url: "https://github.blog/developer-skills/github/include-diagrams-markdown-files-mermaid/" },
+      { title: "GitHub Blog: Include diagrams in your Markdown files with Mermaid (2022-02-14, updated 2024-07-23)", url: "https://blog.github.com/developer-skills/github/include-diagrams-markdown-files-mermaid/" },
       { title: "OpenAI docs: Deprecations (Agent Builder, announced 2026-06-03, shut down 2026-11-30)", url: "https://developers.openai.com/api/docs/deprecations" },
       { title: "OpenAI docs: Migrate from Agent Builder", url: "https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder" },
       { title: "Harrison Chase, LangChain blog: Not Another Workflow Builder (2025-10-07)", url: "https://www.langchain.com/blog/not-another-workflow-builder" },

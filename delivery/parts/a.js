@@ -126,7 +126,7 @@ publish:
       { title: "GitHub Docs: Available rules for rulesets (require status checks, expected source)", url: "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-status-checks-to-pass-before-merging" },
       { title: "Aikido: wfx-loot campaign pushes CI secret stealer to tens of thousands of repositories (12 Nov 2026)", url: "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories" },
       { title: "actions/runner-images README: ubuntu-latest is Ubuntu 26.04 (24 Nov 2026)", url: "https://github.com/actions/runner-images/blob/main/README.md" },
-      { title: "GitHub changelog: Ubuntu 26 GA and ubuntu-latest migration (17 Sep 2026)", url: "https://github.blog/changelog/2026-09-17-ubuntu-26-generally-available-and-latest-migration/" },
+      { title: "GitHub changelog: Ubuntu 26 GA and ubuntu-latest migration (17 Sep 2026)", url: "https://blog.github.com/changelog/2026-09-17-ubuntu-26-generally-available-and-latest-migration/" },
       { title: "GitHub Docs: Caching dependencies to speed up workflows", url: "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching" },
       { title: "GitHub Docs: Running variations of jobs in a workflow (matrix)", url: "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations" },
       { title: "GitHub Docs: GitHub-hosted runners", url: "https://docs.github.com/en/actions/concepts/runners/github-hosted-runners" },
@@ -136,7 +136,7 @@ publish:
       { title: "GitLab Docs: CI/CD pipelines", url: "https://docs.gitlab.com/ci/pipelines/" },
       { title: "GitHub Docs: Risks and mitigations for Copilot cloud agent", url: "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations" },
       { title: "Claude Code: GitHub Actions", url: "https://code.claude.com/docs/en/github-actions" },
-      { title: "GitHub changelog: Actions retention now covers checks, runs, and statuses (1 Oct 2026)", url: "https://github.blog/changelog/2026-10-01-actions-retention-now-covers-checks-runs-and-statuses/" },
+      { title: "GitHub changelog: Actions retention now covers checks, runs, and statuses (1 Oct 2026)", url: "https://blog.github.com/changelog/2026-10-01-actions-retention-now-covers-checks-runs-and-statuses/" },
     ],
   },
 

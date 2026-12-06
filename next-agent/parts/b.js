@@ -218,7 +218,7 @@ export const CHAPTERS = [
       { title: "Anthropic: Commitments on model deprecation and preservation (2025-11-04)", url: "https://www.anthropic.com/news/deprecation-commitments" },
       { title: "Claude docs: Message threads (beta)", url: "https://platform.claude.com/docs/en/build-with-claude/message-threads" },
       { title: "Google: Gemini API changelog (8 Oct 2026, 3.7 Flash routed to 3.8; 2 Nov 2026, 2.5 Pro and Flash reroute from 1 Dec 2026)", url: "https://aistudio.google.com/docs/changelog" },
-      { title: "xAI release notes: grok-imagine-image-quality retired (2 Nov 2026)", url: "https://docs.x.ai/developers/release-notes" },
+      { title: "xAI release notes: grok-imagine-image-quality retired (2 Nov 2026)", url: "https://docs.grok.com/developers/release-notes" },
       { title: "Claude docs: Opus 5.5 migration guide", url: "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide" },
       { title: "OpenAI: Deprecations", url: "https://developers.openai.com/api/docs/deprecations" },
       { title: "OpenAI: GPT-5.4 model page (snapshots)", url: "https://developers.openai.com/api/docs/models/gpt-5.4" },
