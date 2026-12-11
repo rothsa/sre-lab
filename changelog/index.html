@@ -119,11 +119,17 @@ a.tool .upd.fresh { background: var(--accent); border-color: var(--accent); colo
 <div class="wrap">
   <nav class="site-nav" aria-label="Site"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../">~/lab</a><a href="https://resume.sallyroth.dev/flix/">~/flix</a><a href="https://resume.sallyroth.dev/hire/" class="hire">~/coffee</a></nav>
   <main id="main">
-  <div class="kicker"><a href="../" style="color:inherit">SRE Lab</a> · changelog<span class="updated"> · updated <time datetime="2026-12-09">9 Dec 2026</time></span></div>
+  <div class="kicker"><a href="../" style="color:inherit">SRE Lab</a> · changelog<span class="updated"> · updated <time datetime="2026-12-11">11 Dec 2026</time></span></div>
   <h1 id="changelog-h">Changelog</h1>
   <section class="changelog" aria-labelledby="changelog-h" style="margin-top:12px">
     <p>What each daily research pass changed, newest first. Every change is checked against its source, primary where one exists. The lab landing page shows the latest three. <a href="feed.xml">Subscribe via RSS →</a></p>
-    <details open><summary><time datetime="2026-12-09">9 Dec 2026</time></summary><ul>
+    <details open><summary><time datetime="2026-12-11">11 Dec 2026</time></summary><ul>
+      <li><a href="../agentic/?only=agent-safety">Agentic Engineering</a>: On Linux, Claude Code now uses the system copies of <code>bwrap</code> and <code>socat</code> even when a runner puts other copies first on PATH. Test custom runner images before rollout. <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">Source: Claude Code 2.1.346, 11 Dec 2026</a></li>
+    </ul></details>
+    <details><summary><time datetime="2026-12-10">10 Dec 2026</time></summary><ul>
+      <li><a href="../agentic/?only=agent-safety">Agentic Engineering</a>: Claude Code admins can now reserve sandbox exclusions for administrators. Check that project settings cannot exempt a command when the policy is on. <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345">Source: Claude Code 2.1.345, 10 Dec 2026</a></li>
+    </ul></details>
+    <details><summary><time datetime="2026-12-09">9 Dec 2026</time></summary><ul>
       <li><a href="../security/?only=vuln-flow">Security</a>: the .NET flaw patched on 8 Dec now has a public exploit, and Searchlight's write-up says GreyNoise has recorded attacks. On a default IIS server with ASP.NET it is one request to remote code execution, so patch now rather than in the monthly window. <a href="https://www.slcyber.io/research/nemesiis-writeup">Source: Searchlight Cyber, NemesIIS technical write-up, 9 Dec 2026</a></li>
       <li class="minor">Smaller: a shared Kiro Crew is now quoted from Kiro's changelog ("its own identity, billing, and Crew API key"), and the Claude Code subagent limit now reads "at least 20" at once, with Ultracode sessions exempt (<a href="../fleet/">One Agent to Hundreds</a>). <a href="https://code.claude.com/docs/en/sub-agents">Source: Claude Code docs, Subagents, concurrent subagent limit, checked 9 Dec 2026</a></li>
     </ul></details>
