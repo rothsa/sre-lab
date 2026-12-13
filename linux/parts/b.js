@@ -156,7 +156,7 @@ export const CHAPTERS = [
     agentic: [
       "Agents are good at tracing thousands of kube-proxy rules. The human confirms which backend is live (`iptables -V`), because an agent reading the wrong one reports a missing rule that exists.",
       "Keep live fixes human: `conntrack -D`, flushing a chain or changing `nf_conntrack_max` affects every flow on the node, and a misplaced DROP in INPUT can cut your own SSH. The agent supplies the evidence; the change goes through config management.",
-      "`conntrack -L` lists the addresses and ports of every flow on a NAT host. Pasting it into a hosted model sends customer IPs off the box (OWASP LLM02:2025 Sensitive Information Disclosure), so summarize locally with `conntrack -C` and `-S` or use a model your data policy allows.",
+      "`conntrack -L` lists the addresses and ports of every flow on a NAT host. Pasting it into a hosted model sends customer IPs off the box (OWASP LLM02:2026 Sensitive Information Disclosure), so summarize locally with `conntrack -C` and `-S` or use a model your data policy allows.",
     ],
     quiz: [
       { q: "Why is DNAT done in PREROUTING and SNAT in POSTROUTING?", a: "The routing decision sits between them. DNAT must change the destination before routing, so the packet is routed to the new address. SNAT changes the source after routing, once the outgoing interface (and, for MASQUERADE, its address) is known." },
@@ -173,7 +173,7 @@ export const CHAPTERS = [
       { title: "IP sysctl", url: "https://docs.kernel.org/networking/ip-sysctl.html" },
       { title: "Virtual IPs and Service proxies", url: "https://kubernetes.io/docs/reference/networking/virtual-ips/" },
       { title: "Using NodeLocal DNSCache in Kubernetes clusters", url: "https://kubernetes.io/docs/tasks/administer-cluster/nodelocaldns/" },
-      { title: "OWASP Top 10 for LLM Applications 2025", url: "https://genai.owasp.org/llm-top-10/" },
+      { title: "OWASP Top 10 for LLM Applications 2026 (LLM02:2026 Sensitive Information Disclosure)", url: "https://genai.owasp.org/top-10-for-llm-applications-2026/" },
       { title: "kube-proxy command-line reference (conntrack-max-per-core, conntrack-min)", url: "https://kubernetes.io/docs/reference/command-line-tools-reference/kube-proxy/" },
     ],
   },
@@ -337,7 +337,7 @@ export const CHAPTERS = [
       { title: "Netfilter conntrack sysctl", url: "https://docs.kernel.org/networking/nf_conntrack-sysctl.html" },
       { title: "Claude Code: Sandboxing", url: "https://code.claude.com/docs/en/sandboxing" },
       { title: "Simon Willison: The lethal trifecta for AI agents", url: "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" },
-      { title: "OWASP Top 10 for LLM Applications 2025", url: "https://genai.owasp.org/llm-top-10/" },
+      { title: "OWASP Top 10 for LLM Applications 2026 (LLM03:2026 Excessive Agency)", url: "https://genai.owasp.org/top-10-for-llm-applications-2026/" },
     ],
   },
 ];

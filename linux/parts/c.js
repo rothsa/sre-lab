@@ -237,7 +237,7 @@ export const CHAPTERS = [
     agentic: [
       "This checklist is a natural first pass for a read-only agent: run the ten commands, keep the raw output with timestamps and hostname, and summarize utilization, saturation and errors per resource. The human checks the summary against the raw lines (the first `vmstat` line is since boot, `%util` misleads on SSDs) and decides what happens next.",
       "Check the errors step actually ran. With `kernel.dmesg_restrict` at 1, `dmesg` needs `CAP_SYSLOG`, so an unprivileged agent's `dmesg | tail` may fail or come back empty, and a summary that says no kernel errors is then unfounded.",
-      "Sending an agent to SSH into hundreds of hosts multiplies sessions, model calls and tokens (OWASP LLM10:2025 Unbounded Consumption). Feed it fleet metrics such as PSI, retransmits and drops, let it pick the outliers, and run the checklist only on those.",
+      "Sending an agent to SSH into hundreds of hosts multiplies sessions, model calls and tokens (OWASP LLM06:2026 Unbounded Consumption). Feed it fleet metrics such as PSI, retransmits and drops, let it pick the outliers, and run the checklist only on those.",
     ],
     quiz: [
       { q: "Which two columns of `vmstat 1` tell you the CPUs are saturated, and memory is short?", a: "`r` above the CPU count means CPU saturation. Non-zero `si` and `so` (swap in and out) mean memory is short." },
@@ -260,7 +260,7 @@ export const CHAPTERS = [
       { title: "Documentation for /proc/sys/kernel/ (dmesg_restrict)", url: "https://docs.kernel.org/admin-guide/sysctl/kernel.html" },
       { title: "Linux perf examples (99 Hertz sampling)", url: "https://www.brendangregg.com/perf.html" },
       { title: "Flame graphs (differential flame graphs)", url: "https://www.brendangregg.com/flamegraphs.html" },
-      { title: "OWASP Top 10 for LLM Applications 2025", url: "https://genai.owasp.org/llm-top-10/" },
+      { title: "OWASP Top 10 for LLM Applications 2026 (LLM06:2026 Unbounded Consumption)", url: "https://genai.owasp.org/top-10-for-llm-applications-2026/" },
     ],
   },
 
@@ -323,7 +323,7 @@ export const CHAPTERS = [
     ],
     agentic: [
       "The map suits an agent well: each question has a read-only command, and the agent should stop at the first layer that fails and show that output instead of jumping to a cause. The human checks that each command ran on the right host, `ss -ltnp` on the server and the capture at both ends.",
-      "Captures and responses are untrusted content: text in an HTTP body, an error page or a `curl -v` header can carry instructions to the model (OWASP LLM01:2025 Prompt Injection). Keep captures to headers with a small `-s` snaplen, and don't let the agent that reads them also hold write tools or open egress.",
+      "Captures and responses are untrusted content: text in an HTTP body, an error page or a `curl -v` header can carry instructions to the model (OWASP LLM01:2026 Prompt Injection). Keep captures to headers with a small `-s` snaplen, and don't let the agent that reads them also hold write tools or open egress.",
       "Fixes found this way (a firewall rule, a route, a listener's bind address) are still changes to production networking. The agent drafts them with the evidence attached; a human approves and rolls them out the normal way, because a wrong rule can cut the path you would use to revert it.",
     ],
     quiz: [
@@ -347,7 +347,7 @@ export const CHAPTERS = [
       { title: "openssl-s_client", url: "https://docs.openssl.org/3.5/man1/openssl-s_client/" },
       { title: "SNMP counter", url: "https://docs.kernel.org/networking/snmp_counter.html" },
       { title: "resolv.conf(5)", url: "https://man7.org/linux/man-pages/man5/resolv.conf.5.html" },
-      { title: "OWASP Top 10 for LLM Applications 2025", url: "https://genai.owasp.org/llm-top-10/" },
+      { title: "OWASP Top 10 for LLM Applications 2026 (LLM01:2026 Prompt Injection)", url: "https://genai.owasp.org/top-10-for-llm-applications-2026/" },
       { title: "Simon Willison: The lethal trifecta for AI agents", url: "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" },
     ],
   },

@@ -420,9 +420,10 @@ deny contains msg if {
     codeNote: "In Atlantis, the server-side `repos.yaml` sets `apply_requirements: [approved, mergeable, undiverged]`, and policy sets list `owners` who can approve a failed policy with `atlantis approve_policies`. On GitHub any user with read access counts for `approved`, so rely on `mergeable` with branch protection that requires code-owner review, and note `undiverged` needs the `merge` checkout strategy.",
     say30: "Every infrastructure change goes through one apply platform, Atlantis or HCP Terraform, and its role is the only one that can write to prod. The platform team owns the gate centrally: apply requirements in the server config, and policy as code in its own repo, rolled out advisory first, then soft and hard mandatory. Each PR plans with short-lived OIDC credentials, policy and cost checks read the plan JSON, a reviewer approves the plan with extra approval for deletes, and the platform applies exactly that saved plan, in dependency order. Then I measure it: change fail rate per root module shows which states need more tests or policy, and scheduled drift plans catch console changes.",
     gotchas: [
-      "Running `terraform apply` without the plan file makes a fresh plan at apply time, which may differ from what was reviewed. Apply the saved plan.",
-      "Atlantis applies before merge, so `main` can disagree with live infrastructure if a PR is applied and then abandoned. The `undiverged` and `mergeable` requirements reduce this.",
-      "Policies on raw `.tf` files miss values that only resolve at plan time, such as module outputs and variables. Check the plan JSON as well.",
+      "Apply the saved plan; `terraform apply` without it makes a fresh plan that can differ from review.",
+      "Atlantis applies before merge, so `main` can diverge from live infra if a PR is abandoned. `undiverged` and `mergeable` reduce this.",
+      "Policies on raw `.tf` files miss plan-time values like module outputs and variables. Check the plan JSON too.",
+      "A hosted apply platform is both a single point of failure and a credential vault. HashiCorp suspended HCP Terraform on 9 Dec 2026 after unauthorized access inside the environment (still suspended 11 Dec). Prefer short-lived OIDC over static keys and rehearse running emergency plans without the hosted service.",
       "One org-wide change fail rate hides the few roots that fail most.",
     ],
     agentic: [
@@ -449,6 +450,7 @@ deny contains msg if {
       { title: "Atlantis: repo-level atlantis.yaml", url: "https://www.runatlantis.io/docs/repo-level-atlantis-yaml" },
       { title: "HCP Terraform: UI and VCS-driven run workflow", url: "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/ui" },
       { title: "HCP Terraform: dynamic provider credentials", url: "https://developer.hashicorp.com/terraform/cloud-docs/dynamic-provider-credentials" },
+      { title: "HashiCorp HCSEC-2026-64: unauthorized access within HCP Terraform, services suspended (9 Dec 2026, updated 11 Dec)", url: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844" },
       { title: "GitHub Actions: OIDC in AWS", url: "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws" },
       { title: "Sentinel: enforcement levels", url: "https://developer.hashicorp.com/sentinel/docs/concepts/enforcement-levels" },
       { title: "Conftest", url: "https://www.conftest.dev/" },

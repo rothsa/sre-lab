@@ -142,7 +142,7 @@ export const CHAPTERS = [
     ],
     agentic: [
       "AI assistants and investigation agents now run PromQL for you, often broad selectors over long ranges, and every query pays for postings intersections and chunk reads on the same server that evaluates your alerts. Give agent identities their own tenant or query limits; in Mimir, `max_fetched_series_per_query` and the per-query chunk limits can be overridden per tenant.",
-      "An agent loop can issue many queries per alert. OWASP lists this class as LLM10:2025 Unbounded Consumption, and Anthropic's agent guidance recommends stopping conditions such as a maximum number of iterations; the SRE version is a query budget per agent identity plus a step cap.",
+      "An agent loop can issue many queries per alert. OWASP lists this class as LLM06:2026 Unbounded Consumption, and Anthropic's agent guidance recommends stopping conditions such as a maximum number of iterations; the SRE version is a query budget per agent identity plus a step cap.",
       "What stays the same: head memory still tracks active series, and no agent changes that. An agent can read `prometheus_tsdb_head_series` and the memory curve and propose a shard split; a human checks the projection against your own measured memory per series before resizing.",
     ],
     quiz: [
@@ -160,7 +160,7 @@ export const CHAPTERS = [
       { title: "Robust Perception: Scaling and federating Prometheus", url: "https://www.robustperception.io/scaling-and-federating-prometheus/" },
       { title: "Prometheus: Remote write tuning", url: "https://prometheus.io/docs/practices/remote_write/" },
       { title: "Grafana Mimir runbooks", url: "https://grafana.com/docs/mimir/latest/manage/mimir-runbooks/" },
-      { title: "OWASP Top 10 for LLM Applications 2025", url: "https://genai.owasp.org/llm-top-10/" },
+      { title: "OWASP Top 10 for LLM Applications 2026 (LLM06:2026 Unbounded Consumption)", url: "https://genai.owasp.org/top-10-for-llm-applications-2026/" },
       { title: "Anthropic: Building effective agents", url: "https://www.anthropic.com/research/building-effective-agents" },
       { title: "Charity Majors: Have you heard ClickHouse is winning? (Jul 2026)", url: "https://charity.wtf/p/have-you-heard-clickhouse-is-winning" },
     ],
@@ -224,7 +224,7 @@ export const CHAPTERS = [
     agentic: [
       "This is a good task for an agent, read-only: `/api/v1/status/tsdb`, the backend cardinality APIs and `scrape_series_added` let it name the metric, label and target quickly. Mid-incident it gathers the evidence; a human confirms the jump lines up with a deploy and an owner before anything is dropped.",
       "Constrain the tools, not just the prompt. Left to itself an agent may reach for `count by (__name__)({__name__=~\".+\"})` on a server that is already struggling, so expose the status endpoints and cardinality APIs and leave full-scan queries out of its toolset.",
-      "Label values and log lines are untrusted input: text pulled into the agent's context can carry prompt injection (LLM01:2025). An agent that reads telemetry already holds two legs of the lethal trifecta (private data and untrusted text), so it should not also get a channel to outside systems; write access to scrape config is a separate excessive-agency risk (LLM06:2025).",
+      "Label values and log lines are untrusted input: text pulled into the agent's context can carry prompt injection (LLM01:2026). An agent that reads telemetry already holds two legs of the lethal trifecta (private data and untrusted text), so it should not also get a channel to outside systems; write access to scrape config is a separate excessive-agency risk (LLM03:2026).",
     ],
     quiz: [
       { q: "Why prefer the TSDB status page over `topk(10, count by (__name__)({__name__=~\".+\"}))`?", a: "The status page reads statistics the head already keeps. The query matches and counts every series, which is expensive on a large or struggling server." },
@@ -240,7 +240,7 @@ export const CHAPTERS = [
       { title: "Grafana Cloud: Cardinality management dashboards", url: "https://grafana.com/docs/grafana-cloud/platform/cost-management-and-billing/analyze-costs/metrics-costs/prometheus-metrics-costs/cardinality-management/" },
       { title: "Grafana Mimir: HTTP API (cardinality endpoints, fetched 2026-10-20)", url: "https://grafana.com/docs/mimir/latest/references/http-api/" },
       { title: "Grafana Labs: What are cardinality spikes and why do they matter?", url: "https://grafana.com/blog/what-are-cardinality-spikes-and-why-do-they-matter/" },
-      { title: "OWASP Top 10 for LLM Applications 2025", url: "https://genai.owasp.org/llm-top-10/" },
+      { title: "OWASP Top 10 for LLM Applications 2026 (LLM01 Prompt Injection; LLM03 Excessive Agency)", url: "https://genai.owasp.org/top-10-for-llm-applications-2026/" },
       { title: "Simon Willison: The lethal trifecta for AI agents", url: "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" },
     ],
   },

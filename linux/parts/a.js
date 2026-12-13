@@ -222,7 +222,7 @@ export const CHAPTERS = [
     ],
     agentic: [
       "Gathering OOM evidence is a good agent task: read `journalctl -k` for the task dump and the `oom-kill:` line, `/proc/pressure/memory`, and `/proc/PID/oom_score`, then say who died and why. The human checks the `constraint=` field and the timeline, and owns any change to `oom_score_adj` or `vm.panic_on_oom`, because both decide which workload dies next.",
-      "Kernel and app logs are untrusted input: the task dump prints process names the workloads chose, and log lines can carry text aimed at the model (OWASP LLM01:2025 Prompt Injection). The agent that reads them must not be able to kill processes or write sysctls; enforce that with its identity, not the prompt.",
+      "Kernel and app logs are untrusted input: the task dump prints process names the workloads chose, and log lines can carry text aimed at the model (OWASP LLM01:2026 Prompt Injection). The agent that reads them must not be able to kill processes or write sysctls; enforce that with its identity, not the prompt.",
       "An agent's empty answer is not evidence of absence. With `kernel.dmesg_restrict` set to 1, `dmesg` needs `CAP_SYSLOG`, so an unprivileged agent may see an error or nothing; fall back to `oom_kill` in each cgroup's `memory.events`.",
     ],
     quiz: [
@@ -243,7 +243,7 @@ export const CHAPTERS = [
       { title: "The /proc filesystem: meminfo", url: "https://docs.kernel.org/filesystems/proc.html" },
       { title: "Node-pressure eviction", url: "https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/" },
       { title: "Control Group v2", url: "https://docs.kernel.org/admin-guide/cgroup-v2.html" },
-      { title: "OWASP Top 10 for LLM Applications 2025", url: "https://genai.owasp.org/llm-top-10/" },
+      { title: "OWASP Top 10 for LLM Applications 2026 (LLM01:2026 Prompt Injection)", url: "https://genai.owasp.org/top-10-for-llm-applications-2026/" },
       { title: "Documentation for /proc/sys/kernel/ (dmesg_restrict)", url: "https://docs.kernel.org/admin-guide/sysctl/kernel.html" },
     ],
   },
