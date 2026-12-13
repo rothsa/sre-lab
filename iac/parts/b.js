@@ -154,7 +154,7 @@ export const CHAPTERS = [
     ],
     agentic: [
       "Agent-written refactors fail the way human ones do, just more often per day: deleting a resource block or module call takes `prevent_destroy` with it. That makes the cloud-side layers (SCPs, permissions boundaries, deletion protection) matter more, because they still hold when the agent's code is wrong and the reviewer missed the `-/+`.",
-      "OWASP LLM06:2025 Excessive Agency names three causes: too much functionality, permission and autonomy. An agent holding the apply role with `-target` and no prompt has all three. The fix is complete mediation: authorization lives in IAM and the cloud API, not in the agent's instructions. Keep no-prompt modes such as Pulumi's `--approval-mode auto` to sandbox or read-only use.",
+      "OWASP LLM03:2026 Excessive Agency names three causes: too much functionality, permission and autonomy. An agent holding the apply role with `-target` and no prompt has all three. The fix is complete mediation: authorization lives in IAM and the cloud API, not in the agent's instructions. Keep no-prompt modes such as Pulumi's `--approval-mode auto` to sandbox or read-only use.",
       "Google's AI-in-SRE paper sends agent changes through a safety gateway with mandatory dry runs, rate limits and a Red Button to pause or revoke. In IaC the saved plan is the dry run. For the red button, a trust policy edit only stops new sessions; an SCP deny or IAM's Revoke active sessions stops credentials agents already hold. Test both before you need them.",
     ],
     quiz: [
@@ -179,7 +179,8 @@ export const CHAPTERS = [
       { title: "Amazon RDS: deleting a DB instance", url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_DeleteInstance.html" },
       { title: "Terraform AWS provider: aws_db_instance", url: "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/main/website/docs/r/db_instance.html.markdown" },
       { title: "OPA: Terraform", url: "https://www.openpolicyagent.org/docs/terraform" },
-      { title: "OWASP LLM06:2025 Excessive Agency", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" },
+      { title: "OWASP: Excessive Agency (LLM06:2025; LLM03 in the 2026 list)", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" },
+      { title: "OWASP Top 10 for LLM Applications 2026 (LLM03:2026 Excessive Agency)", url: "https://genai.owasp.org/top-10-for-llm-applications-2026/" },
       { title: "Google SRE: AI in SRE, engineering reliable operations", url: "https://sre.google/resources/practices-and-processes/ai-engineering-reliable-operations/" },
       { title: "Pulumi CLI: pulumi neo", url: "https://www.pulumi.com/docs/iac/cli/commands/pulumi_neo/" },
     ],

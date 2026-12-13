@@ -316,7 +316,7 @@ export const CHAPTERS = [
     agentic: [
       "Where the agent ran decides what it saw. Claude Code's Linux and WSL2 sandbox runs commands in a separate network namespace with no direct route out, so `ip addr`, `ss` or `nstat` inside it describe the sandbox, and `Network is unreachable` or a name resolution failure can be the sandbox, not your network.",
       "The same building blocks isolate agents: a namespace with no route out plus a proxy that checks hostnames against an allowlist cuts the exfiltration leg of the lethal trifecta. Knowing veth, routes and NAT lets you check what a sandbox can actually reach instead of trusting its config.",
-      "`nsenter -t PID -n` needs root on the node, which also reaches every other Pod's namespace there. Keep that kind of access with a human or a narrowly scoped debug path; an agent with node root is the excessive-permission case OWASP lists under LLM06:2025 Excessive Agency.",
+      "`nsenter -t PID -n` needs root on the node, which also reaches every other Pod's namespace there. Keep that kind of access with a human or a narrowly scoped debug path; an agent with node root is the excessive-permission case OWASP lists under LLM03:2026 Excessive Agency.",
     ],
     quiz: [
       { q: "You raised `somaxconn` on every node, but listeners inside Pods still cap at the default. Why, and what's the fix?", a: "`net.core.somaxconn` is per network namespace, so the host value doesn't apply in a Pod. Set it in the Pod's `securityContext.sysctls`. It's outside the safe set, so the kubelet on those nodes must allow it with `--allowed-unsafe-sysctls`, or the Pod fails to launch." },

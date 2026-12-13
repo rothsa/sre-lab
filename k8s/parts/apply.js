@@ -69,7 +69,7 @@ export const CHAPTERS = [
       "401 means the credentials you sent were rejected. 403 means you were identified, possibly as `system:anonymous`, but RBAC said no. An admission rejection comes back with the webhook's or policy's message.",
     ],
     agentic: [
-      "Agent-written manifests take the same path: authentication, RBAC, then admission. That chain is the guardrail that holds, because a ValidatingAdmissionPolicy rejects a bad spec whoever generated it; OWASP calls this complete mediation (LLM06:2025 Excessive Agency).",
+      "Agent-written manifests take the same path: authentication, RBAC, then admission. That chain is the guardrail that holds, because a ValidatingAdmissionPolicy rejects a bad spec whoever generated it; OWASP calls this complete mediation (LLM03:2026 Excessive Agency).",
       "A successful apply from an agent still only means the object was stored. Ask for `kubectl rollout status` and the ReplicaSet's events as evidence, since Pods can be rejected by Pod Security or stuck Pending after the agent has reported 'deployed'.",
       "Agents that retry in loops add API load. A FlowSchema can match an agent's ServiceAccount and put it in its own priority level, so a runaway agent gets `429`s before it competes with kubelets and controllers.",
     ],
@@ -95,7 +95,7 @@ export const CHAPTERS = [
       { title: "etcd: system limits", url: "https://etcd.io/docs/v3.5/dev-guide/limit/" },
       { title: "etcd: maintenance", url: "https://etcd.io/docs/v3.5/op-guide/maintenance/" },
       { title: "Scaling Kubernetes networking with EndpointSlices", url: "https://kubernetes.io/blog/2020/09/02/scaling-kubernetes-networking-with-endpointslices/" },
-      { title: "OWASP LLM06:2025 Excessive Agency", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" },
+      { title: "OWASP: Excessive Agency (LLM06:2025; LLM03 in the 2026 list)", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" },
     ],
   },
 ];

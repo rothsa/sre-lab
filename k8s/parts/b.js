@@ -385,7 +385,7 @@ export const CHAPTERS = [
       "Cluster Autoscaler counts CSI attach limits only with `--enable-csi-node-aware-scheduling=true`. Until then, leave the CSIDriver's `preventPodSchedulingIfMissing` at `false`, or it may fail to scale up for Pending Pods with CSI volumes.",
     ],
     agentic: [
-      "Storage is where an agent mistake is permanent: with `reclaimPolicy: Delete`, deleting a PVC deletes the disk. Keep `delete` on PVCs, PVs and StatefulSets out of agent RBAC; OWASP LLM06:2025 names excessive permissions and asks for human approval of high-impact actions.",
+      "Storage is where an agent mistake is permanent: with `reclaimPolicy: Delete`, deleting a PVC deletes the disk. Keep `delete` on PVCs, PVs and StatefulSets out of agent RBAC; OWASP LLM03:2026 names excessive permissions and asks for human approval of high-impact actions.",
       "Agents can diagnose a Pending PVC quickly from events: binding mode, zone, attach limits, `ResourceExhausted`. Check the node's CSI allocatable count and the disk's zone before accepting 'add a node' as the fix.",
       "Agent Sandbox can give each agent storage that survives restarts. Those volumes hold whatever the agent wrote, possibly secrets or customer data, so idle workspaces need a retention and cleanup policy you own. Since v1.37 (beta, on by default) a PVC gets an `Unused` condition once no running or Pending Pod uses it, and its `lastTransitionTime` is the idle-since time. Kubernetes only reports it, so treat it as a review queue.",
     ],
@@ -404,7 +404,7 @@ export const CHAPTERS = [
       { title: "StatefulSets", url: "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/" },
       { title: "Node-specific volume limits", url: "https://kubernetes.io/docs/concepts/storage/storage-limits/" },
       { title: "Cluster Autoscaler FAQ", url: "https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md" },
-      { title: "OWASP LLM06:2025 Excessive Agency", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" },
+      { title: "OWASP: Excessive Agency (LLM06:2025; LLM03 in the 2026 list)", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" },
       { title: "kubernetes-sigs/agent-sandbox", url: "https://github.com/kubernetes-sigs/agent-sandbox" },
       { title: "Kubernetes metrics reference", url: "https://kubernetes.io/docs/reference/instrumentation/metrics/" },
     ],

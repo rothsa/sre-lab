@@ -119,7 +119,7 @@ export const CHAPTERS = [
     gotchas: [
       "Evals can miss what they don't measure. Anthropic's September 2025 postmortem says its evals \"didn't capture the degradation\" from three infrastructure bugs, partly because the model often recovers from isolated mistakes. It committed to running evals continuously on production systems.",
       "A stricter model can score worse on an unchanged eval. Anthropic's Opus 4.8 guide warns a review prompt like \"only report high-severity issues\" can lower measured recall. Anthropic says bug-finding improved in its internal evals, so the harness moved, not the model.",
-      "LLM judges need calibration against human labels, or the suite measures the judge. Hamel Husain's advice: align the judge with your own labelled examples first.",
+      "Judges are becoming their own model class: decision models that give a probability for each answer, cheap enough to score every session. GitHub (12 Dec 2026) put them in the Copilot CLI and SDK in preview, with up to 32 questions over shared context per request, and Grafana's Gavel-1 (10 Dec 2026) rates an agent session fail, partial or pass, with small open-weight versions to run yourself. Grafana says the probabilities \"aren't perfectly calibrated\", so set thresholds on your own labelled sessions first, as Hamel Husain advises, or the suite measures the judge.",
       "A noisy suite hides real changes. Run enough trials per case to tell a model difference from sampling variance.",
     ],
     quiz: [
@@ -134,6 +134,8 @@ export const CHAPTERS = [
     codeNote: "Illustrative format and a hypothetical `evals` CLI. The point is the shape: cases from real failures, deterministic graders before LLM judges, several trials, and the same suite for every kind of change.",
     incidents: [],
     sources: [
+      { title: "GitHub Changelog: Decision models in GitHub Copilot (12 Dec 2026)", url: "https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/" },
+      { title: "Grafana Labs: Introducing Gavel-1, a decision model for observing your AI agents (10 Dec 2026)", url: "https://grafana.com/blog/introducing-gavel-1/" },
       { title: "Anthropic: Demystifying evals for AI agents (2026-01-09)", url: "https://www.anthropic.com/research/demystifying-evals-for-ai-agents" },
       { title: "Hamel Husain: A field guide to rapidly improving AI products (2025-03-24)", url: "https://hamel.dev/blog/posts/field-guide/" },
       { title: "Hamel Husain: Your AI product needs evals (2024-03-29)", url: "https://hamel.dev/blog/posts/evals/" },

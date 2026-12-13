@@ -66,7 +66,7 @@ export const CHAPTERS = [
     agentic: [
       "Flags let agent-written code ship dark: it merges and deploys off, and a human decides when it turns on and for whom. The platform's safe-default lint matters more here; an agent that writes the new path as the evaluation default (for example `getBooleanValue(\"new-checkout\", true)`) makes the risky path the fallback whenever evaluation fails.",
       "Flag cleanup across the fleet is a good agent task: take the scorecard's removal list, find every reference, delete the dead branch, open the PR. The human checks ordering, that code is removed and redeployed everywhere before the definition is deleted and that no service still runs an old build, which is the gap behind Render's 2025 incident.",
-      "Flag flips should not become an agent's production write path: an ops flag or kill switch reaches every region in seconds. Give agents read access to flag state and the audit log for investigations, and keep flip rights with humans or an approval workflow, in line with OWASP LLM06:2025 Excessive Agency (human approval for high-impact actions).",
+      "Flag flips should not become an agent's production write path: an ops flag or kill switch reaches every region in seconds. Give agents read access to flag state and the audit log for investigations, and keep flip rights with humans or an approval workflow, in line with OWASP LLM03:2026 Excessive Agency (human approval for high-impact actions).",
     ],
     quiz: [
       { q: "Your org has 9,000 flags. Which numbers tell you whether that's a problem?", a: "Per team: flags past expiry, flags with no owner, and temporary flags that have served one variation for 30 days or more. The total matters less than whether those three are going down." },
@@ -83,7 +83,8 @@ export const CHAPTERS = [
       { title: "LaunchDarkly: client-side and server-side SDKs", url: "https://launchdarkly.com/docs/sdk/concepts/client-side-server-side" },
       { title: "LaunchDarkly: Relay Proxy", url: "https://launchdarkly.com/docs/sdk/relay-proxy" },
       { title: "LaunchDarkly: Flag statuses", url: "https://launchdarkly.com/docs/home/flags/flag-status" },
-      { title: "OWASP LLM06:2025 Excessive Agency", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" },
+      { title: "OWASP: Excessive Agency (LLM06:2025; LLM03 in the 2026 list)", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" },
+      { title: "OWASP Top 10 for LLM Applications 2026 (LLM03:2026 Excessive Agency)", url: "https://genai.owasp.org/top-10-for-llm-applications-2026/" },
     ],
   },
 

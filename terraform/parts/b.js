@@ -437,7 +437,7 @@ terraform {
     ],
     agentic: [
       "The Terraform MCP server (GA June 2026) lets an agent query HCP Terraform workspaces, runs and Stacks, which helps triage which of hundreds of plans needs a human. Its riskiest tools (run actions, workspace delete, `force_unlock_workspace`, and runs with auto-approve or destroy) stay off unless `ENABLE_TF_OPERATIONS=true`. Workspace create and update and `grant_team_access` are not gated.",
-      "The GA post says the server enforces your existing Terraform authentication and authorization, so an agent with a broad org token is an OWASP LLM06:2025 Excessive Agency problem. Scope the token to the projects it should touch; the wrong workspace name is the IaC version of the wrong kube context.",
+      "The GA post says the server enforces your existing Terraform authentication and authorization, so an agent with a broad org token is an OWASP LLM03:2026 Excessive Agency problem. Scope the token to the projects it should touch; the wrong workspace name is the IaC version of the wrong kube context.",
       "Agents raise change volume, and DORA 2025 still links AI adoption to lower delivery stability. With many states, keep the gate where it was: a plan per state, mandatory policy, human apply approval, and one region first for Stacks deployments.",
     ],
     quiz: [
@@ -462,7 +462,8 @@ terraform {
       { title: "Terraform MCP server is now generally available (11 Jun 2026)", url: "https://www.hashicorp.com/en/blog/terraform-mcp-server-is-now-generally-available" },
       { title: "Terraform MCP server: tools reference", url: "https://developer.hashicorp.com/terraform/mcp-server/reference" },
       { title: "hashicorp/terraform-mcp-server (GitHub)", url: "https://github.com/hashicorp/terraform-mcp-server" },
-      { title: "OWASP LLM06:2025 Excessive Agency", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" },
+      { title: "OWASP: Excessive Agency (LLM06:2025; LLM03 in the 2026 list)", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" },
+      { title: "OWASP Top 10 for LLM Applications 2026 (LLM03:2026 Excessive Agency)", url: "https://genai.owasp.org/top-10-for-llm-applications-2026/" },
       { title: "Announcing the 2025 DORA report", url: "https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report" },
     ],
   },
