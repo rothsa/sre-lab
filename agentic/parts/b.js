@@ -102,7 +102,7 @@ export const CHAPTERS = [
       { title: "Cloudflare: Obsessive inference optimization for AI code review (19 Oct 2026)", url: "https://blog.cloudflare.com/obsessive-inference-optimization/" },
       { title: ".NET Blog: Ten months with CCA in dotnet/runtime (Mar 2026)", url: "https://devblogs.microsoft.com/dotnet/ten-months-with-cca-in-dotnet-runtime/" },
       { title: "Monzo: Building Agent Chip (Aug 2026)", url: "https://monzo.com/blog/building-agent-chip" },
-      { title: "Amplifying: State of the coding agent market (Nov 2026 edition)", url: "https://amplifying.ai/research/state-of-coding-agents" },
+      { title: "Amplifying: State of the coding agent market (Dec 2026 edition; review sample 30 Jul to 28 Aug 2026)", url: "https://amplifying.ai/research/state-of-coding-agents" },
       { title: "Xia & Miller: Post-merge fate of agentic code (Jul 2026)", url: "https://arxiv.org/abs/2607.09902" },
       { title: "EU: DORA RTS on ICT risk management, Regulation 2024/1774", url: "https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj" },
       { title: "BaFin: Guidance on ICT risks in the use of AI (Jan 2026)", url: "https://www.bafin.de/SharedDocs/Downloads/EN/Anlage/dl_Anlage_orientierungshilfe_IKT_Risiken_bei_KI_en.pdf?__blob=publicationFile&v=3" },
