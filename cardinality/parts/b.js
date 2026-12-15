@@ -137,7 +137,7 @@ export const CHAPTERS = [
       "For scraping, native histograms need the Prometheus protobuf format; remote write and OTLP exponential histograms also carry them. Prometheus v3.15 added experimental OpenMetrics 2.0 text scraping, which can carry them, behind `--enable-feature=openmetrics2`. A text-format exporter or a library without protobuf support still exposes classic buckets.",
     ],
     agentic: [
-      "LLM latency is a histogram problem too. The OpenTelemetry GenAI metrics (all Development status, so names may change) advise 14 explicit boundaries for `gen_ai.client.inference.duration`, which is 17 classic series per label set; multiply by provider, model and operation before turning it on everywhere.",
+      "LLM latency is a histogram problem too. The OpenTelemetry GenAI metrics (all Development status, so names may change) advise 12 explicit boundaries for `gen_ai.client.inference.duration`, which is 15 classic series per label set; multiply by provider, model, operation and now agent name before turning it on everywhere.",
       "Token usage comes in two shapes: counters `gen_ai.client.inference.usage.input_tokens` and `.output_tokens`, which the spec calls a proxy for cost, and histograms `gen_ai.client.inference.operation.*`, which it says are for percentiles and not for total usage or cost. Same lesson as this chapter: pick the instrument by the question.",
       "An agent can propose bucket boundaries or a native histogram schema; a human checks them against the SLO threshold. If no bucket edge sits at the SLO latency, `histogram_quantile` interpolates and the good-request count is an estimate, whoever chose the buckets.",
     ],

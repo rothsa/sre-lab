@@ -250,7 +250,7 @@ export const CHAPTERS = [
       "Cloud log stores also default to keeping logs forever, and override precedence differs by backend. Loki tenant `retention_stream` rules replace global ones, while AWS CloudWatch Logs account-level retention policies (9 Nov 2026, up to 20 per account and region by account or prefix) apply the longest matching rule on overlap. Check how overlaps resolve before setting a short baseline.",
     ],
     agentic: [
-      "Investigation agents now read logs, which makes every log line untrusted input: OWASP's LLM01:2025 Prompt Injection covers instructions hidden in external content a model reads, and a user-controlled field logged verbatim can carry them. Filters won't reliably stop it, so limit scope instead: give the agent read-only log access and no tool that can send data out, so it never combines private data, untrusted content and external communication (Willison's lethal trifecta).",
+      "Investigation agents now read logs, which makes every log line untrusted input: OWASP's LLM01:2026 Prompt Injection covers instructions hidden in external content a model reads, and a user-controlled field logged verbatim can carry them. Filters won't reliably stop it, so limit scope instead: give the agent read-only log access and no tool that can send data out, so it never combines private data, untrusted content and external communication (Willison's lethal trifecta).",
       "Log fields can reach a model provider: Honeycomb's AI features send schema plus sample telemetry values and can be switched off per team, and Grafana Assistant says it sends only the conversation context relevant to a request. Drop or redact personal data in the Collector (or Alloy's `loki.process` stages) before ingest, because once it's stored, any assistant with read access can pass it to a model.",
       "Agents handle this chapter's chores well: drafting LogQL with line filters before `| json`, or explaining an error (New Relic AI puts an \"Explain this error\" button in log details). A human still checks the label selector and time range, because a broad query an agent reruns in a loop scans the same chunks a human's would, against the same per-tenant limits.",
     ],
@@ -270,7 +270,7 @@ export const CHAPTERS = [
       { title: "Loki request validation and rate limits", url: "https://grafana.com/docs/loki/latest/operations/request-validation-rate-limits/" },
       { title: "Loki 2.9 docs: Observability (distributor metrics)", url: "https://grafana.com/docs/loki/v2.9.x/operations/observability/" },
       { title: "Grafana Alloy: loki.process", url: "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.process/" },
-      { title: "OWASP LLM01:2025 Prompt Injection", url: "https://genai.owasp.org/llmrisk/llm01-prompt-injection/" },
+      { title: "OWASP LLM01:2026 Prompt Injection", url: "https://genai.owasp.org/llm2026/llm012026-prompt-injection/" },
       { title: "Simon Willison: The lethal trifecta", url: "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" },
       { title: "Honeycomb: AI policies (Honeycomb Intelligence)", url: "https://docs.honeycomb.io/security-compliance/ai-policies" },
       { title: "Grafana Assistant: your data and security", url: "https://grafana.com/docs/grafana-cloud/platform/grafana-assistant/privacy-and-security/security/" },

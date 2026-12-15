@@ -423,7 +423,7 @@ deny contains msg if {
       "Apply the saved plan; `terraform apply` without it makes a fresh plan that can differ from review.",
       "Atlantis applies before merge, so `main` can diverge from live infra if a PR is abandoned. `undiverged` and `mergeable` reduce this.",
       "Policies on raw `.tf` files miss plan-time values like module outputs and variables. Check the plan JSON too.",
-      "A hosted apply platform is both a single point of failure and a credential vault. HashiCorp suspended HCP Terraform on 9 Dec 2026 after unauthorized access inside the environment (still suspended 11 Dec). Prefer short-lived OIDC over static keys and rehearse running emergency plans without the hosted service.",
+      "A hosted apply platform is both a single point of failure and a credential vault. HashiCorp suspended HCP Terraform on 9 Dec 2026 after unauthorized access inside the environment, and restored it on 15 Dec with auto-apply turned off on every workspace. Turning it back on is now each customer's decision. Prefer short-lived OIDC over static keys and rehearse running emergency plans without the hosted service.",
       "One org-wide change fail rate hides the few roots that fail most.",
     ],
     agentic: [
@@ -450,7 +450,7 @@ deny contains msg if {
       { title: "Atlantis: repo-level atlantis.yaml", url: "https://www.runatlantis.io/docs/repo-level-atlantis-yaml" },
       { title: "HCP Terraform: UI and VCS-driven run workflow", url: "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/ui" },
       { title: "HCP Terraform: dynamic provider credentials", url: "https://developer.hashicorp.com/terraform/cloud-docs/dynamic-provider-credentials" },
-      { title: "HashiCorp HCSEC-2026-64: unauthorized access within HCP Terraform, services suspended (9 Dec 2026, updated 11 Dec)", url: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844" },
+      { title: "HashiCorp HCSEC-2026-64: unauthorized access within HCP Terraform, suspended 9 Dec, restored 15 Dec 2026", url: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844" },
       { title: "GitHub Actions: OIDC in AWS", url: "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws" },
       { title: "Sentinel: enforcement levels", url: "https://developer.hashicorp.com/sentinel/docs/concepts/enforcement-levels" },
       { title: "Conftest", url: "https://www.conftest.dev/" },
