@@ -73,7 +73,7 @@ export const CHAPTERS = [
       { title: "Searchlight Cyber: NemesIIS, CVE-2026-142748, pre-auth RCE in IIS with ASP.NET Framework (8 Dec 2026)", url: "https://www.slcyber.io/research/nemesiis" },
       { title: "Searchlight Cyber: NemesIIS technical write-up, public PoC and in-the-wild exploitation noted (9 Dec 2026)", url: "https://www.slcyber.io/research/nemesiis-writeup" },
       { title: "HashiCorp HCSEC-2026-64: security update regarding HashiCorp CI systems (7 Dec 2026, updated 15 Dec)", url: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844" },
-      { title: "Microsoft Security: Critical ASP.NET and IIS vulnerabilities, exploitation, mitigation and guidance (11 Dec 2026)", url: "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/" },
+      { title: "Microsoft Security: Critical ASP.NET and IIS vulnerabilities, exploitation, mitigation and guidance (11 Dec 2026, updated 15 Dec)", url: "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/" },
       { title: "Google Threat Intelligence: PLUME CASTLE deploys FLASHHILL bootkit and COLDSTART memory-only framework (10 Dec 2026)", url: "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework" },
       { title: "Microsoft Exchange Team: Addressing the Exchange Server December 2026 vulnerability, CVE-2026-145693, exploited, no update yet (6 Dec 2026)", url: "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588" },
       { title: "Mandiant MNDT-2026-0048: Idunno.AntiCsrf deserialization, CVE-2026-131914, no maintainer or patch (18 Nov 2026)", url: "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0048.md" },
@@ -129,7 +129,6 @@ export const CHAPTERS = [
       { title: "Declarative policies in AWS Organizations", url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative_policies.html" },
       { title: "Anthropic: Using Claude to reduce the attack surface of code (20 Oct 2026)", url: "https://www.anthropic.com/research/attack-surface-reduction" },
       { title: "Anthropic: Discovering vulnerabilities with Claude (27 Oct 2026)", url: "https://www.anthropic.com/research/discovering-vulnerabilities-with-claude" },
-      { title: "PHP: 2026 news archive (security advisories, 21 and 23 Oct 2026)", url: "https://www.php.net/archive/2026.php" },
     ],
   },
   {

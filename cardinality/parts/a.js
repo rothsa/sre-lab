@@ -80,7 +80,7 @@ export const CHAPTERS = [
       { title: "Grafana Cloud: Metrics invoice (active series)", url: "https://grafana.com/docs/grafana-cloud/platform/pricing-and-usage/metrics/" },
       { title: "Grafana Labs: What are cardinality spikes and why do they matter?", url: "https://grafana.com/blog/what-are-cardinality-spikes-and-why-do-they-matter/" },
       { title: "CNCF blog (Chronosphere guest post): What is high cardinality?", url: "https://www.cncf.io/blog/2022/05/23/what-is-high-cardinality/" },
-      { title: "OpenTelemetry GenAI semantic conventions (Development)", url: "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/README.md" },
+      { title: "OpenTelemetry GenAI semantic conventions (Development)", url: "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md" },
     ],
   },
   {
