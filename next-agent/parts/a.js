@@ -193,7 +193,7 @@ export const CHAPTERS = [
       "A 50% time horizon is a task-difficulty measure, not how long an agent can work, and it is far shorter at 80% reliability: METR's 2025 paper puts 80% horizons 4 to 6 times shorter than 50% ones (Claude 3.7 Sonnet: about 50 minutes at 50%).",
       "Modelling choices move the numbers. METR (March 2026): excluding public tasks dropped Claude Opus 4.6 from 11h59m to 7h11m.",
       "Benchmark scores across labs are not strictly comparable: scaffolds, task subsets and trial counts differ.",
-      "The best model may not be one you can buy. Anthropic's Mythos 5.2 goes \"only to organizations verified through Anthropic’s verification programs\" (9 Nov 2026). A gate can also lift in weeks: Google gave Gemini 4 Carbon first to \"a subset of cyber defenders\" (28 Oct 2026) and opened it to \"all paying developers and enterprises\" on 10 Nov. Plan roadmaps on models your teams can call, and re-check access at each release.",
+      "The best model may not be one you can buy. Google's Gemini Titanium cyber model (16 Dec 2026) goes only \"to approved partners through the new Fairwind Beacon tier\", which needs \"additional vetting\". A gate can also lift in weeks: Google gave Gemini 4 Carbon first to \"a subset of cyber defenders\" (28 Oct 2026) and opened it to \"all paying developers and enterprises\" on 10 Nov. Plan roadmaps on models your teams can call, and re-check access at each release.",
       "Faster developers are not guaranteed: METR's early-2025 study found experienced open-source developers 19% slower with AI; its 2026 follow-up suggests speedups now, but calls the evidence very weak.",
     ],
     quiz: [
@@ -209,6 +209,7 @@ export const CHAPTERS = [
     sources: [
       { title: "Anthropic: Project Glasswing (7 Apr 2026)", url: "https://www.anthropic.com/glasswing" },
       { title: "Claude Platform release notes: Claude Fable 5.2 and Mythos 5.2 (9 Nov 2026)", url: "https://platform.claude.com/docs/en/release-notes/overview" },
+      { title: "Google: Advancing frontier cyber defense with Gemini Titanium (16 Dec 2026)", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" },
       { title: "OpenAI: GPT-6-Cyber model page (Daybreak Red access, Nov 2026)", url: "https://developers.openai.com/api/docs/models/gpt-6-cyber" },
       { title: "Google: Introducing Gemini 4 Carbon (28 Oct 2026)", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/" },
       { title: "Google: Gemini 4 Carbon is now available (10 Nov 2026)", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/" },
