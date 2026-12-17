@@ -189,6 +189,7 @@ terraform {
       "A root constraint like `~> 2.3` silently picks up 2.4.0 on the next `init -upgrade` or fresh checkout.",
       "Deleting a module call that holds its own `provider` block also deletes the provider config Terraform needs to destroy that module's resources.",
       "Renaming resources inside a module is a breaking change for every caller unless the release adds `moved` blocks (see Terraform, Five Years On).",
+      "`init` is a trust boundary for remote modules, not just a download. Before OpenTofu 1.12.14 and 1.13.12 (17 Dec 2026, GHSA-6v8p-grxf-g7q5), a remote module could call `file()` in an early-evaluated child `source` to exfiltrate local files during `tofu init`. Mirror third-party modules internally, or pin Git commit SHAs or OCI digests.",
     ],
     agentic: [
       "Agents can write the whole upgrade across hundreds of consumer repos: the version bump, `moved` blocks and renamed inputs. A human still reads the consumer's plan. The new failure is a plan made empty by the wrong means, such as an added `ignore_changes` or a loosened pin, so auto-merge on an empty plan should also require that only the `version` line changed.",
@@ -216,6 +217,7 @@ terraform {
       { title: "Terraform MCP server: tools reference", url: "https://developer.hashicorp.com/terraform/mcp-server/reference" },
       { title: "DORA: impact of generative AI in software development", url: "https://dora.dev/ai/gen-ai-report/report/" },
       { title: "Google Cloud: announcing the 2025 DORA report", url: "https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report" },
+      { title: "OpenTofu advisory GHSA-6v8p-grxf-g7q5: remote modules reading arbitrary local files during tofu init (17 Dec 2026)", url: "https://github.com/opentofu/opentofu/security/advisories/GHSA-6v8p-grxf-g7q5" },
     ],
   },
   {

@@ -199,6 +199,7 @@ terraform {
       "Compatibility is per feature now. OpenTofu-only syntax (encryption blocks, variables in backend blocks) and Terraform-only features (Stacks, HCP Terraform integrations) lock a repo to one tool.",
       "Same name, different feature version. Both have provider-defined functions and ephemeral values, shipped at different versions, so `required_version` checks don't translate.",
       "Whether BUSL affects you depends on what you build. That is a question for your legal team.",
+      "Early evaluation runs during `tofu init`, before you review fetched code. Before OpenTofu 1.12.14 and 1.13.12 (17 Dec 2026, GHSA-6v8p-grxf-g7q5), a remote module could call `file()` in a dynamic child `source` expression to send arbitrary local files out during `tofu init`. Upgrade to 1.12.14 or 1.13.12, mirror third-party modules, and pin Git commits or OCI digests.",
     ],
     agentic: [
       "Registry grounding is tool-specific: HashiCorp's Terraform MCP server reads the Terraform registry, and OpenTofu publishes its own MCP server for the OpenTofu registry. An agent grounded on one can still suggest features only the other has, such as Stacks or OpenTofu state encryption, so `validate` with the pinned binary is the check.",
@@ -228,6 +229,8 @@ terraform {
       { title: "Terraform MCP server", url: "https://developer.hashicorp.com/terraform/mcp-server" },
       { title: "opentofu/opentofu-mcp-server (GitHub)", url: "https://github.com/opentofu/opentofu-mcp-server" },
       { title: "OpenTofu 1.13.0 (29 Sep 2026)", url: "https://opentofu.org/blog/opentofu-1-13-0/" },
+      { title: "OpenTofu advisory GHSA-6v8p-grxf-g7q5: remote modules reading arbitrary local files during tofu init (17 Dec 2026)", url: "https://github.com/opentofu/opentofu/security/advisories/GHSA-6v8p-grxf-g7q5" },
+      { title: "OpenTofu 1.13.12 release notes (17 Dec 2026)", url: "https://github.com/opentofu/opentofu/releases/tag/v1.13.12" },
     ],
   },
   {

@@ -68,6 +68,7 @@ export const CHAPTERS = [
     ],
     incidents: ["browserstack-2014-shellshock-aws-key-theft"],
     sources: [
+      { title: "Cisco Security Advisory cisco-sa-asaftd-vpn-rce-r4rHZ4QV: ASA and FTD VPN web server RCE, CVE-2026-131524 (16 Dec 2026)", url: "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV" },
       { title: "Apache HTTP Server 2.4 vulnerabilities: CVE-2026-119618, fixed in 2.4.71 (11 Nov 2026)", url: "https://httpd.apache.org/security/vulnerabilities_24.html" },
       { title: "Rapid7: CVE-2026-123903, VMware Directory Service authentication bypass in vCenter (25 Nov 2026)", url: "https://www.rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter" },
       { title: "Searchlight Cyber: NemesIIS, CVE-2026-142748, pre-auth RCE in IIS with ASP.NET Framework (8 Dec 2026)", url: "https://www.slcyber.io/research/nemesiis" },
@@ -117,7 +118,7 @@ export const CHAPTERS = [
       { title: "nginx security advisories: CVE-2026-123007 and CVE-2026-123633 (fixed in 1.30.7 and 1.31.9)", url: "https://nginx.org/en/security_advisories.html" },
       { title: "Wiz: Critical RCE vulnerabilities in NGINX HTTP/2 (18 Nov 2026)", url: "https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities" },
       { title: "Wiz: Microsoft agent-framework compromised on PyPI (17 Nov 2026, updated 18 Nov)", url: "https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi" },
-      { title: "CISA: KEV catalog JSON feed (catalog 2026.12.15)", url: "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json" },
+      { title: "CISA: KEV catalog JSON feed (catalog 2026.12.16)", url: "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json" },
       { title: "CISA alert: Critical Java vulnerability requires immediate patching (17 Nov 2026)", url: "https://www.cisa.gov/news-events/alerts/2026/11/17/critical-java-vulnerability-requires-immediate-patching" },
       { title: "Calif: Java4Shell, CVE-2026-114938 (17 Nov 2026)", url: "https://calif.io/java4shell" },
       { title: "AWS Security Blog: Chinese-nexus actor's Cairn AI agents found a zero-day on their own (20 Nov 2026)", url: "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/" },

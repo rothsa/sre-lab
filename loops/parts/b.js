@@ -57,10 +57,10 @@ export const CHAPTERS = [
     ],
     say30: "A loop is an agent repeating cycles of work until a stop condition is met. Every loop in a fleet needs five parts: a prompt file in plain Markdown, a check the agent can't argue with, a keep-or-revert rule, a stop condition written as a checkable predicate, and a budget in turns, tokens or days. The trigger sets the type: a prompt, /goal, a timer or an event. Across hundreds of loops, timers match how often things change, a watchdog loop catches stalled agents, and a second agent with fresh context reviews results.",
     gotchas: [
-      "No checkable exit means a loop runs until something outside stops it, and hooks can loop too. Ralph's bash loop and autoresearch's \"NEVER STOP\" are built that way on purpose; copy them only with a human watching and a budget. Claude Code 2.1.333 (30 Nov 2026) caps an `asyncRewake` hook that keeps exiting with code 2 at 8 wakes in a row (`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` changes it).",
+      "No checkable exit means a loop runs until something outside stops it, and hooks or bad schedules can loop too. Copy Ralph or autoresearch's \"NEVER STOP\" only with a human watching and a budget. Harnesses add backstops: Claude Code 2.1.333 caps `asyncRewake` code-2 retries at 8 (`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`), and Copilot CLI 1.0.128 (16 Dec) stops recurring schedules after 8 consecutive access denials or bad requests.",
       "The /goal evaluator \"doesn't run commands or read files independently\": it judges what Claude has shown in the conversation. Write one measurable end state and how to prove it, such as \"`npm test` exits 0\". The Claude Code team says deterministic criteria, such as the number of tests passed, are \"so effective\".",
       "Keep-or-revert needs a metric the agent can't edit. In autoresearch, prepare.py and its evaluate_bpb are read-only ground truth; train.py is the only file the agent changes.",
-      "Session loops are not durable, and scheduler bugs still bite unattended runs. `/loop` tasks belong to the session and expire after 30 days (7 before Claude Code 2.1.330); 2.1.337 (4 Dec) fixed `/loop` tasks firing twice after forking an open session. For durable work use cloud or Desktop scheduled tasks: 2.1.336 (3 Dec) fixed `/schedule` DST hour shifts and added `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` to bound subagent waits at usage limits.",
+      "Session loops are not durable, and fork or scheduler bugs still bite unattended runs. `/loop` expires after 30 days (7 before Claude Code 2.1.330); 2.1.337 (4 Dec) fixed duplicate `/loop` fires on forked sessions, and 2.1.349 (16 Dec) stopped `--fork-session` copies from working on the original's `/goal`. For durable work use cloud or Desktop schedules: 2.1.336 fixed `/schedule` DST shifts and bounded subagent usage-limit waits (`CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS`).",
     ],
     quiz: [
       { q: "Besides the agent, what five things do you write for a loop?", a: "The instructions (a prompt file such as loop.md or program.md), the check (tests, a metric), the keep-or-revert rule, the stop condition as a checkable predicate, and the budget (turns, tokens, time)." },
@@ -137,6 +137,8 @@ export const CHAPTERS = [
       { title: "Claude Code CHANGELOG (v2.1.333, 30 Nov 2026: asyncRewake loop cap)", url: "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21333" },
       { title: "Claude Code CHANGELOG (v2.1.336, 3 Dec 2026: /schedule DST fix, retry watchdog subagent wait cap)", url: "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21336" },
       { title: "Claude Code CHANGELOG (v2.1.337, 4 Dec 2026: duplicate /loop tasks on forked sessions fix)", url: "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21337" },
+      { title: "Claude Code 2.1.349 release notes (16 Dec 2026: --fork-session no longer works on original session's /goal)", url: "https://github.com/anthropics/claude-code/releases/tag/v2.1.349" },
+      { title: "GitHub Copilot CLI 1.0.128 release notes (16 Dec 2026: stop recurring schedules after 8 consecutive access denials or invalid requests)", url: "https://github.com/github/copilot-cli/releases/tag/v1.0.128" },
     ],
   },
   {
