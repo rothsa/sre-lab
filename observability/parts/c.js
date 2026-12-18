@@ -50,7 +50,7 @@ export const CHAPTERS = [
     ],
     say30: "Over five years I expect signals to converge on wide correlated events in ClickHouse or S3-backed columnar stores, while TSDBs keep cheap real-time PromQL alerting. Zero-code eBPF fills SDK gaps; continuous eBPF profiling is already production-ready, with only OTel's Profiles wire protocol still alpha. Since agents will do most reading, I'd own one Collector pipeline, give each agent a read-only MCP identity, and enforce hard query limits on series, samples and duration. Benchmarks show agents detect far better than they recover, so they gather cited evidence (plus replays or screenshots) and humans decide. Our own agents emit GenAI spans with pinned conventions and prompt capture off.",
     gotchas: [
-      "The conventions are still moving. OpenTelemetry's GenAI conventions are in Development, with no published schema URL and recent renames of agent and tool spans. Pin the version in the pipeline and map attributes in one place.",
+      "The conventions are still moving. OpenTelemetry's GenAI conventions are in Development, the first release was v0.1.0 (Nov 2026), and the `-dev` schema URL documented on 18 Dec isn't served yet. Agent and tool spans were renamed recently. Pin the release in the pipeline and map attributes in one place.",
       "Most capability numbers in this space come from vendors. Treat incident counts and accuracy claims from tool makers as claims, and measure agents against your own past incidents.",
       "OBI fills gaps; it doesn't replace an SDK where you need business context. Check which of its conventions are stable before you build dashboards on them.",
     ],

@@ -134,7 +134,7 @@ export const CHAPTERS = [
     codeNote: "Illustrative format and a hypothetical `evals` CLI. The point is the shape: cases from real failures, deterministic graders before LLM judges, several trials, and the same suite for every kind of change.",
     incidents: [],
     sources: [
-      { title: "GitHub Changelog: Decision models in GitHub Copilot (12 Dec 2026)", url: "https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/" },
+      { title: "GitHub Changelog: Decision models in GitHub Copilot (12 Dec 2026)", url: "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/" },
       { title: "Grafana Labs: Introducing Gavel-1, a decision model for observing your AI agents (10 Dec 2026)", url: "https://grafana.com/blog/introducing-gavel-1/" },
       { title: "Anthropic: Demystifying evals for AI agents (2026-01-09)", url: "https://www.anthropic.com/research/demystifying-evals-for-ai-agents" },
       { title: "Hamel Husain: A field guide to rapidly improving AI products (2025-03-24)", url: "https://hamel.dev/blog/posts/field-guide/" },
@@ -199,7 +199,7 @@ export const CHAPTERS = [
     ],
     say30: "I treat a model retirement as a fleet migration with a vendor-set deadline. Anthropic gives at least 60 days, and OpenAI shuts down GPT-4o and GPT-4.1 in January 2027, so the day a notice lands I inventory every caller by model ID and give each an owner. Model IDs are pinned in one gateway, so moving the pin is a config change. Each workload's candidate runs the eval suite, then a shadow run with no side effects, then a canary against a control, with SLIs and cost split by model ID. Rollback is moving the pin, so we finish well before the old snapshot retires.",
     gotchas: [
-      "A retired model is a rollback target that no longer exists, and its ID may not fail cleanly. Calls to retired Anthropic models fail, but some vendors reroute: as of 1 December 2026, calls to `gemini-2.5-pro` automatically route to `gemini-3.8-flash` at its prices, with breaking API changes (`thinking_level` replacing `thinking_budget`, stricter `thought_signature` checks). Watch cost and quality per caller, and log the model each response reports.",
+      "A retired model is a rollback target that no longer exists, and its ID may not fail cleanly. Calls to retired Anthropic models fail, but some vendors reroute: since 1 December 2026, `gemini-2.5-pro` calls go to `gemini-3.8-flash` at its prices, with breaking API changes. Since mid-December the coding harnesses switch on their own too: Copilot CLI 1.0.128 (16 Dec) moves to an available model when yours is retired, and Claude Code 2.1.352 (17 Dec) drops to the previous model when a gateway refuses the newest. In Claude Code it is the Default, `opus` and `sonnet` choices that step down. Watch cost and quality per caller, and log the model each response reports.",
       "The same model can retire on different dates in different places: Claude Sonnet 4.5 retired on Anthropic's API on 30 November 2026, but its Bedrock end-of-life is 8 April 2027. Track the date for the platform you actually call.",
       "A feature can retire before its model. Fast mode on Claude Opus 4.8 was removed on 30 November 2026; fast requests to it \"now return an error\" and don't fall back to standard speed. Inventory callers by model ID and the features they use.",
       "Server-side conversation state changes failover. Claude's message threads (beta, 2 Nov 2026) keep the conversation on the API side, but a thread is \"best-effort\": if it is gone, you send the whole conversation again. So the gateway still keeps every message: \"Your application stays the source of truth\".",
@@ -219,6 +219,8 @@ export const CHAPTERS = [
       { title: "Anthropic: Model IDs and versions", url: "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions" },
       { title: "Anthropic: Commitments on model deprecation and preservation (2025-11-04)", url: "https://www.anthropic.com/news/deprecation-commitments" },
       { title: "Claude docs: Message threads (beta)", url: "https://platform.claude.com/docs/en/build-with-claude/message-threads" },
+      { title: "Claude Code CHANGELOG 2.1.352: default models move to the previous one when a gateway refuses the newest (17 Dec 2026)", url: "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21352" },
+      { title: "GitHub Copilot CLI changelog 1.0.128: switch to an available model when yours is retired (16 Dec 2026)", url: "https://github.com/github/copilot-cli/blob/main/changelog.md" },
       { title: "Google: Gemini API changelog (8 Oct 2026, 3.7 Flash routed to 3.8; 2 Nov 2026, 2.5 Pro and Flash reroute from 1 Dec 2026)", url: "https://aistudio.google.com/docs/changelog" },
       { title: "xAI release notes: grok-imagine-image-quality retired (2 Nov 2026)", url: "https://docs.grok.com/developers/release-notes" },
       { title: "Claude docs: Opus 5.5 migration guide", url: "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide" },

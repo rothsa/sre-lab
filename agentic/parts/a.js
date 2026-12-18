@@ -343,7 +343,7 @@ export const CHAPTERS = [
     gotchas: [
       "Parallel writers on coupled code are slower. Kieran Klaassen on three months of agent swarms: \"more agents didn't make me faster\". Claude Code's agent-teams docs: two teammates on one file overwrite each other.",
       "Parallelism multiplies spend: Bun's 11-day port ran about $165K at API prices; Anthropic's 16-agent compiler, just under $20K for about 2,000 sessions.",
-      "Coding parallelizes poorly: Anthropic says \"most coding tasks involve fewer truly parallelizable tasks than research\", and the Google and MIT study saw multi-agent setups lose 39% to 70% on sequential planning.",
+      "Whether more agents beat one well-tuned agent is now split, and both sides measured it. Google (17 Dec 2026) found an optimized single agent matched or beat every multi-agent setup on the newest models, \"usually at lower cost (up to three times cheaper)\". The Agensh 1.5 team (16 Dec 2026) counts the number of agents as \"a new dimension of test-time scaling\". Either way coding has \"fewer truly parallelizable tasks than research\" (Anthropic), so benchmark one agent before you build a team.",
       "Vendor traces are not your audit log or invoice. Claude API OpenTelemetry export (beta, Oct 2026) is at least once and best effort, so dedupe on trace and span ID. Claude Code before 2.1.349 (16 Dec) also dropped background and retried OTel events and double-counted retries in `cost_usd`; keep your own audit record.",
       "Never let workers rebase or merge: a rebase changes the SHA and voids the verdict. Landing is its own step: OpenAI's \"land\" skill waits for reviews and green CI, fixes flakes, then enters the merge queue.",
     ],
@@ -383,6 +383,8 @@ export const CHAPTERS = [
       { title: "Claude Code: Worktrees", url: "https://code.claude.com/docs/en/worktrees" },
       { title: "GitHub: Managing a merge queue", url: "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue" },
       { title: "Latent Space: Harness engineering, with Ryan Lopopolo (2026-04-07)", url: "https://latent.space/p/harness-eng" },
+      { title: "arXiv 2612.28759: What Do Additional Agents Buy? A controlled comparison of single- and multi-agent systems (17 Dec 2026)", url: "https://arxiv.org/abs/2612.28759" },
+      { title: "arXiv 2612.26966: Agensh 1.5, multi-agent harness and the cost-performance frontier (16 Dec 2026)", url: "https://arxiv.org/abs/2612.26966" },
       { title: "Anthropic: How we built our multi-agent research system (2025-06-13)", url: "https://www.anthropic.com/research/multi-agent-research-system" },
       { title: "Claude Code: Monitoring usage (OpenTelemetry)", url: "https://code.claude.com/docs/en/monitoring-usage" },
       { title: "Claude Code 2.1.349 release notes (16 Dec 2026: 64 concurrent subagents default, OTel api_request/cost_usd and metrics fixes)", url: "https://github.com/anthropics/claude-code/releases/tag/v2.1.349" },
