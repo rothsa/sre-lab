@@ -142,7 +142,7 @@ export const CHAPTERS = [
       { text: "People have named this rung. Osmani (7 Jun 2026): \"Loop engineering is replacing yourself as the person who prompts the agent.\" Ryan Lopopolo calls it harness engineering (OpenAI, 11 Feb 2026): \"design environments, specify intent, and build feedback loops\".", on: ["you2", "you3", "lf", "desc"] },
       { text: "What doesn't move up: what done means and how it's checked. Cherny (2 Jan 2026): \"give Claude a way to verify its work. If Claude has that feedback loop, it will 2-3x the quality of the final result.\" The 2-3x is his own estimate, not a measurement.", on: ["goal", "check", "desc", "ck2", "ver"] },
       { text: "Nor do when it stops and what it may spend. A Claude Code workflow allows up to 1,000 agents per run: that is the tool's ceiling, not your budget. Set budgets per run and per team, and alert on runs that reach the ceiling. Osmani: \"Verification is still on you.\"", on: ["stopc", "budget", "stop2", "desc"] },
-      { text: "Every loop that opens PRs adds to some team's review queue, and unread output piles up: Osmani calls it comprehension debt and says a smooth loop makes it grow faster. Size the queue and the reading time before a loop goes live, starting with one task where you can write the check (chapter 3).", on: ["you2", "lf", "ck2", "goal", "check"] },
+      { text: "Every loop that opens PRs adds to a review queue, and unread output piles up: Osmani calls it comprehension debt. OpenAI measured it (18 Dec 2026): on the decisions that mattered most, researchers knew what their agent had done 51% of the time, against 33% by chance. Size the reading time before a loop goes live (chapter 3).", on: ["you2", "lf", "ck2", "goal", "check"] },
     ],
     say30: "Prompts, loops and graphs are one ladder. A prompt is one agent run, like a function call, and whoever types it is the bottleneck. A loop is a higher-order function: written once with a check, it calls the agent until the check passes or the budget runs out. A graph is a program of agents, written by an orchestrator, that can fan out to hundreds. Each rung hands off more typing. A named team still owns the goal, check, stop condition and budget, plus the review queue the loop fills.",
     gotchas: [
@@ -163,6 +163,7 @@ export const CHAPTERS = [
     codeNote: "Plain JavaScript sketches, not a real API: `agent()` stands for one agent run and `sh()` for a shell command. In Claude Code you don't write level 3 yourself: Claude writes the workflow script from your description, and chapter 4 shows what one looks like.",
     incidents: [],
     sources: [
+      { title: "OpenAI: Staying in the loop, measuring human oversight of agent-mediated AI research (18 Dec 2026)", url: "https://openai.com/index/human-oversight-of-ai-research/" },
       { title: "@Scale: fireside chat with Boris Cherny, the abstraction ladder (YouTube, 19 Jun 2026)", url: "https://www.youtube.com/watch?v=Z47vatpsGPI&t=563s" },
       { title: "No Priors: Andrej Karpathy on code agents, AutoResearch and the loopy era of AI (YouTube, 20 Mar 2026)", url: "https://www.youtube.com/watch?v=kwSVtQ7dziU" },
       { title: "Andrej Karpathy on X: the basic unit is one agent; it's still programming (11 Mar 2026)", url: "https://x.com/karpathy/status/2031767720933634100" },

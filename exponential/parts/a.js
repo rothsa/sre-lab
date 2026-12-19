@@ -193,7 +193,7 @@ export const CHAPTERS = [
     say30: "I translate doubling times into task sizes. Claude Opus 4.6 measured about 12 hours at 50% success in February 2026. If the trend held, a year later that's one to five work-weeks, depending on whether you use METR's 7-month or 89-day doubling. The 80% size is about 70 minutes, and passing tests isn't mergeable, so autonomy follows the reliable size. Then I size the fleet for bigger tasks: review and checks for week-sized diffs, sandboxes and runners held longer, and a budget per task type.",
     gotchas: [
       "These projections compound a measurement made on self-contained tasks; your tasks have more context, messier specs and stricter review.",
-      "The starting point matters: the highest point estimate in METR's data (Claude Mythos Preview, about 17 hours) comes with a confidence interval of about 8.5 to 55 hours.",
+      "The starting point matters, and the error bars are wide. On the tracker's suite the top estimate is Claude Mythos Preview, about 17 hours (about 8.5 to 55). METR's November 2026 update puts GPT-6 Astra at 40 hours, with a 95% interval of 13 to 2,645.",
     ],
     quiz: [
       { q: "Opus 4.6 measured about 12 hours at 50%. What does the 89-day doubling give one year later, and what does the 7-month rate give?", a: "About 209 hours (five work-weeks) versus about 39 hours (one work-week), roughly a 17x versus 3.3x multiplier." },
