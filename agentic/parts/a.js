@@ -167,7 +167,7 @@ export const CHAPTERS = [
       { title: "Fork-and-Flush (arXiv 2610.07447, 5 Oct 2026)", url: "https://arxiv.org/abs/2610.07447" },
       { title: "AGENTS.md", url: "https://agents.md/" },
       { title: "Claude Platform release notes: Fable 5.2 prefix check (9 Nov 2026)", url: "https://platform.claude.com/docs/en/release-notes/overview" },
-      { title: "OpenAI: GPT-6.2 migration guide, prefix edits (17 Nov 2026)", url: "https://developers.openai.com/api/docs/guides/latest-model" },
+      { title: "OpenAI: GPT-6.2 migration guide, prefix edits (17 Nov 2026)", url: "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra" },
       { title: "Claude Code CHANGELOG (v2.1.334, 1 Dec 2026: gateway 400/422 replayed-thinking probe)", url: "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21334" },
       { title: "Claude Code: Best practices", url: "https://code.claude.com/docs/en/best-practices" },
       { title: "Claude Code: How Claude Code works", url: "https://code.claude.com/docs/en/how-claude-code-works" },

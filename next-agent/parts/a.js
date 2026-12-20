@@ -215,7 +215,7 @@ export const CHAPTERS = [
       { title: "OpenAI: Introducing GPT-6.3 Astra, persistent mode and safety regressions (11 Dec 2026)", url: "https://openai.com/index/introducing-gpt-6-3-astra/" },
       { title: "OpenAI API changelog, persistent reasoning beta (11 Dec 2026)", url: "https://developers.openai.com/api/docs/changelog/" },
       { title: "Thorsten Ball on X: GPT-6.3 Astra persistent mode in Amp, a six-hour run (13 Dec 2026)", url: "https://x.com/thorstenball/status/2132006670649758088" },
-      { title: "OpenAI: GPT-6.2 migration guide (17 Nov 2026)", url: "https://developers.openai.com/api/docs/guides/latest-model" },
+      { title: "OpenAI: GPT-6.2 migration guide (17 Nov 2026)", url: "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra" },
       { title: "Google Antigravity changelog: Gemini 4 Neon (18 Nov 2026)", url: "https://antigravity.google/docs/changelog" },
       { title: "METR: Measuring AI ability to complete long tasks (2025-03-19)", url: "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" },
       { title: "METR et al.: Measuring AI Ability to Complete Long Software Tasks (arXiv 2503.14499)", url: "https://arxiv.org/abs/2503.14499" },
