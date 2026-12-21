@@ -452,7 +452,7 @@ deny contains msg if {
       { title: "Atlantis: repo-level atlantis.yaml", url: "https://www.runatlantis.io/docs/repo-level-atlantis-yaml" },
       { title: "HCP Terraform: UI and VCS-driven run workflow", url: "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/ui" },
       { title: "HCP Terraform: dynamic provider credentials", url: "https://developer.hashicorp.com/terraform/cloud-docs/dynamic-provider-credentials" },
-      { title: "HashiCorp HCSEC-2026-64: HCP Terraform suspended 9 Dec, restored 15 Dec 2026", url: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844" },
+      { title: "HashiCorp HCSEC-2026-64: HCP Terraform suspended 9 Dec, restored 15 Dec 2026", url: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-17-2026/78844" },
       { title: "HashiCorp status: HCP Terraform investigation complete, no platform compromise, customer API tokens misused (17 Dec 2026)", url: "https://status.hashicorp.com/incidents/01M9W3KK98B4ENHPNQQ8FFCM7A" },
       { title: "GitHub Actions: OIDC in AWS", url: "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws" },
       { title: "Sentinel: enforcement levels", url: "https://developer.hashicorp.com/sentinel/docs/concepts/enforcement-levels" },
