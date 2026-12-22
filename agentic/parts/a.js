@@ -148,8 +148,8 @@ export const CHAPTERS = [
       "Compaction doesn't cure fixation. Fork-and-Flush (Oct 2026) found agents stay stuck on a wrong idea despite periodic compaction, so long runs keep state in files and restart with a fresh context.",
       "Private runs build no team habits. DoorDash's first Slack integration opened a private channel per run; public threads are what built trust. Shopify's River refuses DMs.",
       "A 1M-token window is not a 1M-token budget. Uber's default config auto-compacts at 400K tokens even on 1M-context models, and quality drops as the window fills anyway.",
-      "Editing history now costs the model its reasoning. Both big APIs check the prefix: Claude Fable 5.2 (9 Nov 2026) returns 400 if earlier turns, tools or system prompts change before a later thinking block, and GPT-6.2 (17 Nov) \"drops reasoning items\" on prefix edits. Behind gateways that rewrite errors, Claude Code 2.1.334 (1 Dec) silently resends unknown 400/422s and retries without earlier thinking unless `CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE=1` is set. Test harnesses that compact, swap tools or sit behind a proxy.",
-      "Stale context is followed confidently. Amazon said in March 2026 that one of its recent retail incidents involved an engineer following AI advice inferred from an outdated internal wiki. Point rules at scripts, not facts that change.",
+      "Editing history now costs the model its reasoning. Both big APIs check the prefix: Claude Fable 5.2 (9 Nov 2026) and now Opus 5.6 and Sonnet 5.6 (21 Dec) return 400 by default if earlier turns, tools or system prompts change before a later thinking block, and GPT-6.2 (17 Nov) \"drops reasoning items\" on prefix edits. Behind gateways that rewrite errors, Claude Code 2.1.334 (1 Dec) silently resends unknown 400/422s and retries without earlier thinking unless `CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE=1` is set. Test harnesses that compact, swap tools or sit behind a proxy.",
+      "Agents follow stale docs and don't tell you. Amazon said in March 2026 that one of its recent retail incidents involved an engineer following AI advice inferred from an outdated internal wiki. In a study of three coding agents (arXiv, 20 Dec 2026), wrong docs changed behavior in 32.7% to 41.6% of the runs that still solved the task, and the agent recognized the conflict in at most 7.54% of affected runs. Passing tests won't show it. Point rules at scripts, not facts that change, and update docs in the same PR as the code.",
       "Anything a tool returns is untrusted input, and the MCP spec says to treat tool descriptions as untrusted too. Filter before the window: GitHub Copilot cloud agent never sees comments from users without write access, hidden characters or HTML comments.",
     ],
     quiz: [
@@ -165,6 +165,8 @@ export const CHAPTERS = [
     incidents: ["stack-overflow-2014-iptables-haproxy"],
     sources: [
       { title: "Fork-and-Flush (arXiv 2610.07447, 5 Oct 2026)", url: "https://arxiv.org/abs/2610.07447" },
+      { title: "Same Code, Different Behavior: code and documentation inconsistency in coding agents (arXiv, 20 Dec 2026)", url: "https://arxiv.org/abs/2612.33345" },
+      { title: "Claude docs: What's new in Claude Opus 5.6 (21 Dec 2026)", url: "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6" },
       { title: "AGENTS.md", url: "https://agents.md/" },
       { title: "Claude Platform release notes: Fable 5.2 prefix check (9 Nov 2026)", url: "https://platform.claude.com/docs/en/release-notes/overview" },
       { title: "OpenAI: GPT-6.2 migration guide, prefix edits (17 Nov 2026)", url: "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra" },
