@@ -400,7 +400,7 @@ export const CHAPTERS = [
     steps: [
       { text: "A platform team running hundreds of clusters should see trouble before any team files a ticket. Left: the fleet signals it owns, per cluster and zone. Right: one team's broken Pod, the worked example. Press Next." },
       { text: "Start with the project's own SLOs. Mutating API calls: p99 of 1 second or less per cluster-day. Stateless Pod startup: p99 of 5 seconds, not counting image pulls and init containers (`kubelet_pod_start_sli_duration_seconds`). They are the platform's promise to every team.", on: ["api", "start", "fleet"], flow: ["e-api", "e-start"] },
-      { text: "Admission webhooks sit on every write. `apiserver_admission_webhook_admission_duration_seconds` by webhook name finds the slow one, and `apiserver_admission_webhook_rejection_count` with `calling_webhook_error` finds one that is down. Either hits every team at once.", on: ["hook", "fleet"], flow: ["e-hook"] },
+      { text: "Admission webhooks sit on every write. `apiserver_admission_webhook_admission_duration_seconds` by webhook name finds the slow one, and `apiserver_admission_webhook_rejection_total` (`_count` before v1.38) with `calling_webhook_error` finds one that is down. Either hits every team at once.", on: ["hook", "fleet"], flow: ["e-hook"] },
       { text: "When the API server sheds load, `apiserver_flowcontrol_rejected_requests_total` by priority level and flow schema shows who is throttled. Find the noisy client before its retries make it worse.", on: ["apf", "fleet"], flow: ["e-apf"] },
       { text: "`scheduler_pending_pods` with `queue=\"unschedulable\"`, and `scheduler_unschedulable_pods` by plugin, count Pods no node fits. A rise in one namespace points at one team's requests; a rise everywhere points at capacity or the node autoscaler.", on: ["pend", "fleet"], flow: ["e-pend"] },
       { text: "`kubelet_evictions` by signal counts Pods pushed off nodes under memory or disk pressure, and `node_collector_unhealthy_nodes_in_zone` counts NotReady nodes. A jump confined to one zone points at the zone.", on: ["evict", "fleet"], flow: ["e-evict"] },
@@ -415,7 +415,7 @@ export const CHAPTERS = [
     gotchas: [
       "`kubectl logs` without `--previous` shows the current, freshly restarted container, which often hasn't logged the error yet.",
       "A Service name resolves in DNS even with no endpoints, so a working lookup doesn't prove there are backends.",
-      "Many of these metrics are ALPHA, including `kubelet_evictions` and the webhook rejection count, so names and labels can change between releases. Recheck the dashboards on the canary wave of every upgrade.",
+      "Many of these metrics are ALPHA, including `kubelet_evictions`, so names and labels can change between releases. Kubernetes 1.38 (Dec 2026) deprecated the webhook `rejection_count` for `rejection_total`. Recheck the dashboards on the canary wave of every upgrade.",
     ],
     agentic: [
       "This map is what diagnostic agents automate: K8sGPT runs analyzers over Pods, Services, events and more, and the EKS MCP Server (preview) has read-only tools such as `get_k8s_events` and `get_pod_logs` with `previous`. Confirm the context first, since an agent using your kubeconfig acts on whatever cluster it points to.",
@@ -430,6 +430,7 @@ export const CHAPTERS = [
     incidents: ["psf-2026-kubectl-wrong-context-scale-zero", "wikimedia-2020-sessionstore-oom", "preply-2020-kubernetes-dns-conntrack"],
     sources: [
       { title: "Kubernetes metrics reference", url: "https://kubernetes.io/docs/reference/instrumentation/metrics/" },
+      { title: "Kubernetes 1.38 changelog: webhook rejection metrics renamed (Dec 2026)", url: "https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.38.md" },
       { title: "Kubernetes scalability SLIs/SLOs", url: "https://github.com/kubernetes/community/blob/main/sig-scalability/slos/slos.md" },
       { title: "kube-state-metrics: Pod metrics", url: "https://github.com/kubernetes/kube-state-metrics/blob/main/docs/metrics/workload/pod-metrics.md" },
       { title: "Dynamic admission control", url: "https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/" },

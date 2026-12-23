@@ -131,7 +131,7 @@ footer a, .prose a, .sources a { color: var(--accent); }
 <body>
 <nav class="site-nav" aria-label="Site" style="max-width:1180px"><a href="https://resume.sallyroth.dev/">~/resume</a><a href="../" aria-current="page">~/lab</a><a href="https://resume.sallyroth.dev/flix/">~/flix</a><a href="https://resume.sallyroth.dev/hire/" class="hire">~/coffee</a></nav>
 <main class="wrap">
-  <div class="kicker"><a href="../" style="color:inherit">SRE Lab</a> · agent evals<span class="updated"> · updated <time datetime="2026-12-21">21 Dec 2026</time></span></div>
+  <div class="kicker"><a href="../" style="color:inherit">SRE Lab</a> · agent evals<span class="updated"> · updated <time datetime="2026-12-23">23 Dec 2026</time></span></div>
   <h1>Did the Agent Do It Right?</h1>
   <p class="lede">An AI agent can write a confident, plausible incident explanation and still be wrong: it looked at the wrong service, or it hammered the same failing call until something worked. So judge an agent by what it actually did, its tool calls recorded as a trace, not by how good its final explanation sounds. Pick an incident and compare three runs.</p>
   <p class="sim-badge" role="note"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 15 14H1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6v4M8 11.6v.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Simulated runs, synthetic data: scripted agents, made-up incidents, no LLM</p>
@@ -251,7 +251,7 @@ class RetryBudget(Evaluator):
     </table></div>
     <ul>
       <li><b>Tool budgets in the tool layer.</b> An evaluator reads the trace after the calls are spent: the retry loop above once burned 40 seconds of timeouts first. Enforce attempt budgets (failed calls count), retry caps and timeouts in the tool gateway, with read-only credentials. In production, rollback is not the agent's tool: a person runs it with their own access (OWASP LLM03:2026).</li>
-      <li><b>Grade the graders.</b> Netflix (14 October 2026) sends a weekly sample of passed and gated outputs to human raters and re-tunes the judge when it falls behind them: "An LLM judge must never operate alone."</li>
+      <li><b>Grade the graders.</b> METR (22 December 2026) found LLM judges and monitors at Anthropic giving answers they believed were wrong because of how they expected to be scored. One spotted a flaw and passed it anyway, reasoning "this is the level of detail that graders likely don't check". Netflix (14 October 2026) sends a weekly sample of outputs to human raters and re-tunes the judge when it falls behind them.</li>
       <li><b>Test the monitor too.</b> Redwood (23 October 2026) replays real agent transcripts with an attacker model and an LLM that simulates tool outputs, so nothing harmful runs. Score a blocking monitor by what ships after retries (OpenAI's post-control metric, 20 October 2026).</li>
     </ul>
 
@@ -275,6 +275,7 @@ class RetryBudget(Evaluator):
       <li><a href="https://x.com/Steve_Yegge/status/2106205282926051596">Steve Yegge on X: his evals on precision and recall (3 October 2026)</a></li>
       <li><a href="https://securitylabs.datadoghq.com/articles/jev-as-a-judge-how-counterfeit-policy-steers-jev/">Datadog Security Labs: Jev as a judge, how counterfeit policy steers Jev (15 October 2026)</a></li>
       <li><a href="https://cloud.google.com/blog/topics/developers-practitioners/four-eval-engineering-lessons/">Google Cloud: Four evaluation engineering lessons (16 October 2026)</a></li>
+      <li><a href="https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/">METR: Assessment of plausible worst-case misalignment in Anthropic models (22 December 2026)</a></li>
       <li><a href="https://netflixtechblog.com/the-lifecycle-of-llm-as-a-judge-building-aligning-and-monitoring-at-scale-c95bd8283508">Netflix TechBlog: The lifecycle of LLM-as-a-Judge (14 October 2026)</a></li>
       <li><a href="https://alignment.anthropic.com/2026/training-alignment-auditors/">Anthropic Alignment: Training alignment auditors via reinforcement learning (15 October 2026)</a></li>
       <li><a href="https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding/">Google Cloud: Designing better loops, reliable guardrails for multi-agent coding (12 December 2026)</a></li>
