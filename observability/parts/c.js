@@ -52,7 +52,7 @@ export const CHAPTERS = [
     gotchas: [
       "The conventions are still moving. OpenTelemetry's GenAI conventions are in Development, the first release was v0.1.0 (Nov 2026), and the `-dev` schema URL documented on 18 Dec isn't served yet. Agent and tool spans were renamed recently. Pin the release in the pipeline and map attributes in one place.",
       "Most capability numbers in this space come from vendors. Treat incident counts and accuracy claims from tool makers as claims, and measure agents against your own past incidents.",
-      "OBI fills gaps; it doesn't replace an SDK where you need business context. Check which of its conventions are stable before you build dashboards on them.",
+      "Read-only is not a boundary on an unpatched server. In Grafana, a user with only the Viewer role could crash the server and possibly run code on it (CVE-2026-142621, fixed 22 Dec 2026), through SQL expressions that are on by default since 13.1.0. Move to 13.4.1, 13.3.4, 13.2.9, 13.1.13, 13.0.16 or 12.4.18, or turn off the `sqlExpressions` toggle, before you hand agents Viewer tokens.",
     ],
     agentic: [
       "Design telemetry for a machine reader as well as a person: consistent attribute names, trace IDs on every log record, and links an agent can cite. Charity Majors (Mar 2026): \"agents are going to need precision tools.\"",
@@ -77,6 +77,8 @@ export const CHAPTERS = [
       { title: "Prometheus: feature flags (query-cost)", url: "https://prometheus.io/docs/prometheus/latest/feature_flags/" },
       { title: "Prometheus 3.16 configuration: query cost limits", url: "https://prometheus.io/docs/prometheus/3.16/configuration/configuration/" },
       { title: "Grafana Labs: six tools for agentic operations, incl. MCP server (27 Jul 2026)", url: "https://grafana.com/press/2026/07/27/grafana-labs-ships-six-tools-that-power-agentic-operations-from-planning-to-production/" },
+      { title: "Grafana: CVE-2026-142621, code execution through SQL expressions (22 Dec 2026)", url: "https://grafana.com/security/security-advisories/cve-2026-142621/" },
+      { title: "Grafana CHANGELOG: security releases of 22 Dec 2026", url: "https://raw.githubusercontent.com/grafana/grafana/main/CHANGELOG.md" },
       { title: "Honeycomb: observability for AI-powered software development (Mar 2026)", url: "https://honeycomb.io/blog/honeycomb-advances-observability-for-ai-powered-software-development" },
       { title: "Charity Majors: Have you heard ClickHouse is winning? (Jul 2026)", url: "https://charity.wtf/p/have-you-heard-clickhouse-is-winning" },
       { title: "Charity Majors: Your data is made powerful by context (Mar 2026)", url: "https://charity.wtf/p/your-data-is-made-powerful-by-context" },
