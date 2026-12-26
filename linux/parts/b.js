@@ -314,7 +314,7 @@ export const CHAPTERS = [
       "Kubernetes Pods talk to each other without NAT. CNI plugins typically masquerade only traffic leaving the Pod network, so a NAT rule that also catches Pod-to-Pod traffic breaks source IPs and NetworkPolicy.",
     ],
     agentic: [
-      "Where the agent ran decides what it saw. Claude Code's Linux and WSL2 sandbox runs commands in a separate network namespace with no direct route out, so `ip addr`, `ss` or `nstat` inside it describe the sandbox, and `Network is unreachable` or a name resolution failure can be the sandbox, not your network.",
+      "Where the agent ran decides what it saw. Claude Code's Linux and WSL2 sandbox blocks commands' direct network connections and sends them through a local proxy, so `ip addr`, `ss` or `nstat` inside it describe the sandbox, and `Network is unreachable` or a name resolution failure can be the sandbox, not your network.",
       "The same building blocks isolate agents: a namespace with no route out plus a proxy that checks hostnames against an allowlist cuts the exfiltration leg of the lethal trifecta. Knowing veth, routes and NAT lets you check what a sandbox can actually reach instead of trusting its config.",
       "`nsenter -t PID -n` needs root on the node, which also reaches every other Pod's namespace there. Keep that kind of access with a human or a narrowly scoped debug path; an agent with node root is the excessive-permission case OWASP lists under LLM03:2026 Excessive Agency.",
     ],
@@ -335,7 +335,7 @@ export const CHAPTERS = [
       { title: "Considerations for large clusters", url: "https://kubernetes.io/docs/setup/best-practices/cluster-large/" },
       { title: "Using sysctls in a Kubernetes cluster", url: "https://kubernetes.io/docs/tasks/administer-cluster/sysctl-cluster/" },
       { title: "Netfilter conntrack sysctl", url: "https://docs.kernel.org/networking/nf_conntrack-sysctl.html" },
-      { title: "Claude Code: Sandboxing", url: "https://code.claude.com/docs/en/sandboxing" },
+      { title: "Claude Code: Troubleshoot Bash sandboxing", url: "https://code.claude.com/docs/en/sandbox-troubleshooting" },
       { title: "Simon Willison: The lethal trifecta for AI agents", url: "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" },
       { title: "OWASP Top 10 for LLM Applications 2026 (LLM03:2026 Excessive Agency)", url: "https://genai.owasp.org/top-10-for-llm-applications-2026/" },
     ],

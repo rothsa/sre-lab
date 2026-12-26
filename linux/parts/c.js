@@ -167,7 +167,7 @@ export const CHAPTERS = [
       { title: "DNS for Services and Pods (ndots:5)", url: "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/" },
       { title: "dig (BIND 9 manual pages)", url: "https://bind9.readthedocs.io/en/stable/manpages.html" },
       { title: "Using NodeLocal DNSCache in Kubernetes clusters", url: "https://kubernetes.io/docs/tasks/administer-cluster/nodelocaldns/" },
-      { title: "Claude Code: Sandboxing", url: "https://code.claude.com/docs/en/sandboxing" },
+      { title: "Claude Code: Troubleshoot Bash sandboxing", url: "https://code.claude.com/docs/en/sandbox-troubleshooting" },
     ],
   },
 
