@@ -147,8 +147,8 @@ export const CHAPTERS = [
     gotchas: [
       "Compaction doesn't cure fixation. Fork-and-Flush (Oct 2026) found agents stay stuck on a wrong idea despite periodic compaction, so long runs keep state in files and restart with a fresh context.",
       "Private runs build no team habits. DoorDash's first Slack integration opened a private channel per run; public threads are what built trust. Shopify's River refuses DMs.",
-      "A 1M-token window is not a 1M-token budget. Uber's default config auto-compacts at 400K tokens even on 1M-context models, and quality drops as the window fills anyway.",
-      "Editing history now costs the model its reasoning. Both big APIs check the prefix: Claude Fable 5.2 (9 Nov 2026) and now Opus 5.6 and Sonnet 5.6 (21 Dec) return 400 by default if earlier turns, tools or system prompts change before a later thinking block, and GPT-6.2 (17 Nov) \"drops reasoning items\" on prefix edits. Behind gateways that rewrite errors, Claude Code 2.1.334 (1 Dec) silently resends unknown 400/422s and retries without earlier thinking unless `CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE=1` is set. Test harnesses that compact, swap tools or sit behind a proxy.",
+      "A 1M-token window is not a 1M-token budget. Since December 2026 Claude Code compacts most 1M models near 400K tokens by default, and quality drops as the window fills anyway.",
+      "Editing history now costs the model its reasoning. Both big APIs check it: Claude Fable 5.2 (9 Nov 2026) and Opus 5.6 and Sonnet 5.6 (21 Dec) return 400 by default if earlier turns, tools or system prompts change before a later thinking block, and GPT-6.2 and later (17 Nov) \"drops reasoning items\" on prefix edits. Behind gateways that rewrite errors, Claude Code 2.1.334 (1 Dec) silently resends unknown 400/422s and retries without earlier thinking unless `CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE=1` is set. Test harnesses that compact, swap tools or sit behind a proxy.",
       "Agents follow stale docs and don't tell you. Amazon said in March 2026 that one of its recent retail incidents involved an engineer following AI advice inferred from an outdated internal wiki. In a study of three coding agents (arXiv, 20 Dec 2026), wrong docs changed behavior in 32.7% to 41.6% of the runs that still solved the task, and the agent recognized the conflict in at most 7.54% of affected runs. Passing tests won't show it. Point rules at scripts, not facts that change, and update docs in the same PR as the code.",
       "Anything a tool returns is untrusted input, and the MCP spec says to treat tool descriptions as untrusted too. Filter before the window: GitHub Copilot cloud agent never sees comments from users without write access, hidden characters or HTML comments.",
     ],
@@ -183,7 +183,7 @@ export const CHAPTERS = [
       { title: "DoorDash: Delegating engineering work to cloud-based agents (Flux, 2026-08-11)", url: "https://careersatdoordash.com/blog/delegating-engineering-work-to-cloud-based-agents/" },
       { title: "Shopify: Under the River (2026-05-28)", url: "https://shopify.engineering/under-the-river" },
       { title: "Spotify: Context engineering for background coding agents, Honk part 2 (2025-11-24)", url: "https://engineering.atspotify.com/2025/11/context-engineering-background-coding-agents-part-2" },
-      { title: "Uber: Running a software factory efficiently (2026-08-27)", url: "https://www.uber.com/us/en/blog/efficient-software-factory/" },
+      { title: "Claude Code docs: model configuration, compaction near 400K (read 27 Dec 2026)", url: "https://code.claude.com/docs/en/model-config" },
       { title: "Uber: Designing MCP Gateway (2026-10-01)", url: "https://www.uber.com/us/en/blog/designing-mcp-gateway/" },
       { title: "Stripe: Minions part 2 (2026-02-19)", url: "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2" },
       { title: "Amazon: Correction on Amazon.com outages and AI (2026-03-11)", url: "https://www.aboutamazon.com/news/company-news/amazon-outage-ai-financial-times-correction" },
@@ -346,7 +346,7 @@ export const CHAPTERS = [
       "Parallel writers on coupled code are slower. Kieran Klaassen on three months of agent swarms: \"more agents didn't make me faster\". Claude Code's agent-teams docs: two teammates on one file overwrite each other.",
       "Parallelism multiplies spend: Bun's 11-day port ran about $165K at API prices; Anthropic's 16-agent compiler, just under $20K for about 2,000 sessions.",
       "Whether more agents beat one well-tuned agent is now split, and both sides measured it. Google (17 Dec 2026) found an optimized single agent matched or beat every multi-agent setup on the newest models, \"usually at lower cost (up to three times cheaper)\". The Agensh 1.5 team (16 Dec 2026) counts the number of agents as \"a new dimension of test-time scaling\". Either way coding has \"fewer truly parallelizable tasks than research\" (Anthropic), so benchmark one agent before you build a team.",
-      "Vendor traces are not your audit log or invoice. Claude API OpenTelemetry export (beta, Oct 2026) is at least once and best effort, so dedupe on trace and span ID. Claude Code before 2.1.349 (16 Dec) also dropped background and retried OTel events and double-counted retries in `cost_usd`; keep your own audit record.",
+      "Vendor traces are not your audit log or invoice. Claude API OpenTelemetry export (GA 16 Dec 2026) is at least once and best effort, so dedupe on trace and span ID. Claude Code before 2.1.349 (16 Dec) also dropped background and retried OTel events and double-counted retries in `cost_usd`; keep your own audit record.",
       "Never let workers rebase or merge: a rebase changes the SHA and voids the verdict. Landing is its own step: OpenAI's \"land\" skill waits for reviews and green CI, fixes flakes, then enters the merge queue.",
     ],
     quiz: [
@@ -390,7 +390,7 @@ export const CHAPTERS = [
       { title: "Anthropic: How we built our multi-agent research system (2025-06-13)", url: "https://www.anthropic.com/research/multi-agent-research-system" },
       { title: "Claude Code: Monitoring usage (OpenTelemetry)", url: "https://code.claude.com/docs/en/monitoring-usage" },
       { title: "Claude Code 2.1.349 release notes (16 Dec 2026: 64 concurrent subagents default, OTel api_request/cost_usd and metrics fixes)", url: "https://github.com/anthropics/claude-code/releases/tag/v2.1.349" },
-      { title: "Claude API: Use OpenTelemetry (beta, 2026-10-14)", url: "https://platform.claude.com/docs/en/manage-claude/opentelemetry/api" },
+      { title: "Claude API: Use OpenTelemetry (GA 2026-12-16)", url: "https://platform.claude.com/docs/en/manage-claude/opentelemetry/api" },
     ],
   },
 ];

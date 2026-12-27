@@ -53,7 +53,7 @@ export const CHAPTERS = [
     say30: "Each cluster has one HPA controller, one metrics-server and one node autoscaler serving every team, so I size them for the fleet: metrics-server grows per node, the HPA controller syncs 5 HPAs at a time by default, and Cluster Autoscaler is tested to 1000 nodes. Mechanically, metrics-server scrapes the kubelets; every 15 seconds the HPA computes desired replicas from usage as a percentage of requests and writes the scale. Scale-down waits out a 5-minute window. The VPA adjusts requests instead. Pods that don't fit go Pending, and Cluster Autoscaler or Karpenter adds nodes, sized from requests, not usage. The number I watch is how long Pods stay Pending before capacity arrives.",
     gotchas: [
       "No `requests`, no CPU-utilization scaling. If any container lacks the request, utilization isn't defined and the HPA takes no action for that metric.",
-      "Node autoscalers react to Pending Pods and decide from `requests`, not real usage. A node at 90% CPU but low requests won't trigger a scale-up.",
+      "Cheaper code can blind an HPA. When each request uses less CPU, every Pod takes on more traffic before the target trips, so recheck the metric and `minReplicas` after an optimization.",
       "Don't run the HPA and the VPA on the same metric (CPU or memory) for one workload; they fight. Splitting them, or HPA on custom metrics, is fine.",
       "Remove `spec.replicas` from the manifest once an HPA owns it, or every `kubectl apply` resets the count. Run `kubectl apply edit-last-applied` first, or the next apply drops it to 1 replica.",
     ],
@@ -317,7 +317,7 @@ export const CHAPTERS = [
     gotchas: [
       "PDBs only gate the Eviction API. `kubectl delete pod`, deleting a Deployment, or `drain --disable-eviction` bypass them.",
       "Uncordon doesn't rebalance. After a rolling node upgrade, the last node you drained is often nearly empty until Pods are rescheduled or redeployed.",
-      "Managed upgrades change more than the kubelet. Check release notes, removed labels and APIs, and cloud-side settings like security groups and IAM.",
+      "The API-removal gate misses tighter validation. IPv4 addresses with leading zeros are rejected by default since Kubernetes 1.36, and 1.38 (Dec 2026) removes the opt-out. Running Pods keep going, but a drained Pod whose template has one can't be recreated. Scan manifests before the wave, along with removed labels, security groups and IAM.",
     ],
     agentic: [
       "Agents do the inventory well: reading `apiserver_requested_deprecated_apis` for which deprecated APIs have been called, the audit log's `k8s.io/deprecated` annotations for who calls them, and drafting manifest fixes. Model knowledge about removed APIs can be stale, so the evidence is the API server's own metrics and the release notes, not the model's memory.",
@@ -333,6 +333,7 @@ export const CHAPTERS = [
     sources: [
       { title: "Releases", url: "https://kubernetes.io/releases/" },
       { title: "Kubernetes release cycle", url: "https://kubernetes.io/releases/release/" },
+      { title: "Kubernetes v1.38 release (16 Dec 2026)", url: "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/" },
       { title: "Version skew policy", url: "https://kubernetes.io/releases/version-skew-policy/" },
       { title: "Upgrading kubeadm clusters", url: "https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/" },
       { title: "Safely drain a node", url: "https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/" },

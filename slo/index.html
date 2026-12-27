@@ -105,7 +105,7 @@ footer a { color: var(--accent); }
 <div class="wrap">
   <main id="main">
   <header>
-    <div class="kicker"><a href="../" style="color:inherit">SRE Lab</a> · error budgets<span class="updated"> · updated <time datetime="2026-11-30">30 Nov 2026</time></span></div>
+    <div class="kicker"><a href="../" style="color:inherit">SRE Lab</a> · error budgets<span class="updated"> · updated <time datetime="2026-12-27">27 Dec 2026</time></span></div>
     <h1>SLO Burn Simulator</h1>
     <p class="lede">Pick an SLO and a burn rate. See how long the budget lasts, which multi-window burn-rate alerts fire and when, and the Prometheus rules to match. Then see what it takes to run SLOs across thousands of services.</p>
   </header>
@@ -178,7 +178,7 @@ footer a { color: var(--accent); }
   <section class="panel agentic" aria-labelledby="scale-h">
     <h2 id="scale-h">Running SLOs across thousands of services</h2>
     <ul>
-      <li><b>Tier first.</b> Give each service a tier and a default target per tier, so teams start from a number instead of a debate. Home Depot's SRE team proposed levels like this to product managers, with 99.9% &ldquo;adequate for the majority of nonselling systems.&rdquo;</li>
+      <li><b>Tier first.</b> Give each service a tier and a default target per tier, so teams start from a number instead of a debate, as Home Depot's SRE team proposed. The same tier can decide what to drop first in an overload: Discord tiers its endpoints and never sheds the top two tiers automatically (17 Dec 2026).</li>
       <li><b>Generate the rules.</b> The rules above cover one service. For thousands, keep each SLO as a short spec and generate the recording and alert rules from a template. Sloth does this for Prometheus, reads OpenSLO, and aims for one uniform way to create SLOs across services and teams.</li>
       <li><b>Count coverage.</b> Track the share of services in each tier that have an SLO with a working alert. Once Home Depot automated collection, it went from about 50 services reporting SLOs to 800. A working alert needs data: Prometheus says to export 0 for series you know may exist, so make that part of the instrumentation library, and alert separately when a service's request series goes missing.</li>
       <li><b>Audit the policy.</b> The Workbook's example policy halts changes other than P0 and security fixes while a service is out of budget, and requires a postmortem when one incident burns more than 20% of the budget in four weeks. Measure how often breaches actually led to both.</li>
@@ -188,6 +188,7 @@ footer a { color: var(--accent); }
     <h3>Sources</h3>
     <ul class="sources">
       <li><a href="https://sre.google/workbook/slo-engineering-case-studies/">Google SRE Workbook: SLO Engineering Case Studies (Home Depot)</a></li>
+      <li><a href="https://discord.com/blog/how-discord-sheds-the-right-traffic-when-things-go-wrong">Discord: How Discord sheds the right traffic (17 Dec 2026)</a></li>
       <li><a href="https://sre.google/workbook/error-budget-policy/">Google SRE Workbook: Example Error Budget Policy</a></li>
       <li><a href="https://github.com/slok/sloth">Sloth: Prometheus SLO generator</a></li>
       <li><a href="https://prometheus.io/docs/practices/instrumentation/#avoid-missing-metrics">Prometheus: Instrumentation, avoid missing metrics</a></li>

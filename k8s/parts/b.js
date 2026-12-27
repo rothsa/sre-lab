@@ -291,7 +291,7 @@ export const CHAPTERS = [
       { text: "The controller terminates TLS on port 443 with the `kubernetes.io/tls` Secret the Ingress names, picked by SNI. Traffic onward is plain HTTP unless you set up more.", on: ["client", "lb", "ctrl", "secret"], flow: ["e-c", "e-lb"] },
       { text: "It matches `Host` and path. The longest matching path wins and `Exact` beats `Prefix` on a tie, so `/api` goes to `api` and the rest to `web`. Most controllers proxy straight to Pod IPs from EndpointSlices.", on: ["ctrl", "svcWeb", "svcApi", "podsWeb", "podsApi"], flow: ["e-web", "e-api", "e-web2", "e-api2"] },
       { text: "The controller watches every Ingress, Service and TLS Secret it serves, and addon defaults suit small or medium clusters. At scale it gets OOM-killed or throttled, so raise its limits and split load across several IngressClasses or Gateways.", on: ["ctrl", "api"], flow: ["e-watch"] },
-      { text: "Ingress is HTTP-only, frozen, and leans on controller-specific annotations. The project recommends Gateway API, and the community `ingress-nginx` controller was retired in March 2026. Run the move as a fleet program and track Ingress objects left per cluster down to zero.", on: ["ing", "ctrl"] },
+      { text: "Ingress is HTTP-only, frozen, and leans on controller-specific annotations. The project recommends Gateway API, and `ingress-nginx` was retired in March 2026, so its CVEs go unfixed. Run the move as a fleet program and track Ingress objects left per cluster down to zero.", on: ["ing", "ctrl"] },
       { text: "Gateway API splits the config by role. A GatewayClass from the infrastructure provider names the controller that implements it, through `controllerName`.", on: ["gc", "ctrl"] },
       { text: "The platform team owns the Gateway: listeners with port, protocol, hostname and TLS. A listener accepts routes only from its own namespace by default; `allowedRoutes` with a namespace `Selector` opens it to chosen teams.", on: ["gw", "gc"], flow: ["e-class"] },
       { text: "App teams own HTTPRoutes that attach with `parentRefs` and send traffic with `backendRefs`, and RBAC gives each role write access to only its own kinds. The controller writes each route's status per parent; routes not `Accepted` are the fleet's misconfiguration count.", on: ["route", "gw", "svcApi", "podsApi"], flow: ["e-parent", "e-backend", "e-api2"] },
@@ -317,6 +317,7 @@ export const CHAPTERS = [
     incidents: [],
     sources: [
       { title: "Ingress", url: "https://kubernetes.io/docs/concepts/services-networking/ingress/" },
+      { title: "CVE-2026-116472: no fix, ingress-nginx maintenance ended (5 Nov 2026)", url: "https://github.com/kubernetes/kubernetes/issues/143852" },
       { title: "Gateway API", url: "https://kubernetes.io/docs/concepts/services-networking/gateway/" },
       { title: "Gateway API: API overview", url: "https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/" },
       { title: "Gateway API: roles and personas", url: "https://gateway-api.sigs.k8s.io/docs/concepts/roles-and-personas/" },
