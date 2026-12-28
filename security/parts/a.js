@@ -195,7 +195,7 @@ export const CHAPTERS = [
       { text: "Default access to prod is read-only. Writes need a just-in-time request with a task, an approval and an expiry, and each grant becomes audit evidence.", on: ["idp", "jit", "accts"], flow: ["e-jit", "e-jit-acct"] },
       { text: "Workloads federate too. CI systems and clusters sign OIDC tokens, and the cloud trades them for short-lived credentials. AWS STS, Google workload identity federation and Entra workload identity federation all work this way.", on: ["ci", "oidc", "sts", "accts"], flow: ["e-ci", "e-oidc-sts", "e-sts-acct"] },
       { text: "The same works across clouds. Google federates from AWS, Entra, GitHub, Kubernetes and any OIDC or SAML provider. Entra trusts GitHub, Kubernetes, Google, AWS and SPIFFE workloads.", on: ["ext", "sts"], flow: ["e-ext"] },
-      { text: "The program metric is long-lived keys left, going to zero, each with an owner and a removal date. Google blocks service account key creation by default only in orgs created on or after 3 May 2024. Older orgs enforce it themselves, after an inventory finds the pipelines still using keys.", on: ["inv", "ext", "ci"] },
+      { text: "The program metric is long-lived keys left, going to zero, each with an owner and a removal date. Defaults cover only new things: Google blocks new service account keys in orgs created since 3 May 2024; GitHub Apps and OAuth apps registered from 5 Jan 2027 get only expiring user tokens. Fix older ones.", on: ["inv", "ext", "ci"] },
       { text: "Root users count too. With centralized root access, AWS lets you delete root passwords and keys in member accounts, and new ones start without them.", on: ["accts", "inv"] },
       { text: "Break-glass covers the day the IdP fails. Roles are built ahead of time in a dedicated account with no IdP dependency. Every use pages security and links to an incident, the credentials rotate afterwards, and game days prove it still works.", on: ["bg", "accts", "alert"], flow: ["e-bg", "e-bg-alert"] },
     ],
@@ -223,6 +223,7 @@ export const CHAPTERS = [
       { title: "Security best practices in IAM", url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html" },
       { title: "AWS IAM: Revoke IAM role temporary security credentials", url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html" },
       { title: "GitHub: OpenID Connect reference", url: "https://docs.github.com/en/actions/reference/security/oidc" },
+      { title: "GitHub Changelog: new GitHub Apps and OAuth apps require expiring user tokens (4 Dec 2026)", url: "https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/" },
       { title: "Temporary elevated access (IAM Identity Center)", url: "https://docs.aws.amazon.com/singlesignon/latest/userguide/temporary-elevated-access.html" },
       { title: "SEC03-BP03 Establish emergency access process", url: "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_permissions_emergency_process.html" },
       { title: "AWS account root user: centrally manage root access", url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html" },
@@ -306,7 +307,7 @@ export const CHAPTERS = [
       { title: "Anthropic: Joint statement on transition to post-quantum cryptography, from Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle (2 Dec 2026; Meta added 3 Dec)", url: "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" },
       { title: "Anthropic and OpenAI: Joint statement on recent advances in cryptography (5 Dec 2026)", url: "https://www.anthropic.com/news/joint-statement-cryptography" },
       { title: "Google Chrome Security Team: Keeping HTTPS connections safe in Chrome (3 Dec 2026)", url: "https://blog.google/security/keeping-https-connections-safe-in-chrome/" },
-      { title: "Ivanti Cloud status: ITSM service suspended to contain a security incident (updated 26 Dec 2026)", url: "https://status.ivanticloud.com/incidents/7s1snlgcr914" },
+      { title: "Ivanti Cloud status: ITSM service suspended to contain a security incident (updated 28 Dec 2026)", url: "https://status.ivanticloud.com/incidents/zjskqxlv6tcq" },
       { title: "Microsoft: Storm-3429 targets Ivanti integration credentials (22 Dec 2026)", url: "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/" },
       { title: "NebuSec: ScyllaDB security incident report (22 Dec 2026)", url: "https://nebusec.ai/research/scylladb-security-incident/" },
       { title: "ZeroTier status: security incident, recreate networks and reset MFA (25 Dec 2026, updated 27 Dec)", url: "https://status.zerotier.com/posts/details/PEAUZTB" },
@@ -319,8 +320,6 @@ export const CHAPTERS = [
       { title: "OpenRouter: Data Processing Incidents on Inference Providers (22 Nov 2026)", url: "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/" },
       { title: "Vercel: Introducing Audited ZDR on AI Gateway (23 Nov 2026)", url: "https://vercel.com/blog/introducing-audited-zdr-on-ai-gateway" },
       { title: "AWS Threat Intelligence: cybercrime campaigns run with ARTEX AI agents (13 Nov 2026)", url: "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/" },
-      { title: "Claude Platform release notes: IP allowlisting (5 Nov 2026)", url: "https://platform.claude.com/docs/en/release-notes/overview#ip-allowlisting" },
-      { title: "OpenAI: Daybreak guide, IP allowlisting for GPT-6-Cyber (Nov 2026)", url: "https://developers.openai.com/api/docs/guides/daybreak" },
       { title: "Lupovis: A second Vite backdoor: _sw_rpc hides an RPC endpoint inside dev servers and steals Claude Code, Codex and Antigravity logins (13 Dec 2026)", url: "https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity" },
       { title: "GitGuardian: State of Secrets Sprawl 2025", url: "https://www.gitguardian.com/state-of-secrets-sprawl-report-2025" },
       { title: "GitHub: About push protection", url: "https://docs.github.com/en/code-security/concepts/secret-security/push-protection" },
@@ -392,7 +391,7 @@ steps:
   - uses: actions/attest-build-provenance@<full-commit-sha>
     with:
       subject-path: dist/app.tar.gz` },
-      { lang: "bash", label: "Verify before deploy", src: `gh attestation verify dist/app.tar.gz --owner my-org` },
+      { lang: "bash", label: "Verify before deploy", src: `gh attestation verify dist/app.tar.gz --repo my-org/app` },
     ],
     codeNote: "Replace the placeholders with real 40-character SHAs. Org policy can make the workflow fail if anyone uses a tag instead.",
     quiz: [

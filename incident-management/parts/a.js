@@ -222,7 +222,7 @@ export const CHAPTERS = [
     say30: "With many incidents open at once, declaring costs one command: tooling opens the channel, the doc and the roles. Responders get their own channel and watchers read an updates channel. Most incidents stay with the owning team. Major or cross-team ones get an IC from a trained pool on its own schedule, and the IC runs the incident, executives included. Big incidents split into workstreams with leads who report to the IC. When one dependency fails and five teams declare, we link them under a parent. And I watch the pool: concurrent majors need separate ICs, long ones rotate, and if the same few take every major, we train more.",
     gotchas: [
       "The most senior engineer often makes a poor IC because they want to debug. Being IC is a trained skill, so the pool is chosen by training, not rank.",
-      "One IC running two majors at once is a common failure that nobody notices until a handoff is missed. The schedule needs a second IC and a rule for when to call them.",
+      "A vendor's outage is your incident. While HCP Terraform was suspended (9 to 15 Dec 2026), DNSimple couldn't change its infrastructure through its normal workflow or get its state files out. Keep a copy elsewhere.",
     ],
     agentic: [
       "incident.io's investigations read the channel, call transcripts and connected sources, and check whether third-party dependencies are having an outage. That helps spot that three open incidents share one cause. The IC still decides to merge them.",
@@ -241,6 +241,8 @@ export const CHAPTERS = [
       { title: "PagerDuty Incident Response: Complex incidents", url: "https://docs.pagerduty.com/ops-guides/incident-response-guide/complex-incidents" },
       WB_IR,
       SRE_MI,
+      { title: "DNSimple: moving from HCP Terraform to OpenTofu (18 Dec 2026)", url: "https://blog.dnsimple.com/2026/12/hcp-terraform-to-opentofu-migration/" },
+      { title: "Brent Chapman: Vendor outages (15 Dec 2026)", url: "https://greatcircle.com/blog/2026/12/15/vendor-outages/" },
       { title: "Chen et al.: Identifying Linked Incidents in Large-Scale Online Service Systems (FSE 2020)", url: "https://www.microsoft.com/en-us/research/publication/identifying-linked-incidents-in-large-scale-online-service-systems/" },
       IIO_SEEN,
       G_AI,

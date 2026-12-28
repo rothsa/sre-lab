@@ -426,7 +426,7 @@ deny contains msg if {
       "Apply the saved plan; `terraform apply` without it makes a fresh plan that can differ from review.",
       "Atlantis applies before merge, so `main` can diverge from live infra if a PR is abandoned. `undiverged` and `mergeable` reduce this.",
       "Policies on raw `.tf` files miss plan-time values like module outputs and variables. Check the plan JSON too.",
-      "A hosted apply platform is both a single point of failure and a credential vault. HashiCorp suspended HCP Terraform on 9 Dec 2026 as a precaution after a CI breach and misuse of some customers' API tokens, and restored it on 15 Dec with auto-apply turned off on every workspace. On 17 Dec it found no platform compromise. Turning it back on is now each customer's decision. Prefer short-lived OIDC over static keys and rehearse running emergency plans without the hosted service.",
+      "Hosted IaC services can go dark for days. HashiCorp suspended HCP Terraform from 9 to 15 Dec 2026 as a precaution after a CI breach, and brought it back with auto-apply off on every workspace. Ansible Galaxy went down on 26 Dec and was still down on 28 Dec with no ETA. Keep state, modules and collections where a vendor's outage can't reach them, prefer short-lived OIDC over static keys, and rehearse an emergency apply without the service.",
       "One org-wide change fail rate hides the few roots that fail most.",
     ],
     agentic: [
@@ -441,6 +441,7 @@ deny contains msg if {
     ],
     incidents: ["rust-lang-2023-crates-dns-terraform", "circleci-2025-manual-waf-rule-outage"],
     sources: [
+      { title: "Ansible forum: Galaxy is down (26 Dec 2026)", url: "https://forum.ansible.com/t/47041" },
       { title: "Terraform: running Terraform in automation", url: "https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform" },
       { title: "Terraform: plan command", url: "https://developer.hashicorp.com/terraform/cli/commands/plan" },
       { title: "Terraform: apply command", url: "https://developer.hashicorp.com/terraform/cli/commands/apply" },

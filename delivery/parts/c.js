@@ -157,7 +157,7 @@ export const CHAPTERS = [
       { title: "Will Larson: Shipping 100+ PRs to production in a week (22 Nov 2026)", url: "https://lethain.com/passing-100-prs-in-a-week/" },
       { title: "Intercom: AI is approving our pull requests. Here's how we made it safe (21 Apr 2026)", url: "https://www.intercom.com/blog/ai-is-approving-our-pull-requests-heres-how-we-made-it-safe" },
       { title: "Sourcegraph: Keeping code moving with clearer review expectations (10 Nov 2026)", url: "https://sourcegraph.com/blog/what-we-learned-building-a-pr-approval-bot" },
-      { title: "Fin (Intercom): How eight people hold the bar for 1.4 million lines of AI-written code (9 Jul 2026)", url: "https://ideas.fin.ai/p/how-eight-people-hold-the-bar-for" },
+      { title: "Fin (Intercom): How eight people hold the bar for 200+ builders (9 Jul 2026)", url: "https://ideas.fin.ai/p/how-eight-people-hold-the-bar-for" },
       { title: "Fin: From AI code review to PR approval at Fin (3 Dec 2026)", url: "https://ideas.fin.ai/p/from-ai-code-review-to-pr-approval" },
       { title: "Anthropic: Redesigning source control at Anthropic (13 Oct 2026)", url: "https://www.anthropic.com/research/redesigning-source-control" },
       { title: "John Allspaw: There is more to code review than automatable detection (24 Aug 2026)", url: "https://www.adaptivecapacitylabs.com/2026/08/24/there-is-more-to-code-review-than-automatable-detection/" },

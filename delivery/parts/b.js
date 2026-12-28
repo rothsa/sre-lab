@@ -45,7 +45,7 @@ export const CHAPTERS = [
       { text: "One service's flag path at the top, the governance around all flags at the bottom. With thousands of flags, the risk moves from one bad flip to the flag system as a whole. Press Next." },
       { text: "Code ships dark behind a flag that is off. A server-side SDK pulls the full ruleset into memory and gets changes over a stream, so each `evaluate()` call is local.", on: ["eng", "pipe", "code", "oldp", "fsvc", "sdk"], flow: ["e-deploy", "e-ship", "e-stream", "e-eval"] },
       { text: "Release is a rule change: internal users, then 1%, 10%, 100%. A kill switch is the same path back and takes seconds. That speed is also the blast radius. One flip reaches every region at once.", on: ["console", "fsvc", "sdk", "code", "newp", "users"], flow: ["e-rule", "e-stream", "e-on", "e-new-u"] },
-      { text: "So ops and permission flag changes roll out by percentage or region, with approval. Google Cloud's 2025 Spot VM incident spread because rollout safety checks were not enforced. Each tier-1 service keeps a tested kill switch with a documented safe state.", on: ["console", "fsvc"], flow: ["e-rule"] },
+      { text: "So ops and permission flag changes roll out by percentage or region, with approval. Count the opt-outs: at Grab, owners turned the config canary off for about 92% of eligible changes (Dec 2026). Each tier-1 service keeps a tested kill switch with a documented safe state.", on: ["console", "fsvc"], flow: ["e-rule"] },
       { text: "The flag service is tier 0. Almost every service reads it at startup. Give it an SLO, an on-call, and SDKs that reconnect with backoff and jitter. In game days, block it and count the services that still start cleanly.", on: ["fsvc", "sdk"] },
       { text: "Keep last-known rules close to services. A relay proxy gives servers a local stream instead of many outbound connections. Add a store that new instances can read, so a cold start during a vendor outage still gets real rules.", on: ["fsvc", "relay", "sdk"], flow: ["e-relay", "e-relay2"] },
       { text: "Make the default in code the safe path. The OpenFeature spec returns the caller's default on any error. A release flag whose default is `true` turns a vendor outage into a release, so lint for it.", on: ["code", "sdk", "oldp"], flow: ["e-off"] },
@@ -75,6 +75,7 @@ export const CHAPTERS = [
     ],
     incidents: ["launchdarkly-2025-aws-flag-delivery", "render-2025-feature-flag-404s", "knightcapital-2012-power-peg-deploy", "google-cloud-2025-spot-vm-feature-flag"],
     sources: [
+      { title: "Grab: Shrinking the blast radius of bad config changes (23 Dec 2026)", url: "https://engineering.grab.com/canary-rollout" },
       { title: "Feature Toggles (aka Feature Flags), Pete Hodgson", url: "https://martinfowler.com/articles/feature-toggles.html" },
       { title: "OpenFeature: introduction", url: "https://openfeature.dev/docs/reference/intro" },
       { title: "OpenFeature specification: flag evaluation", url: "https://openfeature.dev/specification/sections/flag-evaluation" },

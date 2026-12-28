@@ -225,7 +225,7 @@ export const CHAPTERS = [
       "A CRD without a controller does nothing. The objects are stored and validated, but no Pods appear.",
       "A stuck Terminating object usually has a finalizer whose controller is gone or failing. Removing the finalizer by hand skips its cleanup, so understand it first.",
       "Operators need RBAC like any client: their ServiceAccount must be allowed to manage the custom resource, its `/status`, and every kind they create.",
-      "Treat the right to create or update CRDs as control-plane access. CVE-2026-124275 (8 Dec 2026) let such a user run code as kube-apiserver through a printer column using JSONPath `range`; it is fixed in 1.37.4, 1.36.8 and 1.35.12, and an admission policy rejecting `range` in printer columns covers the gap until you upgrade.",
+      "Write access could reach the control plane before 1.37.4, 1.36.8 and 1.35.12 (8 Dec 2026). Writing a CRD and reading its objects could run code as kube-apiserver (CVE-2026-124275). Creating objects and controlling a Service, Pod or Node could leak a token that reads every Secret (CVE-2026-126533). Until you upgrade, use admission policies: reject `range` in CRD printer columns, and use the two in the second advisory.",
     ],
     agentic: [
       "Operators are Kubernetes' model for trustworthy automation: a narrow CRD, deterministic reconcile code you can test, and progress in `status`. LLM agents lack the determinism, so give them the rest of the discipline: scoped RBAC, visible status, and no right to strip finalizers.",
@@ -242,6 +242,7 @@ export const CHAPTERS = [
       { title: "Operator pattern", url: "https://kubernetes.io/docs/concepts/extend-kubernetes/operator/" },
       { title: "Custom resources", url: "https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/" },
       { title: "Kubernetes CVE-2026-124275: kube-apiserver remote code execution via data race (8 Dec 2026)", url: "https://github.com/kubernetes/kubernetes/issues/144789" },
+      { title: "Kubernetes CVE-2026-126533: crafted owner references can disclose the garbage collector's token (8 Dec 2026)", url: "https://github.com/kubernetes/kubernetes/issues/144790" },
       { title: "Extend the Kubernetes API with CustomResourceDefinitions", url: "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/" },
       { title: "Controllers", url: "https://kubernetes.io/docs/concepts/architecture/controller/" },
       { title: "Finalizers", url: "https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/" },

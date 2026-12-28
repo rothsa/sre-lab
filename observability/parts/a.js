@@ -150,7 +150,7 @@ export const CHAPTERS = [
       { text: "The pipeline team carries the pager on those SLOs. Give product teams a pipeline status panel, and count incidents where a product team spotted missing data before the pipeline team did.", on: ["slo", "oncall"], flow: ["e-oncall"] },
       { text: "OpAMP (beta) lets a server push config, track agent versions and health, and roll out upgrades instead of blind deploys across thousands of nodes. Track the share on current config and supported versions.", on: ["opamp", "agent"], flow: ["e-opamp"] },
     ],
-    say30: "Apps send OTLP to a node agent, then to separate gateway Deployments per signal so log or trace floods cannot starve alerting metrics. Each pipeline runs receivers, ordered processors (`memory_limiter`, enrichment, redaction, batching) and exporters, with trace-ID routing before tail sampling. Use `file_storage` queues for short outages or Kafka / S3-backed buffers for multi-hour outages and warehouse fan-out, keeping alerting metrics on an isolated low-latency path. I run it tier-0 with pipeline SLOs (sent vs accepted, refusals, enqueue failures), a paged owner, scale-out at 60 to 70% queue use, and fleet config via OpAMP or GitOps.",
+    say30: "Apps send OTLP to a node agent, then to separate gateway Deployments per signal so log or trace floods cannot starve alerting metrics. Each pipeline runs receivers, ordered processors (`memory_limiter`, enrichment, redaction) and exporters that batch, with trace-ID routing before tail sampling. Use `file_storage` queues for short outages or Kafka / S3-backed buffers for multi-hour outages and warehouse fan-out, keeping alerting metrics on an isolated low-latency path. I run it tier-0 with pipeline SLOs (sent vs accepted, refusals, enqueue failures), a paged owner, scale-out at 60 to 70% queue use, and fleet config via OpAMP or GitOps.",
     gotchas: [
       "`batch` as a processor, as drawn here, is on its way out: deprecated on 11 Nov 2026, with batching moving into each exporter's `sending_queue` (default in most exporters from v0.171.0, planned February 2027) and the processor removed in v0.177.0 (planned May 2027). Fleet configs must drop `batch` before then. The queue then sits before batching, so the same `queue_size` holds less; resize it.",
       "Processor order is the order you list them. While `batch` remains, `memory_limiter` after it can't protect the buffer and `k8sattributes` after it loses its context.",
@@ -183,14 +183,16 @@ processors:
   attributes:
     actions:
       - { key: user.email, action: delete }
-  batch: {}
 exporters:
   otlp_grpc/vendor:
     endpoint: vendor.example.com:4317
+    sending_queue: { batch: { enabled: true } }
   load_balancing:
     routing_key: traceID
     protocol:
-      otlp: { tls: { insecure: true } }
+      otlp:
+        tls: { insecure: true }
+        sending_queue: { batch: { enabled: true } }
     resolver:
       dns: { hostname: samplers-headless }
 service:
@@ -198,7 +200,7 @@ service:
     traces:
       receivers: [otlp]
       processors: [memory_limiter, k8s_attributes,
-                   attributes, batch]
+                   attributes]
       exporters: [otlp_grpc/vendor, load_balancing]` },
       { lang: "promql", label: "Pipeline SLIs", src: `# share of accepted spans that were exported
   sum(rate(otelcol_exporter_sent_spans[5m]))
@@ -214,7 +216,7 @@ max by (exporter) (
   otelcol_exporter_queue_size
   / otelcol_exporter_queue_capacity)` },
     ],
-    codeNote: "A sketch, not a drop-in config. The gateway's `k8s_attributes` matches on the `k8s.pod.ip` that agents add in `passthrough` mode; without it every span looks like it came from the agent. `batch` is deprecated (Nov 2026); its replacement is `sending_queue: { batch: { enabled: true } }` on each exporter. Recent Collector releases renamed the `otlp` exporter to `otlp_grpc`, `k8sattributes` to `k8s_attributes` and `loadbalancing` to `load_balancing`; the old names still work as deprecated aliases. With two exporters, sent counts each copy, so compare per exporter in practice. Prometheus-scraped names may carry a `_total` suffix.",
+    codeNote: "A sketch, not a drop-in config. The gateway's `k8s_attributes` matches on the `k8s.pod.ip` that agents add in `passthrough` mode; without it every span looks like it came from the agent. Batching sits in each exporter's `sending_queue`, because the `batch` processor is deprecated (Nov 2026). Recent Collector releases renamed the `otlp` exporter to `otlp_grpc`, `k8sattributes` to `k8s_attributes` and `loadbalancing` to `load_balancing`; the old names still work as deprecated aliases. With two exporters, sent counts each copy, so compare per exporter in practice. Prometheus-scraped names may carry a `_total` suffix.",
     incidents: ["stackdriver-2013-cassandra-queue-coupling", "honeycomb-2019-ingest-memory-leak", "railway-2023-metrics-agent-cpu-softlock"],
     sources: [
       { title: "OpenTelemetry Collector: Internal telemetry", url: "https://opentelemetry.io/docs/collector/internal-telemetry/" },

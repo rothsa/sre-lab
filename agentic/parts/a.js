@@ -140,7 +140,7 @@ export const CHAPTERS = [
       { text: "Usually the agent greps and reads what it needs. Without code search in 2025, Spotify's Honk carried context in the prompt: end state, examples, a verifiable goal, and one change per prompt, since combined changes exhaust context.", on: ["repo", "ctx"], flow: ["e-repo"] },
       { text: "Subagents do bulky reading in their own window and hand back a summary, pstack's guard-the-context-window principle. Their descriptions load at start too: Claude Code warns past 15,000 tokens of them.", on: ["subagent", "ctx"], flow: ["e-sub"] },
       { text: "Every turn rereads the whole window, and a median River session makes 50 tool calls. Near the limit Claude Code compacts the conversation into a summary, so detailed early instructions may not survive. Persistent rules belong in files that reload.", on: ["ctx", "model", "compact"], flow: ["e-model", "e-compact"] },
-      { text: "Rules that must hold every time should not be text: Nubank counts a prompt rule like \"ask before running\" as advice, not authorization. Hooks, lint and CI are deterministic; pstack calls this encoding lessons in structure.", on: ["hooks", "model"], flow: ["e-hooks"] },
+      { text: "Rules that must hold every time should not be text: Nubank counts a prompt rule like \"ask before running\" as advice, not authorization. Hooks, lint and CI are deterministic. In an Expedia pilot, 80% of 308 fixes to an agent changed only code (Dec 2026).", on: ["hooks", "model"], flow: ["e-hooks"] },
       { text: "Close the loop across the fleet. River answers only in public Slack, so Shopify mines those transcripts to tune its skills, prompts and defaults.", on: ["team", "skills", "ctx"] },
     ],
     say30: "Across hundreds of repos I run context as a platform budget with three tiers. Always-on: org rules from one managed place, plus a short AGENTS.md per repo with its own commands. On demand: skills shipped as versioned, reviewed plugins, and MCP tools behind a gateway that gives each run a curated subset. Isolated: subagents that return summaries. Compaction drops early instructions, so anything that must always hold becomes a hook or CI check. Then I mine real transcripts, as Shopify does, to tune the defaults.",
@@ -189,7 +189,7 @@ export const CHAPTERS = [
       { title: "Amazon: Correction on Amazon.com outages and AI (2026-03-11)", url: "https://www.aboutamazon.com/news/company-news/amazon-outage-ai-financial-times-correction" },
       { title: "Nubank: When AI skills become supply-chain dependencies (2026-09-02)", url: "https://building.nu.com/when-ai-skills-become-supply-chain-dependencies-2/" },
       { title: "GitHub Docs: Copilot cloud agent risks and mitigations", url: "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations" },
-      { title: "AWS: Security bulletin AWS-2025-015 (Amazon Q extension 1.84.0, 2025-07-23)", url: "https://aws.amazon.com/security/security-bulletins/AWS-2025-015/" },
+      { title: "Expedia: Deterministic by Design, a production travel agent (arXiv, 24 Dec 2026)", url: "https://arxiv.org/abs/2612.40356" },
     ],
   },
   {
