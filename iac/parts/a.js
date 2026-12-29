@@ -189,7 +189,7 @@ terraform {
       "A root constraint like `~> 2.3` silently picks up 2.4.0 on the next `init -upgrade` or fresh checkout.",
       "Deleting a module call that holds its own `provider` block also deletes the provider config Terraform needs to destroy that module's resources.",
       "Renaming resources inside a module is a breaking change for every caller unless the release adds `moved` blocks (see Terraform, Five Years On).",
-      "`init` is a trust boundary for remote modules, not just a download. Before OpenTofu 1.12.14 and 1.13.12 (17 Dec 2026, GHSA-6v8p-grxf-g7q5), a remote module could call `file()` in an early-evaluated child `source` to exfiltrate local files during `tofu init`. Run 1.12.15 or 1.13.13, which also resolve GHSA-3mc8-9hxh-qf8w (22 Dec). Mirror third-party modules internally, or pin Git commit SHAs or OCI digests.",
+      "`init` is a trust boundary for remote modules, not just a download. In OpenTofu 1.8 and later, a remote module could use an early-evaluated child `source` to exfiltrate local files during `tofu init`. The first two fixes in December could be bypassed, so run 1.12.16 or 1.13.14 (28 Dec 2026, GHSA-9jm2-7fph-28cr). Mirror third-party modules internally, or pin Git commit SHAs or OCI digests.",
     ],
     agentic: [
       "Agents can write the whole upgrade across hundreds of consumer repos: the version bump, `moved` blocks and renamed inputs. A human still reads the consumer's plan. The new failure is a plan made empty by the wrong means, such as an added `ignore_changes` or a loosened pin, so auto-merge on an empty plan should also require that only the `version` line changed.",
@@ -218,7 +218,7 @@ terraform {
       { title: "DORA: impact of generative AI in software development", url: "https://dora.dev/ai/gen-ai-report/report/" },
       { title: "Google Cloud: announcing the 2025 DORA report", url: "https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report" },
       { title: "OpenTofu advisory GHSA-6v8p-grxf-g7q5: remote modules reading arbitrary local files during tofu init (17 Dec 2026)", url: "https://github.com/opentofu/opentofu/security/advisories/GHSA-6v8p-grxf-g7q5" },
-      { title: "OpenTofu 1.13 changelog: 1.13.13 security fix (Dec 2026)", url: "https://github.com/opentofu/opentofu/blob/v1.13/CHANGELOG.md" },
+      { title: "OpenTofu advisory GHSA-9jm2-7fph-28cr: bypass of the earlier fixes (28 Dec 2026)", url: "https://github.com/opentofu/opentofu/security/advisories/GHSA-9jm2-7fph-28cr" },
     ],
   },
   {
@@ -426,7 +426,7 @@ deny contains msg if {
       "Apply the saved plan; `terraform apply` without it makes a fresh plan that can differ from review.",
       "Atlantis applies before merge, so `main` can diverge from live infra if a PR is abandoned. `undiverged` and `mergeable` reduce this.",
       "Policies on raw `.tf` files miss plan-time values like module outputs and variables. Check the plan JSON too.",
-      "Hosted IaC services can go dark for days. HashiCorp suspended HCP Terraform from 9 to 15 Dec 2026 as a precaution after a CI breach, and brought it back with auto-apply off on every workspace. Ansible Galaxy went down on 26 Dec and was still down on 28 Dec with no ETA. Keep state, modules and collections where a vendor's outage can't reach them, prefer short-lived OIDC over static keys, and rehearse an emergency apply without the service.",
+      "Hosted IaC services go dark for days, and a registry can be broken into. HashiCorp suspended HCP Terraform from 9 to 15 Dec 2026 after a CI breach. Ansible Galaxy has been offline since 26 Dec over a security incident. Lava, which reported it, says uploads on 7 Dec ran code on Galaxy's servers and exposed admin tokens. As of 29 Dec Red Hat hasn't said whether any collection was changed. If you run your own Galaxy NG or Private Automation Hub, Lava says to set `run_ansible_doc = False` until there's a fix. A pinned version isn't proof, because a release can be replaced under the same number, so compare what you fetched since 7 Dec with a copy from outside Galaxy. Keep state, modules and collections beyond a vendor's reach, prefer short-lived OIDC over static keys, and rehearse an emergency apply without the service.",
       "One org-wide change fail rate hides the few roots that fail most.",
     ],
     agentic: [
@@ -441,7 +441,8 @@ deny contains msg if {
     ],
     incidents: ["rust-lang-2023-crates-dns-terraform", "circleci-2025-manual-waf-rule-outage"],
     sources: [
-      { title: "Ansible forum: Galaxy is down (26 Dec 2026)", url: "https://forum.ansible.com/t/47041" },
+      { title: "Ansible forum: Galaxy offline, security incident confirmed (26 Dec 2026, updated 28 Dec)", url: "https://forum.ansible.com/t/47041" },
+      { title: "Lava: Ansible Galaxy breach, technical details (29 Dec 2026)", url: "https://lava.security/blog/ansible-galaxy-zero-day-breach" },
       { title: "Terraform: running Terraform in automation", url: "https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform" },
       { title: "Terraform: plan command", url: "https://developer.hashicorp.com/terraform/cli/commands/plan" },
       { title: "Terraform: apply command", url: "https://developer.hashicorp.com/terraform/cli/commands/apply" },
