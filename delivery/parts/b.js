@@ -243,7 +243,7 @@ export const CHAPTERS = [
       "Long-lived secrets in CI are the prize. CircleCI's 2023 disclosure told every customer to rotate every stored secret, and Homebrew's Jenkins exposed a token that could push to core repos.",
     ],
     agentic: [
-      "Provenance records which build made a digest, not who or what wrote the code: an agent-authored commit gets the same SLSA attestation as a human one. Authorship and review live in Git (the agent's bot identity, required human approval), and admission policy should pin the signer to the release workflow on the protected branch, so a workflow an agent edits on its own branch cannot produce an admitted image.",
+      "Provenance records which build made a digest, not who or what wrote the code: an agent-authored commit gets the same SLSA attestation as a human one. Authorship and review live in Git (the agent's bot identity, required human approval), and admission policy should pin the signer to the release workflow on the protected branch, so a workflow an agent edits on its own branch cannot produce an admitted image. Pin the commit too, for example with `gh attestation verify --source-digest`: with a reproducible build, a valid attestation from an older commit can match the same digest (Paul Duvall's test, Nov 2026).",
       "Agents add dependencies readily. GitHub documents that Copilot cloud agent checks new dependencies against the GitHub Advisory Database for malware and High or Critical vulnerabilities, and runs CodeQL and secret scanning on its changes (on by default; admins can turn these off); a human still confirms each new package is the intended one and actually needed, and the SBOM records what shipped.",
       "Lock what workflows run. GitHub Actions workflow lockfiles (GA 28 October 2026) record the actions a workflow uses in `.github/workflows/actions.lock`, and a Require lockfile policy can enforce it. Dependabot updates the lock in the same PR as a version bump, and an agent that edits a workflow should too. GitHub: \"Locking does not determine whether the dependency itself is safe.\"",
       "Agent jobs in CI are a credential surface, and an issue or PR body is untrusted input that can carry prompt injection. Prefer OIDC federation over stored keys (the Claude Code GitHub Action supports it for the Claude API through workload identity federation, and for Bedrock, Google Cloud's Agent Platform and Foundry), a custom GitHub App limited to Contents, Issues and Pull requests, and no registry-push or signing credentials in the agent's job.",
@@ -255,6 +255,8 @@ export const CHAPTERS = [
     ],
     incidents: ["circleci-2022-session-cookie-theft-secrets-exfil", "eslint-2018-npm-account-takeover", "homebrew-2018-jenkins-github-token-leak"],
     sources: [
+      { title: "Paul Duvall: No receipt, no deploy (24 Nov 2026)", url: "https://www.paulmduvall.com/no-receipt-no-deploy/" },
+      { title: "GitHub CLI manual: gh attestation verify", url: "https://cli.github.com/manual/gh_attestation_verify" },
       { title: "GitHub Changelog: Actions workflow lockfiles in public preview (2026-10-14)", url: "https://blog.github.com/changelog/2026-10-14-github-actions-workflow-lockfiles-in-public-preview" },
       { title: "GitHub Changelog: Actions workflow lockfiles are generally available (2026-10-28)", url: "https://blog.github.com/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available" },
       { title: "SLSA v1.2: Build track basics", url: "https://slsa.dev/spec/v1.2/build-track-basics" },

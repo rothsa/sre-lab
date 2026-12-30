@@ -426,7 +426,7 @@ deny contains msg if {
       "Apply the saved plan; `terraform apply` without it makes a fresh plan that can differ from review.",
       "Atlantis applies before merge, so `main` can diverge from live infra if a PR is abandoned. `undiverged` and `mergeable` reduce this.",
       "Policies on raw `.tf` files miss plan-time values like module outputs and variables. Check the plan JSON too.",
-      "Hosted IaC services go dark for days, and a registry can be broken into. HashiCorp suspended HCP Terraform from 9 to 15 Dec 2026 after a CI breach. Ansible Galaxy has been offline since 26 Dec over a security incident. Lava, which reported it, says uploads on 7 Dec ran code on Galaxy's servers and exposed admin tokens. As of 29 Dec Red Hat hasn't said whether any collection was changed. If you run your own Galaxy NG or Private Automation Hub, Lava says to set `run_ansible_doc = False` until there's a fix. A pinned version isn't proof, because a release can be replaced under the same number, so compare what you fetched since 7 Dec with a copy from outside Galaxy. Keep state, modules and collections beyond a vendor's reach, prefer short-lived OIDC over static keys, and rehearse an emergency apply without the service.",
+      "Hosted IaC services go dark for days, and a registry can be broken into. HashiCorp suspended HCP Terraform from 9 to 15 Dec 2026 after a CI breach. Ansible Galaxy has been offline since 26 Dec over a security incident. Lava, which reported it, says uploads on 7 Dec ran code on Galaxy's servers and exposed admin tokens. As of 30 Dec Red Hat hasn't said whether any collection was changed. StepSecurity checked 1,026 versions published since 7 Dec and found no malicious change, but says it isn't an all-clear. If you run your own Galaxy NG or Private Automation Hub, Lava says to set `run_ansible_doc = False` until there's a fix. A pinned version isn't proof, because a release can be replaced under the same number, so compare what you fetched since 7 Dec with a copy from outside Galaxy. Keep state, modules and collections beyond a vendor's reach, and rehearse an emergency apply without the service.",
       "One org-wide change fail rate hides the few roots that fail most.",
     ],
     agentic: [
@@ -443,6 +443,7 @@ deny contains msg if {
     sources: [
       { title: "Ansible forum: Galaxy offline, security incident confirmed (26 Dec 2026, updated 28 Dec)", url: "https://forum.ansible.com/t/47041" },
       { title: "Lava: Ansible Galaxy breach, technical details (29 Dec 2026)", url: "https://lava.security/blog/ansible-galaxy-zero-day-breach" },
+      { title: "StepSecurity: Ansible Galaxy compromise, 1,026 collection versions checked (28 Dec 2026)", url: "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure" },
       { title: "Terraform: running Terraform in automation", url: "https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform" },
       { title: "Terraform: plan command", url: "https://developer.hashicorp.com/terraform/cli/commands/plan" },
       { title: "Terraform: apply command", url: "https://developer.hashicorp.com/terraform/cli/commands/apply" },

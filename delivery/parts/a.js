@@ -105,7 +105,7 @@ publish:
     codeNote: "Both run the two test suites in parallel. The cache key changes only when the lockfile changes; `restore-keys` gives a partial hit from an older cache instead of a cold start.",
     say30: "With 2,000 engineers on one CI, I run it as a shared service and watch queue time, flake rate, cache hit rate and time to merge. One pull request is the worked example: an event queues jobs, each waits for a runner, checks out the exact commit, restores a cache keyed on the lockfile, builds and tests in parallel, and reports the statuses branch protection requires. The runner fleet autoscales on queued jobs and uses ephemeral one-job runners. Flaky tests leave the required set and get owners. Monorepos build only what changed. Jobs reach the cloud with OIDC instead of stored keys, and a merge queue retests against the latest main.",
     gotchas: [
-      "A cache is not an artifact. Caches are best-effort, and GitHub removes entries unused for 7 days. Hand build outputs between jobs as artifacts.",
+      "A CI backlog can lose work, not only delay it. GitHub Actions skips events older than 30 minutes, so after webhook delays on 9 November 2026 some workflows never started. On 2 December some events expired and couldn't be replayed. After an outage at your Git host, list the commits and pull requests that have no run, and trigger them again.",
       "Blanket auto-retry turns flaky tests green and hides real failures too. Quarantine the test and give it an owner instead.",
       "A required check is only a name until you pin who may post it. GitHub: \"Any person or integration with write permissions to a repository can set the state of any status check\". The wfx-loot CI stealer (Nov 2026) carries code that posts passing statuses under a repo's required check names. Set the expected source app on every required check, through org rulesets.",
       "CI evidence expires. Since October 2026 GitHub's Actions retention setting also deletes checks, workflow runs and statuses, and raising it later won't restore them. Copy release evidence somewhere you control.",
@@ -123,6 +123,8 @@ publish:
     ],
     incidents: ["homebrew-2018-jenkins-github-token-leak", "buildkite-2022-build-matrix-retry-explosion", "circleci-2022-session-cookie-theft-secrets-exfil"],
     sources: [
+      { title: "GitHub Status: webhook delays, Actions skipped old events (9 Nov 2026)", url: "https://www.githubstatus.com/incidents/xxb3l2bm76dr" },
+      { title: "GitHub Status: expired events could not be replayed (2 Dec 2026)", url: "https://www.githubstatus.com/incidents/121bhnw0ptrb" },
       { title: "GitHub Docs: Available rules for rulesets (require status checks, expected source)", url: "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-status-checks-to-pass-before-merging" },
       { title: "Aikido: wfx-loot campaign pushes CI secret stealer to tens of thousands of repositories (12 Nov 2026)", url: "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories" },
       { title: "actions/runner-images README: ubuntu-latest is Ubuntu 26.04 (24 Nov 2026)", url: "https://github.com/actions/runner-images/blob/main/README.md" },
@@ -549,7 +551,7 @@ spec:
     say30: "I want wave-based, metric-gated rollout to be what a team gets by doing nothing. The service template ships a Rollout with standard steps and a shared AnalysisTemplate built from SLIs, so nobody writes their own canary query. An admission policy catches production Deployments that skip it, in Warn and Audit first, Deny later, with exceptions that have owners and end dates. Then I measure it: the share of production deploys that ran a gated canary, per org. And I check the gate works by comparing change fail rate for gated and ungated services. Config and flag pushes go through the same rings, and regions go in waves.",
     gotchas: [
       "Without a traffic router, `setWeight` is a replica ratio. At 4 replicas the smallest canary is 25%, so small services need a router or bigger steps.",
-      "Traffic shifting doesn't undo side effects. Schema and message-format changes must work with both versions.",
+      "For a DNS, database or monitoring migration, compare answers before you shift traffic. Copy live requests to the new system, return only the old one's answer, and look at the differences. GitHub moved its internal DNS this way (28 Dec 2026).",
       "Warn shows the person applying the change and Audit only writes the audit log. Nobody reads either unless the scorecard counts them.",
     ],
     agentic: [
@@ -564,6 +566,7 @@ spec:
     ],
     incidents: ["crowdstrike-2024-channel-file-291", "microsoft-2014-azure-storage-infinite-loop"],
     sources: [
+      { title: "GitHub: Re-architecting GitHub's DNS, shadowing live queries (28 Dec 2026)", url: "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/" },
       { title: "Google SRE workbook: Canarying releases", url: "https://sre.google/workbook/canarying-releases/" },
       { title: "Kubernetes: Validating Admission Policy", url: "https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/" },
       { title: "CNCF TAG App Delivery: Platforms white paper", url: "https://tag-app-delivery.cncf.io/whitepapers/platforms/" },

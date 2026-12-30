@@ -52,6 +52,7 @@ export const CHAPTERS = [
       "A preventive control on the wrong node blocks every account below it at once. After dry run, attach it to a staging OU before the root.",
       "Detective controls on their own just make a list. Without owners and deadlines the list only grows.",
       "Org policies have holes. SCPs and RCPs skip the management account and service-linked roles, so keep workloads out of the management account.",
+      "Public demos and free tools are production attack surface. In December 2026 an intruder got in through W3C's public HTML checker and moved to other internal systems over 32 hours. At the Apache Software Foundation one came in through a public demo that handed out an admin login, and reached some internal systems, backups and the credentials stored there. Give a demo its own account and network, with no route inside and no credential that works anywhere else.",
     ],
     agentic: [
       "Agents change infrastructure faster than people can review it. Org policies and fleet scans treat an agent's change like anyone else's, which is why they carry the weight.",
@@ -65,6 +66,8 @@ export const CHAPTERS = [
     incidents: ["sentry-2016-s3-backup-acl"],
     sources: [
       { title: "AWS Well-Architected security pillar: design principles", url: "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/security.html" },
+      { title: "W3C: Security incident of 19-20 December 2026 (21 Dec 2026)", url: "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/" },
+      { title: "Apache Software Foundation: security notice (21 Dec 2026)", url: "https://infra.apache.org/blog/security-notice-2026.html" },
       { title: "AWS Control Tower: control behavior and guidance", url: "https://docs.aws.amazon.com/controltower/latest/controlreference/control-behavior.html" },
       { title: "AWS Control Tower: about controls", url: "https://docs.aws.amazon.com/controltower/latest/controlreference/controls.html" },
       { title: "Overview of Azure Policy", url: "https://learn.microsoft.com/en-us/azure/governance/policy/overview" },
@@ -365,7 +368,7 @@ export const CHAPTERS = [
       { text: "Builds run on a hosted platform that signs provenance, which is SLSA Build L2. SLSA calls L1 provenance trivial to forge. L3 hardens the platform so runs can't affect each other or reach the signing key. GitHub artifact attestations give L2, and isolated reusable workflows get you L3.", on: ["ci", "build"], flow: ["e-build"] },
       { text: "Each artifact ships with signed provenance and an SBOM. Provenance names the repo, commit and workflow that built it.", on: ["build", "attest", "registry"], flow: ["e-attest", "e-push"] },
       { text: "Verify at deploy time. An admission check rejects images without valid provenance from your own builders. Kubernetes ValidatingAdmissionPolicy can start in `Warn` and `Audit` before you `Deny`.", on: ["registry", "admit", "prod"], flow: ["e-admit", "e-run"] },
-      { text: "Index every SBOM. When xz-utils 5.6.0 and 5.6.1 were found backdoored in 2024, the question was which hosts and images had them. With an index that's one query, and an internal mirror is one place to block the version for every team.", on: ["registry", "index"], flow: ["e-index"] },
+      { text: "Index every SBOM. When Google found a backdoor in Debian's anacron package (23 Dec 2026), the question was which hosts had it. It had been in Debian testing and unstable for a year, never in Debian stable, but Ubuntu 26.10 shipped it. With an index that's one query, and an internal mirror is one place to block the version for every team.", on: ["registry", "index"], flow: ["e-index"] },
       { text: "Report it as fleet numbers: repos with pinned actions, the share of artifacts at Build L2 and L3, prod images with verified provenance, and time from a bad-package advisory to knowing your exposure.", on: ["index", "admit", "ci"] },
     ],
     say30: "I treat CI as production and the build as the trust root. Repos have protected branches. Org policy sets the allowed actions, requires full SHA pins, and starts tokens read-only. Builds run on a hosted platform that signs provenance and an SBOM for every artifact, aiming for SLSA Build L2 everywhere and L3 for what ships to customers. Prod verifies provenance at admission and refuses anything our builders didn't make. All SBOMs go into an index and packages come through an internal mirror, so when something like the xz backdoor lands, finding it is a query and blocking it is one change.",
@@ -424,6 +427,7 @@ steps:
       { title: "GitHub Changelog: Actions policy supports blocking and SHA pinning (2025-08-15)", url: "https://blog.github.com/changelog/2025-08-15-github-actions-policy-now-supports-blocking-and-sha-pinning-actions/" },
       { title: "CISA: tj-actions/changed-files compromise (CVE-2025-30066)", url: "https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-tj-actionschanged-files-cve-2025-30066-and-reviewdogaction" },
       { title: "CISA: xz-utils supply chain compromise (CVE-2024-3094)", url: "https://www.cisa.gov/news-events/alerts/2024/03/29/reported-supply-chain-compromise-affecting-xz-utils-data-compression-library-cve-2024-3094" },
+      { title: "oss-security: backdoor in upstream anacron since Dec 2025 (23 Dec 2026)", url: "https://www.openwall.com/lists/oss-security/2026/12/24/12" },
       { title: "OpenSSF Scorecard", url: "https://scorecard.dev/" },
       { title: "Kubernetes: Validating admission policy", url: "https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/" },
       { title: "MCP Security Best Practices (spec 2026-07-28)", url: "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices" },
