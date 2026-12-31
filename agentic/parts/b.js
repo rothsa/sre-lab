@@ -392,7 +392,7 @@ export const CHAPTERS = [
         { title: "Meta @Scale: Teaching AI to fight fires (2026-06-25)", url: "https://atscaleconference.com/teaching-ai-to-fight-fires-building-the-reliability-flywheel-at-meta/" },
         { title: "Meta @Scale: Safely unleashing agents at scale (2026-06-29)", url: "https://atscaleconference.com/metas-journey-to-safely-unleash-agents-at-scale/" },
         { title: "Datadog: Building Bits AI SRE (2026-01-12)", url: "https://www.datadoghq.com/blog/building-bits-ai-sre/" },
-        { title: "Datadog: Bits AI eval platform (2026-04-07)", url: "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform.md" },
+        { title: "Datadog: Bits AI eval platform (2026-04-07)", url: "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/" },
         { title: "incident.io: Building Investigations (2026-10-01)", url: "https://incident.io/blog/building-investigations-what-it-takes-to-build-an-ai-sre" },
         { title: "ITBench: benchmarking AI agents on IT tasks (2025)", url: "https://arxiv.org/abs/2502.05352" },
         { title: "OpenTelemetry: GenAI invoke_agent conventions", url: "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/invoke-agent.md" },
