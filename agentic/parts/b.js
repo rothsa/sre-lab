@@ -211,7 +211,7 @@ export const CHAPTERS = [
       { title: "OpenAI Codex CLI 0.180.0 source: automatic review is the default for eligible sessions (23 Dec 2026)", url: "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/config/mod.rs" },
       { title: "Kiro Crew 0.17.0: built-in denied-command rules turn off on upgrade (24 Dec 2026)", url: "https://kiro.dev/changelog/crew/0-17" },
       { title: "OpenCode 2.7.0: saved false opt-outs no longer apply (29 Dec 2026)", url: "https://github.com/anomalyco/opencode/releases/tag/v2.7.0" },
-      { title: "OpenAI Codex CLI 0.176.0 release notes: approval requests go to the user by default again (10 Dec 2026)", url: "https://github.com/openai/codex/releases/tag/rust-v0.176.0" },
+      { title: "OpenAI Codex CLI 0.176.0 release notes: approval requests go to the user by default (10 Dec 2026; reversed for eligible sessions in 0.180.0)", url: "https://github.com/openai/codex/releases/tag/rust-v0.176.0" },
       { title: "OpenAI Developers: Securing persistent agents like OpenClaw at OpenAI (12 Nov 2026)", url: "https://developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai" },
       { title: "GitHub Copilot CLI 1.0.101 release notes (20 Oct 2026)", url: "https://github.com/github/copilot-cli/releases/tag/v1.0.101" },
       { title: "Claude Code CHANGELOG (v2.1.305, 20 Oct 2026)", url: "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21305" },

@@ -136,7 +136,7 @@ export const CHAPTERS = [
     gotchas: [
       "The lighter lanes still depend on who is asking. At Anthropic \"Only trusted authors get the lighter paths\", mostly the owning team. Sourcegraph's review bot (10 Nov 2026) wants recent work in that code, \"two merged PRs reviewed by another person\" plus a contribution in the past 30 days, and changes to authentication checks \"require review regardless of experience\". The change picks the tier; the author's record decides who may use it.",
       "Pasting an AI reviewer's comments into a review is not a second look. Will Larson calls it \"meat proxy review\", \"a bottleneck-pretending-to-be-a-solution\". Imprint's review skill can only approve or stay silent.",
-      "A fast lane with no measured outcome is a guess. Imprint launched its lane before it had revert data and said so. Decide the revert rate that closes a lane before you open it.",
+      "A fast lane with no measured outcome is a guess. Imprint said of its new lane that it was \"too early to give a useful result\" (17 Oct 2026). Decide the revert rate that closes a lane before you open it.",
       "Checks find what is there. Allspaw: \"The agent reviews what is there; engineers with expertise can easily notice what’s missing.\" Keep people on the paths where a missing change is the failure.",
     ],
     agentic: [

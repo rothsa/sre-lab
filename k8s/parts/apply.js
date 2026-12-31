@@ -95,7 +95,7 @@ export const CHAPTERS = [
       { title: "etcd: system limits", url: "https://etcd.io/docs/v3.5/dev-guide/limit/" },
       { title: "etcd: maintenance", url: "https://etcd.io/docs/v3.5/op-guide/maintenance/" },
       { title: "Scaling Kubernetes networking with EndpointSlices", url: "https://kubernetes.io/blog/2020/09/02/scaling-kubernetes-networking-with-endpointslices/" },
-      { title: "OWASP: Excessive Agency (LLM06:2025; LLM03 in the 2026 list)", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" },
+      { title: "OWASP LLM03:2026 Excessive Agency", url: "https://genai.owasp.org/llm2026/llm032026-excessive-agency/" },
     ],
   },
 ];

@@ -84,7 +84,7 @@ export const CHAPTERS = [
       { title: "LaunchDarkly: client-side and server-side SDKs", url: "https://launchdarkly.com/docs/sdk/concepts/client-side-server-side" },
       { title: "LaunchDarkly: Relay Proxy", url: "https://launchdarkly.com/docs/sdk/relay-proxy" },
       { title: "LaunchDarkly: Flag statuses", url: "https://launchdarkly.com/docs/home/flags/flag-status" },
-      { title: "OWASP: Excessive Agency (LLM06:2025; LLM03 in the 2026 list)", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" },
+      { title: "OWASP LLM03:2026 Excessive Agency", url: "https://genai.owasp.org/llm2026/llm032026-excessive-agency/" },
       { title: "OWASP Top 10 for LLM Applications 2026 (LLM03:2026 Excessive Agency)", url: "https://genai.owasp.org/top-10-for-llm-applications-2026/" },
     ],
   },

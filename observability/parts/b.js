@@ -351,7 +351,7 @@ export const CHAPTERS = [
       "Don't fix pager load by raising thresholds on SLO alerts. The SRE workbook says that is rarely the right response. Fix the cause or renegotiate the SLO.",
     ],
     agentic: [
-      "AI SRE agents now start from the alert: Datadog's Bits Investigation agent auto-investigates only when a monitor enters alert state (not warn or no data) and can end inconclusive. Routing still decides who is accountable: the page reaches a human owner and counts against that team's pager budget, with the agent's findings arriving as evidence (see Agentic Engineering).",
+      "AI SRE agents now start from the alert: Datadog's Bits triages the alerts in a scope you define, investigates the ones that need attention, and can end inconclusive. Routing still decides who is accountable: the page reaches a human owner and counts against that team's pager budget, with the agent's findings arriving as evidence (see Agentic Engineering).",
       "The products recommend, people act: New Relic's docs say Autopilot recommends actions but does not take them, and Google's autonomy levels require a human to approve each plan at L2. Keep agent identities read-only on Alertmanager too, because a silence is a write that can hide the next page.",
       "Alert on the model dependency like any third party. A Claude API 529 `overloaded_error` is retryable, but a spend-cap 429 has no `retry-after` and keeps failing until access resumes, so it should reach an owner instead of burning retries; alert on the agent's own success rate and on `gen_ai.client.inference.duration` split by `error.type`, rather than waiting for the provider's status page.",
       "Always-on agent monitors are moving from a loop to a spec. Ben Congdon (19 Oct 2026) has the agent write \"a spec of how to monitor\" that a deterministic system runs. Grafana's Watchers (9 Nov 2026) are calibrated once by an agent, then each run is \"plain code plus one call to a small, fast model\": by its own figures a median under $5 a month per watcher, where one agentic investigation cost $0.56 to $1.26. Review those specs like any other alert rule."
@@ -379,6 +379,7 @@ export const CHAPTERS = [
       { title: "Alertmanager high availability", url: "https://prometheus.io/docs/alerting/latest/high_availability/" },
       { title: "Prometheus configuration (alert relabeling)", url: "https://prometheus.io/docs/prometheus/latest/configuration/configuration/" },
       { title: "Prometheus: Unit testing rules", url: "https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/" },
+      { title: "Datadog: Bits Autonomous Operations, scopes and triage (read 31 Dec 2026)", url: "https://docs.datadoghq.com/bits_ai/bits_autonomous_operations/" },
       { title: "Datadog Bits Investigation: Investigate issues", url: "https://docs.datadoghq.com/bits_ai/bits_investigation/investigate_issues/" },
       { title: "Google SRE: AI in SRE", url: "https://sre.google/resources/practices-and-processes/ai-engineering-reliable-operations/" },
       { title: "New Relic Autopilot overview", url: "https://docs.newrelic.com/docs/agentic-ai/autopilot/overview/" },

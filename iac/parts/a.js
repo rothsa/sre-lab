@@ -333,7 +333,7 @@ inputs = {
       { title: "HCP Terraform: recommended practices, part 1", url: "https://developer.hashicorp.com/terraform/cloud-docs/recommended-practices/part1" },
       { title: "Terragrunt: units", url: "https://docs.terragrunt.com/features/units" },
       { title: "Terragrunt: stacks", url: "https://docs.terragrunt.com/features/stacks" },
-      { title: "Terragrunt: implicit stacks", url: "https://docs.terragrunt.com/features/stacks/implicit" },
+      { title: "Terragrunt: implicit stacks", url: "https://docs.terragrunt.com/features/stacks/implicit/" },
       { title: "Terragrunt: state backend", url: "https://docs.terragrunt.com/features/units/state-backend/" },
       { title: "AWS: Account Factory for Terraform overview", url: "https://docs.aws.amazon.com/controltower/latest/userguide/aft-overview.html" },
       { title: "AWS: organizing your environment using multiple accounts", url: "https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/organizing-your-aws-environment.html" },
@@ -426,7 +426,7 @@ deny contains msg if {
       "Apply the saved plan; `terraform apply` without it makes a fresh plan that can differ from review.",
       "Atlantis applies before merge, so `main` can diverge from live infra if a PR is abandoned. `undiverged` and `mergeable` reduce this.",
       "Policies on raw `.tf` files miss plan-time values like module outputs and variables. Check the plan JSON too.",
-      "Hosted IaC services go dark for days, and a registry can be broken into. HashiCorp suspended HCP Terraform from 9 to 15 Dec 2026 after a CI breach. Ansible Galaxy has been offline since 26 Dec over a security incident. Lava, which reported it, says uploads on 7 Dec ran code on Galaxy's servers and exposed admin tokens. As of 30 Dec Red Hat hasn't said whether any collection was changed. StepSecurity checked 1,026 versions published since 7 Dec and found no malicious change, but says it isn't an all-clear. If you run your own Galaxy NG or Private Automation Hub, Lava says to set `run_ansible_doc = False` until there's a fix. A pinned version isn't proof, because a release can be replaced under the same number, so compare what you fetched since 7 Dec with a copy from outside Galaxy. Keep state, modules and collections beyond a vendor's reach, and rehearse an emergency apply without the service.",
+      "Hosted IaC services go dark for days, and a registry can be broken into. HashiCorp suspended HCP Terraform from 9 to 15 Dec 2026 after a CI breach. Ansible Galaxy was offline from 26 to 30 Dec over a security incident. Downloads are back, uploads aren't, and every Galaxy token was invalidated, so publishers need new ones. Lava, which reported it, says uploads on 7 Dec ran code on Galaxy's servers and exposed admin tokens. The Ansible team compared the stored files with its own copies and checksums and found no tampering. StepSecurity's outside check of 1,026 versions found none either, but it says that isn't an all-clear. If you run your own Galaxy NG or Private Automation Hub, Lava says to set `run_ansible_doc = False` until there's a fix. A pinned version isn't proof, because a release can be replaced under the same number, so compare what you fetched since 7 Dec with a copy from outside Galaxy. Keep state, modules and collections beyond a vendor's reach, and rehearse an emergency apply without the service.",
       "One org-wide change fail rate hides the few roots that fail most.",
     ],
     agentic: [
@@ -441,7 +441,7 @@ deny contains msg if {
     ],
     incidents: ["rust-lang-2023-crates-dns-terraform", "circleci-2025-manual-waf-rule-outage"],
     sources: [
-      { title: "Ansible forum: Galaxy offline, security incident confirmed (26 Dec 2026, updated 28 Dec)", url: "https://forum.ansible.com/t/47041" },
+      { title: "Ansible forum: Galaxy offline, downloads restored (26 Dec 2026, updated 30 Dec)", url: "https://forum.ansible.com/t/47041" },
       { title: "Lava: Ansible Galaxy breach, technical details (29 Dec 2026)", url: "https://lava.security/blog/ansible-galaxy-zero-day-breach" },
       { title: "StepSecurity: Ansible Galaxy compromise, 1,026 collection versions checked (28 Dec 2026)", url: "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure" },
       { title: "Terraform: running Terraform in automation", url: "https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform" },

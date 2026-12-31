@@ -465,7 +465,7 @@ terraform {
       { title: "Terraform MCP server is now generally available (11 Jun 2026)", url: "https://www.hashicorp.com/en/blog/terraform-mcp-server-is-now-generally-available" },
       { title: "Terraform MCP server: tools reference", url: "https://developer.hashicorp.com/terraform/mcp-server/reference" },
       { title: "hashicorp/terraform-mcp-server (GitHub)", url: "https://github.com/hashicorp/terraform-mcp-server" },
-      { title: "OWASP: Excessive Agency (LLM06:2025; LLM03 in the 2026 list)", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" },
+      { title: "OWASP LLM03:2026 Excessive Agency", url: "https://genai.owasp.org/llm2026/llm032026-excessive-agency/" },
       { title: "OWASP Top 10 for LLM Applications 2026 (LLM03:2026 Excessive Agency)", url: "https://genai.owasp.org/top-10-for-llm-applications-2026/" },
       { title: "Announcing the 2025 DORA report", url: "https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report" },
     ],

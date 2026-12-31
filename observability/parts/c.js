@@ -80,7 +80,7 @@ export const CHAPTERS = [
       { title: "Grafana: CVE-2026-142621, code execution through SQL expressions (22 Dec 2026)", url: "https://grafana.com/security/security-advisories/cve-2026-142621/" },
       { title: "Grafana CHANGELOG: security releases of 22 Dec 2026", url: "https://raw.githubusercontent.com/grafana/grafana/main/CHANGELOG.md" },
       { title: "Honeycomb: observability for AI-powered software development (Mar 2026)", url: "https://honeycomb.io/blog/honeycomb-advances-observability-for-ai-powered-software-development" },
-      { title: "Charity Majors: Have you heard ClickHouse is winning? (Jul 2026)", url: "https://charity.wtf/p/have-you-heard-clickhouse-is-winning" },
+      { title: "Charity Majors: Have you heard? Clickhouse is winning the observability wars! (sarcasm; 8 Jul 2026, edited 16 Oct)", url: "https://charity.wtf/p/have-you-heard-clickhouse-is-winning" },
       { title: "Charity Majors: Your data is made powerful by context (Mar 2026)", url: "https://charity.wtf/p/your-data-is-made-powerful-by-context" },
       { title: "CloudOpsBench: AI agents on real-world cloud operations tasks (arXiv, 21 Dec 2026)", url: "https://arxiv.org/abs/2612.35297" },
       { title: "SWEOps-Bench (arXiv, 4 Nov 2026)", url: "https://arxiv.org/abs/2611.06099" },

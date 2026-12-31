@@ -179,7 +179,7 @@ export const CHAPTERS = [
       { title: "Amazon RDS: deleting a DB instance", url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_DeleteInstance.html" },
       { title: "Terraform AWS provider: aws_db_instance", url: "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/main/website/docs/r/db_instance.html.markdown" },
       { title: "OPA: Terraform", url: "https://www.openpolicyagent.org/docs/terraform" },
-      { title: "OWASP: Excessive Agency (LLM06:2025; LLM03 in the 2026 list)", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" },
+      { title: "OWASP LLM03:2026 Excessive Agency", url: "https://genai.owasp.org/llm2026/llm032026-excessive-agency/" },
       { title: "OWASP Top 10 for LLM Applications 2026 (LLM03:2026 Excessive Agency)", url: "https://genai.owasp.org/top-10-for-llm-applications-2026/" },
       { title: "Google SRE: AI in SRE, engineering reliable operations", url: "https://sre.google/resources/practices-and-processes/ai-engineering-reliable-operations/" },
       { title: "Pulumi CLI: pulumi neo", url: "https://www.pulumi.com/docs/iac/cli/commands/pulumi_neo/" },
