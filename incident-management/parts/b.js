@@ -3,7 +3,7 @@
 const SRE_ONCALL = { title: "SRE book: Being On-Call", url: "https://sre.google/sre-book/being-on-call/" };
 const WB_ONCALL = { title: "SRE Workbook: On-Call", url: "https://sre.google/workbook/on-call/" };
 const SRE_PM = { title: "SRE book: Postmortem Culture", url: "https://sre.google/sre-book/postmortem-culture/" };
-const IIO_STATUS = { title: "incident.io: Introduction to status pages", url: "https://docs.incident.io/status-pages/overview.md" };
+const IIO_STATUS = { title: "incident.io: Introduction to status pages", url: "https://docs.incident.io/status-pages/overview" };
 
 export const CHAPTERS = [
   {
@@ -134,8 +134,8 @@ export const CHAPTERS = [
     sources: [
       SRE_ONCALL,
       WB_ONCALL,
-      { title: "incident.io: Core dashboards", url: "https://docs.incident.io/insights/core-dashboards.md" },
-      { title: "incident.io: On-call readiness insights", url: "https://docs.incident.io/on-call/on-call-readiness-insights.md" },
+      { title: "incident.io: Core dashboards", url: "https://docs.incident.io/insights/core-dashboards" },
+      { title: "incident.io: On-call readiness insights", url: "https://docs.incident.io/on-call/on-call-readiness-insights" },
       { title: "PagerDuty: Paige (SRE Agent)", url: "https://docs.pagerduty.com/ai-automation/advance/sre-agent" },
     ],
   },

@@ -62,7 +62,7 @@ export const CHAPTERS = [
     sources: [
       { title: "AWS: Why you should develop a correction of error (Feb 2022)", url: "https://aws.amazon.com/blogs/mt/why-you-should-develop-a-correction-of-error-coe/" },
       { title: "PagerDuty Incident Response: The Postmortem Process", url: "https://docs.pagerduty.com/ops-guides/incident-response-guide/postmortem-process" },
-      { title: "incident.io: Follow-up policies", url: "https://docs.incident.io/post-incident/follow-up-policies.md" },
+      { title: "incident.io: Follow-up policies", url: "https://docs.incident.io/post-incident/follow-up-policies" },
       WB_EB,
       AWS_ORR,
       { title: "Cloudflare: Code Orange, Fail Small complete (May 2026)", url: "https://blog.cloudflare.com/code-orange-fail-small-complete/" },
@@ -199,7 +199,7 @@ export const CHAPTERS = [
       { title: "InfoQ podcast: Courtney Nash on incident management and the VOID report", url: "https://www.infoq.com/podcasts/incident-management-void-report-courtney-nash/" },
       { title: "John Allspaw: Moving Past Shallow Incident Data", url: "https://www.adaptivecapacitylabs.com/2018/03/23/moving-past-shallow-incident-data/" },
       WB_EB,
-      { title: "incident.io: Core dashboards", url: "https://docs.incident.io/insights/core-dashboards.md" },
+      { title: "incident.io: Core dashboards", url: "https://docs.incident.io/insights/core-dashboards" },
       G_AI,
       { title: "Meta: Leveraging AI for efficient incident response (June 2024)", url: "https://engineering.fb.com/2024/06/24/data-infrastructure/leveraging-ai-for-efficient-incident-response/" },
       { title: "Microsoft Research: Large-language models for automatic cloud incident management (May 2023)", url: "https://www.microsoft.com/en-us/research/blog/large-language-models-for-automatic-cloud-incident-management/" },

@@ -9,7 +9,7 @@ export const CHAPTERS = [
     question: "Every team's agents will get a more capable, more persistent model. Why does that call for stronger guardrails, and which survive a fleet-wide swap?",
     view: [940, 430],
     groups: [
-      { id: "g-sbx", label: "Sandbox: files and network isolated", x: 190, y: 10, w: 350, h: 300 },
+      { id: "g-sbx", label: "Container or VM: files and network isolated", x: 190, y: 10, w: 350, h: 300 },
     ],
     nodes: [
       { id: "untrusted", label: "Untrusted content", sub: "web, issues, tools", x: 10, y: 60, w: 160, h: 56 },
@@ -40,7 +40,7 @@ export const CHAPTERS = [
       { text: "Simon Willison's lethal trifecta (June 2025): private data, untrusted content and a way to send data out. Combine all three and an attacker can steal the data. Meta's Agents Rule of Two (October 2025) makes it policy: one session gets at most two.", on: ["untrusted", "private", "outside", "agent"], flow: ["e-in", "e-data"] },
       { text: "Untrusted text becomes instructions. Meta calls prompt injection a \"fundamental, unsolved weakness\" in all LLMs. NIST found new red-team attacks raised hijacking success on one model from 11% to 81%. In its 2026 contest, over 250,000 attempts broke all 13 frontier models at least once. Fixed test lists mislead.", on: ["untrusted", "agent"], flow: ["e-in"] },
       { text: "Every tool call passes a gate the model cannot edit. OWASP's Excessive Agency entry names three causes, too much functionality, permission and autonomy, and the fixes: fewer and narrower tools, least privilege, approval for high-impact actions.", on: ["agent", "policy"], flow: ["e-call"] },
-      { text: "The sandbox needs both walls. Without network isolation an agent could send out SSH keys; without filesystem isolation it could escape and reach the network. Anthropic reports sandboxing cut permission prompts by 84% internally, which matters when hundreds of engineers would otherwise approve by reflex.", on: ["agent", "policy", "proxy"] },
+      { text: "The isolation boundary needs both walls, in a container or VM for untrusted work. Without network isolation an agent can send out SSH keys; without filesystem isolation it can escape to the network. Anthropic reports sandboxing cut permission prompts by 84% internally, curbing approval by reflex.", on: ["agent", "policy", "proxy"] },
       { text: "Traffic leaves only through a proxy with an allowlist that starts empty and grows by review. Tools get the same treatment: run an allowlisted internal MCP registry instead of ad hoc installs; the official MCP Registry is meant as the upstream for private enterprise subregistries.", on: ["policy", "proxy", "outside"], flow: ["e-egress", "e-out"] },
       { text: "Real credentials stay outside the sandbox. Claude Code's Anthropic-hosted cloud sessions hold only a short-lived, session-scoped credential, and a proxy attaches the real one server-side. Shared agent credentials hide who acted, so mint a task-scoped token per run and log it with the model ID.", on: ["policy", "creds", "systems"], flow: ["e-cred", "e-sys"] },
       { text: "Irreversible actions go to a person. The MCP spec says there should always be a human able to deny a tool call.", on: ["policy", "human", "creds"], flow: ["e-ask", "e-ok"] },
@@ -49,14 +49,14 @@ export const CHAPTERS = [
     ],
     say30: "I design guardrails that hold whichever model the fleet runs. Prompt injection is still unsolved, so the boundary is the environment: a container or VM with filesystem and network isolation, an egress allowlist that starts empty, tools from an allowlisted internal MCP registry, and per-run scoped credentials attached by a proxy outside it. Human approval is only for irreversible actions, or hundreds of engineers approve by reflex. Meta's Rule of Two keeps untrusted input, sensitive data and a way out from meeting in one session. Every decision is logged with the model ID, so a swap shows up as a change in denial and approval rates.",
     gotchas: [
-      "\"The new model is more aligned\" is not a control. Telling models not to misbehave reduced harmful choices in Anthropic's simulations but did not eliminate them; the sandbox and the gate work either way.",
+      "\"The new model is more aligned\" is not a control. Telling models not to misbehave reduced harmful choices in Anthropic's simulations but did not eliminate them; the container or VM and the gate work either way.",
       "Static injection test sets age fast. NIST found adaptive red-team attacks far stronger than the baseline set on the same model, so re-test with new attacks, not last year's list.",
       "Tool annotations such as read-only or destructive are hints. The MCP spec says clients must treat them as untrusted unless the server is trusted.",
       "Rule of Two is a design rule, not a filter: if a task truly needs all three legs, Meta's answer is supervision such as human approval, not a cleverer prompt.",
     ],
     quiz: [
       { q: "An agent reads public issues and holds a private-repo token. What must it not have?", a: "A way to communicate externally or change state, because it already has untrusted input and sensitive access. Either drop egress and writes, or drop the private token, or put a human approval on the third leg." },
-      { q: "Why isn't a stronger, better-aligned model a reason to relax the sandbox?", a: "Prompt injection is unsolved for all models, newer models still take unintended paths (test special-casing dropped but did not disappear), and the sandbox is the only control that holds regardless of model behavior." },
+      { q: "Why isn't a stronger, better-aligned model a reason to relax isolation?", a: "Prompt injection is unsolved for all models, newer models still take unintended paths (test special-casing dropped but did not disappear), and the container or VM boundary is the control that holds regardless of model behavior." },
       { q: "Which two isolation boundaries does a coding-agent sandbox need, and why both?", a: "Filesystem and network. Without network isolation a compromised agent can send out secrets; without filesystem isolation it can modify its environment to escape and then reach the network." },
     ],
     code: [
@@ -73,6 +73,7 @@ export const CHAPTERS = [
       { title: "OWASP Top 10 for LLM Applications 2026 (LLM03:2026 Excessive Agency)", url: "https://genai.owasp.org/top-10-for-llm-applications-2026/" },
       { title: "Anthropic: Beyond permission prompts, Claude Code sandboxing (2025-10-20)", url: "https://www.anthropic.com/research/claude-code-sandboxing" },
       { title: "Claude Code: Security", url: "https://code.claude.com/docs/en/security" },
+      { title: "Claude Code: Sandboxing (OS sandbox is not a security boundary)", url: "https://code.claude.com/docs/en/sandboxing" },
       { title: "OpenAI Codex: Sandboxing", url: "https://learn.chatgpt.com/docs/sandboxing" },
       { title: "MCP specification 2026-07-28: Tools (human in the loop, untrusted annotations)", url: "https://modelcontextprotocol.io/specification/2026-07-28/server/tools" },
       { title: "Anthropic: Claude 3.7 Sonnet system card (2025-02)", url: "https://assets.claude.com/9ff93dfa8f445c932415d335c88852ef47f1201e.pdf" },
