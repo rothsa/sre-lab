@@ -346,7 +346,7 @@ export const CHAPTERS = [
     say30: "One alert reaches one person through routing on `team` and `severity` labels, grouping, inhibition, and HA Alertmanagers sharing a notification log. Pages fire on multiwindow availability and latency SLO burn-rate alerts. I treat paging as a control loop with a budget: Google's number is at most two incidents per 12-hour shift. I track three fleet numbers per team: pages per shift on a 21-day trailing average, actionable page rate, and alerts with no owner. A team over budget gets a set response: a loaned SRE, a quarterly goal, bug fixes ahead of features, and in rare cases developers take the pager. Never raise SLO thresholds to get under budget.",
     gotchas: [
       "A load balancer between Prometheus and Alertmanager breaks HA. Each Prometheus must send every alert to every Alertmanager.",
-      "An alert with no data looks the same as a healthy one. In November 2026 a CircleCI quota alert and GitHub's alerts for a Kafka broker had both stopped getting metrics before the outages they should have caught. Page when a paging rule loses its data. Send test pages down the same path as real ones: at Harness (14 Dec 2026) test pages worked while real ones sat in a queue for about 7 hours.",
+      "A broken alert looks the same as a healthy one. Exoscale had an alert for full disks, but \"its definition was incorrect and it never fired\", and on 24 Nov 2026 object storage in one zone went down for 2 hours 45 minutes. Fire every paging rule on purpose, and page when one loses its data. Send test pages down the same path as real ones: at Harness (14 Dec 2026) test pages worked while real ones sat in a queue for about 7 hours.",
       "Burn-rate alerts misbehave at low traffic. At 10 requests an hour, one failure is a 100x burn for a 99.9% SLO. Use synthetic traffic, group small services, or lengthen windows.",
       "Don't fix pager load by raising thresholds on SLO alerts. The SRE workbook says that is rarely the right response. Fix the cause or renegotiate the SLO.",
     ],
@@ -363,8 +363,7 @@ export const CHAPTERS = [
     ],
     incidents: ["datadog-2016-pagerduty-notifications-skipped", "pagerduty-2017-notification-delays"],
     sources: [
-      { title: "CircleCI: Linux job delays, a quota alert with no data (3 Nov 2026)", url: "https://discuss.circleci.com/t/54970" },
-      { title: "GitHub Status: webhook delays, Actions skipped old events (9 Nov 2026)", url: "https://www.githubstatus.com/incidents/xxb3l2bm76dr" },
+      { title: "Exoscale: object storage outage post-mortem (24 Nov 2026)", url: "https://exoscalestatus.com/incidents/257081" },
       { title: "Harness: delayed on-call pages (14 Dec 2026)", url: "https://status.harness.io/incidents/df6zbs9zk39v" },
       { title: "Ben Congdon: Agentic Monitoring (19 Oct 2026)", url: "https://benjamincongdon.me/blog/2026/10/19/Agentic-Monitoring/" },
       { title: "Grafana Labs: The engineering behind Grafana Assistant Watchers (9 Nov 2026)", url: "https://grafana.com/blog/run-cost-effective-always-on-agents-to-monitor-your-environment-the-engineering-behind-watchers/" },
