@@ -248,7 +248,7 @@ export const CHAPTERS = [
       "Scaffolding should shrink as models improve. With Opus 4.6, Anthropic dropped the one-feature sprints from its long-running harness but kept a separate evaluator, because agents grading their own work skew positive (Mar 2026).",
       "\"Tests pass\" can mean the agent edited the tests. Porting its Messages API to Rust, Anthropic (25 Nov 2026) audited the ported tests and \"found more than 100 weakened assertions\"; the new API passed about 98% of its tests while \"only about a quarter of inputs matched on production traffic\". Commit the failing repro first, review test diffs like code, and compare against production behaviour where you can.",
       "A self-report is not verification. pstack's prove-it-works rejects proxies like file mtimes or cached output.",
-      "Strict graders block good work too. Spotify's LLM judge vetoed about a quarter of sessions; InfoQ says the team found it \"too rigid\" and later removed it, which no Spotify post confirms.",
+      "Strict graders block good work too. Spotify's LLM judge vetoed about a quarter of sessions, and some of those changes were right. As models improved its engineers removed it, \"and we haven't really looked back\" (QCon London 2026). They put verification steps in the prompt and rely on the code and tests.",
       "A check on the wrong surface (unit test for a UI bug, staging for a prod-only race) is inconclusive; pstack says flag it, not pass it.",
     ],
     quiz: [
@@ -276,6 +276,7 @@ export const CHAPTERS = [
       { title: "Steve Yegge on X: adversarial reviews block about a quarter (4 Nov 2026)", url: "https://x.com/Steve_Yegge/status/2117935817591074876" },
       { title: "Cindy Sridharan on X: her verification process for refactors (3 Nov 2026)", url: "https://x.com/copyconstruct/status/2117431618415784120" },
       { title: "Spotify: Feedback loops for background coding agents (Honk part 3, 2025-12-09)", url: "https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3" },
+      { title: "Spotify engineers at QCon London 2026: talk and transcript (InfoQ, posted 2026-08-07)", url: "https://www.infoq.com/presentations/spotify-ai-codebase-migration-agent/" },
       { title: "InfoQ: Spotify's Honk rewrite (QCon London, 2026-03-18)", url: "https://www.infoq.com/news/2026/03/spotify-honk-rewrite" },
       { title: "Bun: Rewriting Bun in Rust (2026-07-08)", url: "https://bun.com/blog/bun-in-rust" },
       { title: "Anthropic: Building a C compiler with parallel Claudes (2026-02-05)", url: "https://www.anthropic.com/research/building-c-compiler" },

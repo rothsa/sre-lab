@@ -236,7 +236,7 @@ export const CHAPTERS = [
       { title: "Anthropic: How AI is transforming work at Anthropic (2025-12-02)", url: "https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic" },
       { title: "Hamel Husain: A field guide to rapidly improving AI products (2025-03-24)", url: "https://hamel.dev/blog/posts/field-guide/" },
       { title: "METR: Research Update: Algorithmic vs. Holistic Evaluation (13 Aug 2025)", url: "https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/" },
-      { title: "Google SRE book: Postmortem culture", url: "https://sre.google/sre-book/postmortem-culture/" },
+      { title: "Google SRE book (first edition, 2016): Postmortem culture", url: "https://sre.google/sre-book/postmortem-culture/" },
     ],
   },
 ];

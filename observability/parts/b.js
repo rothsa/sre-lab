@@ -367,7 +367,7 @@ export const CHAPTERS = [
       { title: "Harness: delayed on-call pages (14 Dec 2026)", url: "https://status.harness.io/incidents/df6zbs9zk39v" },
       { title: "Ben Congdon: Agentic Monitoring (19 Oct 2026)", url: "https://benjamincongdon.me/blog/2026/10/19/Agentic-Monitoring/" },
       { title: "Grafana Labs: The engineering behind Grafana Assistant Watchers (9 Nov 2026)", url: "https://grafana.com/blog/run-cost-effective-always-on-agents-to-monitor-your-environment-the-engineering-behind-watchers/" },
-      { title: "Google SRE book: Being on-call", url: "https://sre.google/sre-book/being-on-call/" },
+      { title: "Google SRE book (first edition, 2016): Being on-call", url: "https://sre.google/sre-book/being-on-call/" },
       { title: "Google SRE workbook: On-call", url: "https://sre.google/workbook/on-call/" },
       { title: "Google SRE workbook: Example error budget policy", url: "https://sre.google/workbook/error-budget-policy/" },
       { title: "Google SRE workbook: Alerting on SLOs", url: "https://sre.google/workbook/alerting-on-slos/" },

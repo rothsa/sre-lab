@@ -72,7 +72,7 @@ export const CHAPTERS = [
       { title: "Anthropic: Demystifying evals for AI agents (2026-01-09)", url: "https://www.anthropic.com/research/demystifying-evals-for-ai-agents" },
       { title: "Meta: Agents Rule of Two (2025-10-31)", url: "https://ai.meta.com/blog/practical-ai-agent-security/" },
       { title: "METR: Research Update: Algorithmic vs. Holistic Evaluation (13 Aug 2025)", url: "https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/" },
-      { title: "Google SRE book: Data integrity", url: "https://sre.google/sre-book/data-integrity/" },
+      { title: "Google SRE book (first edition, 2016): Data integrity", url: "https://sre.google/sre-book/data-integrity/" },
       { title: "European Commission: AI Act regulatory framework and timeline", url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" },
       { title: "MCP: Versioning and feature lifecycle", url: "https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning" },
       { title: "Engineering for the Next Agent (gateways, pinned IDs, evals)", url: "https://lab.sallyroth.dev/next-agent/" },
@@ -280,7 +280,7 @@ export const CHAPTERS = [
       { title: "Neon: May-June recap (2025-07-16)", url: "https://neon.com/blog/may-june-recap" },
       { title: "Anthropic: Beyond permission prompts, Claude Code sandboxing (2025-10-20)", url: "https://www.anthropic.com/research/claude-code-sandboxing" },
       { title: "European Commission: AI Act regulatory framework and timeline", url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" },
-      { title: "Google SRE book: Data integrity", url: "https://sre.google/sre-book/data-integrity/" },
+      { title: "Google SRE book (first edition, 2016): Data integrity", url: "https://sre.google/sre-book/data-integrity/" },
     ],
   },
 ];

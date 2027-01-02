@@ -1,6 +1,6 @@
 // Chapters 1-4: the program as a loop, severity, routing and ownership, many incidents at once.
 // Spec format: see ../../k8s/README.md. Sources fetched and checked 2026-10-20.
-const SRE_MI = { title: "SRE book: Managing Incidents", url: "https://sre.google/sre-book/managing-incidents/" };
+const SRE_MI = { title: "SRE book (first edition, 2016): Managing Incidents", url: "https://sre.google/sre-book/managing-incidents/" };
 const WB_IR = { title: "SRE Workbook: Incident Response", url: "https://sre.google/workbook/incident-response/" };
 const PD_SEV = { title: "PagerDuty Incident Response: Severity levels", url: "https://docs.pagerduty.com/ops-guides/incident-response-guide/severity-levels" };
 const MS_LLM = { title: "Microsoft Research: Large-language models for automatic cloud incident management (May 2023)", url: "https://www.microsoft.com/en-us/research/blog/large-language-models-for-automatic-cloud-incident-management/" };

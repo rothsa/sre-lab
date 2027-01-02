@@ -110,7 +110,7 @@ export const CHAPTERS = [
     gotchas: [
       "Drill the recovery, not only the failure. In late 2026, traffic made two outages harder to end: Honeycomb had to turn off all US ingest for 10 minutes (25 Nov), and Spotify's login service came back to 200 times its earlier traffic (29 Sep). Give every top-tier service a tested way to drop low-priority traffic and let clients back in steps.",
       "Drill the recovery tools too. Fly.io's restart tools needed the API that was down (7 Dec 2026), and problems with \"recovery tooling and permissions\" had Azure recovering storage clusters by hand (13 Dec).",
-      "Rehearse turning a service off on purpose. Over these holidays some organizations closed online services before anything went wrong. The German insurer Signal Iduna shut its portal and app from 22 Dec to 4 Jan as a precaution (\"es gab keinen Vorfall\", there was no incident), and a Geneva bank, BCGE, restricted some services from 24 Dec. Decide per tier who can order it, what stays up, what depends on it, and the order you bring things back.",
+      "Rehearse turning a service off on purpose. Over these holidays some organizations closed online services before anything went wrong. The German insurer Signal Iduna shut its portal and app from 22 Dec to 4 Jan as a precaution (\"es gab keinen Vorfall\", there was no incident). France's tax authority closed its internet-facing apps until the morning of 4 Jan, including the ones its partners use, and promised leeway on affected filings and payments. Decide per tier who can order it, what stays up, which partners and deadlines depend on it, what grace period they get, and the order you bring things back.",
     ],
     agentic: [
       "Before an AI agent joins incident response, test it like a new on-caller. Google runs nightly evaluations of its agents against a rolling set of recent real incidents.",
@@ -123,13 +123,13 @@ export const CHAPTERS = [
     ],
     incidents: ["atlassian-2022-artifact-repo-dr-test", "gocardless-2017-postgres-failover"],
     sources: [
-      { title: "SRE book: Reliable Product Launches at Scale", url: "https://sre.google/sre-book/reliable-product-launches/" },
-      { title: "SRE book: The Evolution of the SRE Engagement Model", url: "https://sre.google/sre-book/evolving-sre-engagement-model/" },
+      { title: "SRE book (first edition, 2016): Reliable Product Launches at Scale", url: "https://sre.google/sre-book/reliable-product-launches/" },
+      { title: "SRE book (first edition, 2016): The Evolution of the SRE Engagement Model", url: "https://sre.google/sre-book/evolving-sre-engagement-model/" },
       AWS_ORR,
       { title: "Google Cloud: SRE principles in practice for business continuity (June 2020)", url: "https://cloud.google.com/blog/products/management-tools/sre-principles-in-practice-for-business-continuity/" },
       { title: "Principles of Chaos Engineering", url: "https://principlesofchaos.org/" },
       { title: "Signal Iduna: preventive pause of digital services (22 Dec 2026 to 4 Jan 2027, in German)", url: "https://www.signal-iduna.de/wartung/" },
-      { title: "BCGE: restrictions on access to the Bank's platforms (24 Dec 2026)", url: "https://www.bcge.ch/2026-12-24-restriction-des-acces-aux-plateformes-de-la-banque" },
+      { title: "DGFiP: impots.gouv.fr apps closed as a precaution until 4 Jan 2027 (in French, read 2 Jan)", url: "https://www.impots.gouv.fr/" },
       { title: "Adrian Krebs: a list of websites closed for the holidays (30 Dec 2026, updated live)", url: "https://www.adriankrebs.ch/blog/holiday-shutdowns/" },
       { title: "Uber: validating failover with live traffic (3 Dec 2026)", url: "https://www.uber.com/us/en/blog/validating-production-failovers/" },
       { title: "Microsoft Azure: storage outage review, YG6T-SK8 (Dec 2026)", url: "https://azure.status.microsoft/en-us/status/history/?trackingId=YG6T-SK8" },

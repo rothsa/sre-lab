@@ -140,7 +140,7 @@ export const CHAPTERS = [
       { text: "Here the graph is code: it runs agents in sequence and in parallel, fans work out, verifies each result and merges what passes. One description can fan out to hundreds of agents, so spend multiplies here. In Managed Agents (beta, Oct 2026) the program even writes the agents' prompts.", on: ["orch", "ag1", "ag2", "ag3", "ver", "merge"], flow: ["e-f1", "e-f2", "e-f3", "e-v1", "e-v2", "e-v3", "e-m"] },
       { text: "What you write climbs from a prompt to a loop file to a description. Karpathy (11 Mar 2026): \"the basic unit of interest is not one file but one agent. It’s still programming.\"", on: ["p1", "lf", "desc"] },
       { text: "People have named this rung. Osmani (7 Jun 2026): \"Loop engineering is replacing yourself as the person who prompts the agent.\" Ryan Lopopolo calls it harness engineering (OpenAI, 11 Feb 2026): \"design environments, specify intent, and build feedback loops\".", on: ["you2", "you3", "lf", "desc"] },
-      { text: "What doesn't move up: what done means and how it's checked. Cherny (2 Jan 2026): \"give Claude a way to verify its work. If Claude has that feedback loop, it will 2-3x the quality of the final result.\" The 2-3x is his own estimate, not a measurement.", on: ["goal", "check", "desc", "ck2", "ver"] },
+      { text: "What doesn't move up: what done means and how it's checked. Cherny (2 Jan 2026): \"give Claude a way to verify its work\", for a 2-3x gain in quality by Cherny's own estimate. On 23 Dec: \"This might be the one tip that is still as relevant today as it was a year ago.\"", on: ["goal", "check", "desc", "ck2", "ver"] },
       { text: "Nor do when it stops and what it may spend. A Claude Code workflow allows up to 1,000 agents per run: that is the tool's ceiling, not your budget. Set budgets per run and per team, and alert on runs that reach the ceiling. Osmani: \"Verification is still on you.\"", on: ["stopc", "budget", "stop2", "desc"] },
       { text: "Every loop that opens PRs adds to a review queue, and unread output piles up: Osmani calls it comprehension debt. OpenAI measured it (18 Dec 2026): on the decisions that mattered most, researchers knew what their agent had done 51% of the time, against 33% by chance. Size the reading time before a loop goes live (chapter 3).", on: ["you2", "lf", "ck2", "goal", "check"] },
     ],
@@ -164,6 +164,7 @@ export const CHAPTERS = [
     incidents: [],
     sources: [
       { title: "OpenAI: Staying in the loop, measuring human oversight of agent-mediated AI research (18 Dec 2026)", url: "https://openai.com/index/human-oversight-of-ai-research/" },
+      { title: "Boris Cherny on X: give Claude a way to check its work (23 Dec 2026)", url: "https://x.com/bcherny/status/2135821789733499201" },
       { title: "@Scale: fireside chat with Boris Cherny, the abstraction ladder (YouTube, 19 Jun 2026)", url: "https://www.youtube.com/watch?v=Z47vatpsGPI&t=563s" },
       { title: "No Priors: Andrej Karpathy on code agents, AutoResearch and the loopy era of AI (YouTube, 20 Mar 2026)", url: "https://www.youtube.com/watch?v=kwSVtQ7dziU" },
       { title: "Andrej Karpathy on X: the basic unit is one agent; it's still programming (11 Mar 2026)", url: "https://x.com/karpathy/status/2031767720933634100" },

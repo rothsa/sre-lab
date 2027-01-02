@@ -1,8 +1,8 @@
 // Chapters 5-7: communication, on-call health as a fleet metric, learning across incidents.
 // Spec format: see ../../k8s/README.md. Sources fetched and checked 2026-10-20.
-const SRE_ONCALL = { title: "SRE book: Being On-Call", url: "https://sre.google/sre-book/being-on-call/" };
+const SRE_ONCALL = { title: "SRE book (first edition, 2016): Being On-Call", url: "https://sre.google/sre-book/being-on-call/" };
 const WB_ONCALL = { title: "SRE Workbook: On-Call", url: "https://sre.google/workbook/on-call/" };
-const SRE_PM = { title: "SRE book: Postmortem Culture", url: "https://sre.google/sre-book/postmortem-culture/" };
+const SRE_PM = { title: "SRE book (first edition, 2016): Postmortem Culture", url: "https://sre.google/sre-book/postmortem-culture/" };
 const IIO_STATUS = { title: "incident.io: Introduction to status pages", url: "https://docs.incident.io/status-pages/overview" };
 
 export const CHAPTERS = [
